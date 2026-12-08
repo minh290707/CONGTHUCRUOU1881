@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>The Train 1881 - Christmas Edition</title>
+  <title>The Train 1881 - Bar Staff Handbook (Christmas Edition)</title>
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="icon" type="image/png" href="logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -108,7 +108,7 @@
     }
 
     /* =======================================================
-       2. HEADER GLASSMORPHISM + HOA VĂN MÂY XOÁY + VIỀN LED TRẮNG + GIÁNG SINH
+       2. HEADER GLASSMORPHISM + HOA VĂN MÂY XOÁY + VIỀN LED TRẮNG + ĐOÀN TÀU CHẠY VÒNG QUANH VIỀN
        ======================================================= */
     .header-led-wrap {
       position: sticky;
@@ -129,7 +129,7 @@
         0 8px 32px rgba(0, 0, 0, 0.65),
         0 0 12px rgba(255, 255, 255, 0.45),
         inset 0 0 14px rgba(255, 255, 255, 0.14);
-      overflow: hidden;
+      overflow: visible;
     }
 
     .header-led-wrap::before {
@@ -139,6 +139,26 @@
       border-radius: 15px;
       border: 1px solid rgba(243, 203, 105, 0.25);
       pointer-events: none;
+    }
+
+    /* Đoàn tàu chạy vòng quanh đúng quỹ đạo viền trắng trên cùng */
+    #border-train-orbit {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 68px;
+      height: 16px;
+      offset-rotate: auto 0deg;
+      offset-anchor: 50% 85%;
+      pointer-events: none;
+      z-index: 40;
+      filter: drop-shadow(0 0 6px rgba(243, 203, 105, 0.9)) drop-shadow(0 0 10px rgba(229, 41, 50, 0.7));
+      animation: orbitBorderTrain 14s linear infinite;
+    }
+
+    @keyframes orbitBorderTrain {
+      0% { offset-distance: 0%; }
+      100% { offset-distance: 100%; }
     }
 
     /* Dây đèn Giáng Sinh nhấp nháy */
@@ -290,7 +310,6 @@
       border-top: 1.5px solid rgba(243, 203, 105, 0.55);
     }
 
-    /* Lớp tuyết phủ viền trên cùng của Modal */
     .modern-sheet::before {
       content: "";
       position: absolute;
@@ -317,7 +336,6 @@
       filter: drop-shadow(0 0 10px rgba(243, 203, 105, 0.65)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
     }
 
-    /* Con dấu Giáng Sinh xoay nhẹ phát sáng */
     .xmas-stamp-glow {
       animation: stampPulse 3.2s infinite ease-in-out;
     }
@@ -384,7 +402,6 @@
       opacity: 0.7;
     }
 
-    /* Khung Garnish có tuyết phủ mép trên & cây thông lắc lư */
     .garnish-xmas-box {
       position: relative;
       overflow: hidden;
@@ -412,7 +429,6 @@
     /* =======================================================
        5. BỔ SUNG HIỆU ỨNG GIÁNG SINH NÂNG CAO
        ======================================================= */
-    /* Dây đèn LED nhấp nháy dọc 2 mép trái/phải màn hình */
     .side-garland {
       position: fixed;
       top: 0;
@@ -445,24 +461,6 @@
       50% { opacity: 0.2; transform: scale(0.75); }
     }
 
-    /* Đoàn tàu Giáng Sinh chạy ngang nền Header */
-    .xmas-train-runner {
-      position: absolute;
-      bottom: 34px;
-      left: -140px;
-      pointer-events: none;
-      z-index: 5;
-      opacity: 0.28;
-      animation: trainPass 18s linear infinite;
-    }
-    @keyframes trainPass {
-      0% { transform: translateX(0); opacity: 0; }
-      10% { opacity: 0.32; }
-      90% { opacity: 0.32; }
-      100% { transform: translateX(calc(100vw + 180px)); opacity: 0; }
-    }
-
-    /* Lớp tuyết mỏng phủ mép trên thẻ món & vệt sáng vàng lướt nhẹ */
     .glass-card::before {
       content: "";
       position: absolute;
@@ -490,7 +488,6 @@
       100% { transform: translateX(120%); }
     }
 
-    /* Hạt bông tuyết bung tỏa khi chạm ngón tay */
     .tap-spark {
       position: fixed;
       pointer-events: none;
@@ -524,22 +521,40 @@
     <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
   </div>
 
-  <!-- HEADER: VIỀN LED TRẮNG + TRANG TRÍ GIÁNG SINH + LOGO ĐỘI MŨ NOEL -->
-  <header class="header-led-wrap p-4">
-    <!-- Đoàn tàu Giáng Sinh chạy ngang nền Header -->
-    <div class="xmas-train-runner" aria-hidden="true">
-      <svg width="130" height="26" viewBox="0 0 130 26" fill="#F3CB69">
-        <rect x="6" y="10" width="24" height="10" rx="2"/>
-        <rect x="34" y="10" width="24" height="10" rx="2"/>
-        <rect x="62" y="8" width="28" height="12" rx="2"/>
-        <rect x="94" y="11" width="22" height="9" rx="2"/>
-        <rect x="108" y="4" width="5" height="7"/>
-        <circle cx="106" cy="2" r="2" opacity="0.6"/>
-        <circle cx="100" cy="1" r="1.5" opacity="0.4"/>
-        <circle cx="12" cy="22" r="2.5"/><circle cx="24" cy="22" r="2.5"/>
-        <circle cx="40" cy="22" r="2.5"/><circle cx="52" cy="22" r="2.5"/>
-        <circle cx="69" cy="22" r="2.5"/><circle cx="83" cy="22" r="2.5"/>
-        <circle cx="100" cy="22" r="3"/><circle cx="111" cy="22" r="3"/>
+  <!-- HEADER: VIỀN LED TRẮNG + ĐOÀN TÀU CHẠY VÒNG QUANH ĐÚNG VIỀN TRẮNG -->
+  <header id="main-header-box" class="header-led-wrap p-4">
+
+    <!-- ĐOÀN TÀU GIÁNG SINH CHẠY VÒNG QUANH TRÊN VIỀN TRẮNG -->
+    <div id="border-train-orbit" aria-hidden="true">
+      <svg width="68" height="16" viewBox="0 0 68 16" fill="none">
+        <!-- Khói tàu vàng trắng -->
+        <circle cx="52" cy="2" r="1.4" fill="#FFFDF8" opacity="0.8"/>
+        <circle cx="48" cy="1.5" r="1.1" fill="#F3CB69" opacity="0.6"/>
+        <!-- Toa 1 (Đuôi) -->
+        <rect x="2" y="6" width="13" height="6" rx="1.5" fill="#E52932" stroke="#F3CB69" stroke-width="0.7"/>
+        <rect x="4" y="7.5" width="3" height="2" rx="0.4" fill="#FFF7D6"/>
+        <rect x="9" y="7.5" width="3" height="2" rx="0.4" fill="#FFF7D6"/>
+        <line x1="15" y1="10" x2="18" y2="10" stroke="#F3CB69" stroke-width="1"/>
+        <!-- Toa 2 (Giữa) -->
+        <rect x="18" y="6" width="14" height="6" rx="1.5" fill="#15803D" stroke="#F3CB69" stroke-width="0.7"/>
+        <rect x="20.5" y="7.5" width="3" height="2" rx="0.4" fill="#FFF7D6"/>
+        <rect x="26.5" y="7.5" width="3" height="2" rx="0.4" fill="#FFF7D6"/>
+        <line x1="32" y1="10" x2="35" y2="10" stroke="#F3CB69" stroke-width="1"/>
+        <!-- Đầu tàu kéo -->
+        <rect x="35" y="4.5" width="8" height="7.5" rx="1.2" fill="#E52932" stroke="#F3CB69" stroke-width="0.8"/>
+        <rect x="43" y="6.5" width="13" height="5.5" rx="1.2" fill="#B91C1C" stroke="#F3CB69" stroke-width="0.8"/>
+        <rect x="51" y="2.5" width="3" height="4" rx="0.5" fill="#F3CB69"/>
+        <!-- Mũi rẽ tuyết & Đèn pha vàng rực -->
+        <polygon points="56,8 61,12 56,12" fill="#F3CB69"/>
+        <circle cx="57.5" cy="7.5" r="1.4" fill="#FFFDF8"/>
+        <!-- Bánh xe vàng kim -->
+        <circle cx="5.5" cy="13.2" r="1.5" fill="#F3CB69"/>
+        <circle cx="11.5" cy="13.2" r="1.5" fill="#F3CB69"/>
+        <circle cx="21.5" cy="13.2" r="1.5" fill="#F3CB69"/>
+        <circle cx="28.5" cy="13.2" r="1.5" fill="#F3CB69"/>
+        <circle cx="39" cy="13.2" r="1.8" fill="#F3CB69"/>
+        <circle cx="46.5" cy="13.2" r="1.5" fill="#F3CB69"/>
+        <circle cx="52.5" cy="13.2" r="1.5" fill="#F3CB69"/>
       </svg>
     </div>
 
@@ -589,7 +604,7 @@
           <div class="flex items-center gap-1.5 mt-1.5">
             <span class="text-[11px] text-[#F3CB69]">❄</span>
             <p class="text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.22em]" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
-              Christmas Version ❄️
+              CHRISTMAS VERSION ❄
             </p>
           </div>
         </div>
@@ -1272,6 +1287,21 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
+    /* Cập nhật quỹ đạo viền trắng chuẩn xác cho đoàn tàu chạy vòng quanh Header */
+    function updateBorderTrainPath() {
+      const header = document.getElementById('main-header-box');
+      const train = document.getElementById('border-train-orbit');
+      if (!header || !train) return;
+
+      const w = header.offsetWidth;
+      const h = header.offsetHeight;
+      const r = 19; // Bán kính bo góc khớp với border-radius: 20px
+
+      // Đường đi khép kín theo chiều kim đồng hồ quanh đúng đường viền trắng
+      const pathStr = `path("M ${r},0 L ${w - r},0 A ${r},${r} 0 0 1 ${w},${r} L ${w},${h - r} A ${r},${r} 0 0 1 ${w - r},${h} L ${r},${h} A ${r},${r} 0 0 1 0,${h - r} L 0,${r} A ${r},${r} 0 0 1 ${r},0 Z")`;
+      train.style.offsetPath = pathStr;
+    }
+
     function spawnSparks(x, y, count = 6) {
       const sparks = ['❄', '✦', '•', '🎄'];
       for (let i = 0; i < count; i++) {
@@ -1645,6 +1675,13 @@
       upgradeCardsUI();
       initChristmasSnow();
       filterItems();
+      updateBorderTrainPath();
+
+      const headerEl = document.getElementById('main-header-box');
+      if (headerEl && 'ResizeObserver' in window) {
+        new ResizeObserver(updateBorderTrainPath).observe(headerEl);
+      }
+      window.addEventListener('resize', updateBorderTrainPath);
     });
   </script>
 
