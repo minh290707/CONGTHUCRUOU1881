@@ -58,7 +58,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =======================================================
-       HIỆU ỨNG TUYẾT RƠI NHẸ NHÀNG (KHÔNG CẢN THAO TÁC CHẠM)
+       HIỆU ỨNG TUYẾT RƠI LẤT PHẤT (KHÔNG CẢN THAO TÁC CHẠM)
        ======================================================= */
     #snow-container {
       position: fixed;
@@ -341,6 +341,101 @@
       border-color: rgba(243, 203, 105, 0.3);
       opacity: 0.65;
     }
+
+    /* =======================================================
+       5. BỔ SUNG HIỆU ỨNG GIÁNG SINH NÂNG CAO
+       ======================================================= */
+    /* Dây đèn LED nhấp nháy dọc 2 mép trái/phải màn hình */
+    .side-garland {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      pointer-events: none;
+      z-index: 26;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .side-garland.left { left: 2px; border-left: 1px dashed rgba(243, 203, 105, 0.22); }
+    .side-garland.right { right: 2px; border-right: 1px dashed rgba(243, 203, 105, 0.22); }
+
+    .side-bulb {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: sideTwinkle 2.4s infinite ease-in-out;
+    }
+    .side-bulb:nth-child(4n+1) { background: #FF3B42; box-shadow: 0 0 8px #FF3B42; animation-delay: 0s; }
+    .side-bulb:nth-child(4n+2) { background: #F3CB69; box-shadow: 0 0 8px #F3CB69; animation-delay: 0.6s; }
+    .side-bulb:nth-child(4n+3) { background: #34D399; box-shadow: 0 0 8px #34D399; animation-delay: 1.2s; }
+    .side-bulb:nth-child(4n+4) { background: #FFFDF8; box-shadow: 0 0 8px #FFFDF8; animation-delay: 1.8s; }
+
+    @keyframes sideTwinkle {
+      0%, 100% { opacity: 0.9; transform: scale(1.1); }
+      50% { opacity: 0.2; transform: scale(0.75); }
+    }
+
+    /* Đoàn tàu Giáng Sinh chạy ngang nền Header */
+    .xmas-train-runner {
+      position: absolute;
+      bottom: 34px;
+      left: -140px;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.28;
+      animation: trainPass 18s linear infinite;
+    }
+    @keyframes trainPass {
+      0% { transform: translateX(0); opacity: 0; }
+      10% { opacity: 0.32; }
+      90% { opacity: 0.32; }
+      100% { transform: translateX(calc(100vw + 180px)); opacity: 0; }
+    }
+
+    /* Lớp tuyết mỏng phủ mép trên thẻ món & vệt sáng vàng lướt nhẹ */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14px;
+      right: 14px;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.75) 20%, rgba(255, 253, 248, 0.9) 50%, rgba(255, 253, 248, 0.75) 80%, transparent 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 2px 6px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .card-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(243, 203, 105, 0.14) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: cardSweep 6s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes cardSweep {
+      0%, 65% { transform: translateX(-100%); }
+      100% { transform: translateX(120%); }
+    }
+
+    /* Hạt bông tuyết bung tỏa khi chạm ngón tay */
+    .tap-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      color: #F3CB69;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation: sparkBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkBurst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(180deg); opacity: 0; }
+    }
   </style>
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
@@ -348,8 +443,39 @@
   <!-- LỚP HIỆU ỨNG TUYẾT RƠI LẤT PHẤT -->
   <div id="snow-container" aria-hidden="true"></div>
 
+  <!-- 2 DÂY ĐÈN LED GIÁNG SINH CHẠY DỌC 2 MÉP MÀN HÌNH -->
+  <div class="side-garland left" aria-hidden="true">
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+  </div>
+  <div class="side-garland right" aria-hidden="true">
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
+  </div>
+
   <!-- HEADER: VIỀN LED TRẮNG + TRANG TRÍ GIÁNG SINH + LOGO ĐỘI MŨ NOEL -->
   <header class="header-led-wrap p-4">
+    <!-- Đoàn tàu Giáng Sinh chạy ngang nền Header -->
+    <div class="xmas-train-runner" aria-hidden="true">
+      <svg width="130" height="26" viewBox="0 0 130 26" fill="#F3CB69">
+        <rect x="6" y="10" width="24" height="10" rx="2"/>
+        <rect x="34" y="10" width="24" height="10" rx="2"/>
+        <rect x="62" y="8" width="28" height="12" rx="2"/>
+        <rect x="94" y="11" width="22" height="9" rx="2"/>
+        <rect x="108" y="4" width="5" height="7"/>
+        <circle cx="106" cy="2" r="2" opacity="0.6"/>
+        <circle cx="100" cy="1" r="1.5" opacity="0.4"/>
+        <circle cx="12" cy="22" r="2.5"/><circle cx="24" cy="22" r="2.5"/>
+        <circle cx="40" cy="22" r="2.5"/><circle cx="52" cy="22" r="2.5"/>
+        <circle cx="69" cy="22" r="2.5"/><circle cx="83" cy="22" r="2.5"/>
+        <circle cx="100" cy="22" r="3"/><circle cx="111" cy="22" r="3"/>
+      </svg>
+    </div>
+
     <!-- Cành thông & Quả châu Giáng Sinh góc phải trên -->
     <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-85 z-20" viewBox="0 0 110 70" fill="none">
       <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
@@ -1057,25 +1183,50 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
-    /* Khởi tạo hiệu ứng tuyết rơi nhẹ */
+    /* Khởi tạo hiệu ứng tuyết rơi + dải sáng thẻ + bung hoa tuyết khi chạm */
     function initChristmasSnow() {
       const container = document.getElementById('snow-container');
       if (!container) return;
-      const flakes = ['❄', '❅', '•'];
-      const totalFlakes = 22;
+      const flakes = ['❄', '❅', '❆', '•', '✦'];
+      const totalFlakes = 38;
 
       for (let i = 0; i < totalFlakes; i++) {
         const el = document.createElement('span');
         el.className = 'snowflake';
         el.innerText = flakes[i % flakes.length];
         el.style.left = Math.random() * 100 + '%';
-        el.style.fontSize = (8 + Math.random() * 7) + 'px';
-        el.style.setProperty('--snow-opacity', (0.28 + Math.random() * 0.42).toFixed(2));
-        el.style.setProperty('--snow-drift', ((Math.random() - 0.5) * 45).toFixed(0) + 'px');
-        el.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
+        el.style.fontSize = (7 + Math.random() * 10) + 'px';
+        el.style.setProperty('--snow-opacity', (0.35 + Math.random() * 0.5).toFixed(2));
+        el.style.setProperty('--snow-drift', ((Math.random() - 0.5) * 65).toFixed(0) + 'px');
+        el.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
         el.style.animationDelay = (-Math.random() * 15).toFixed(1) + 's';
         container.appendChild(el);
       }
+
+      document.querySelectorAll('.glass-card').forEach((card, idx) => {
+        const shimmer = document.createElement('div');
+        shimmer.className = 'card-shimmer';
+        shimmer.style.animationDelay = (idx * 0.35) + 's';
+        card.appendChild(shimmer);
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        const sparks = ['❄', '✦', '•'];
+        for (let i = 0; i < 6; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'tap-spark';
+          sp.innerText = sparks[i % sparks.length];
+          sp.style.left = e.clientX + 'px';
+          sp.style.top = e.clientY + 'px';
+          sp.style.fontSize = (9 + Math.random() * 6) + 'px';
+          const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4);
+          const dist = 24 + Math.random() * 24;
+          sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          sp.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 760);
+        }
+      });
     }
 
     function upgradeCardsUI() {
@@ -1393,8 +1544,8 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      initChristmasSnow();
       upgradeCardsUI();
+      initChristmasSnow();
       filterItems();
     });
   </script>
