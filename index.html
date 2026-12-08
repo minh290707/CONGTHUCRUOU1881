@@ -58,13 +58,13 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =======================================================
-       HIỆU ỨNG TUYẾT RƠI LẤT PHẤT (KHÔNG CẢN THAO TÁC CHẠM)
+       HIỆU ỨNG TUYẾT RƠI LẤT PHẤT (HIỂN THỊ CẢ TRONG MODAL)
        ======================================================= */
     #snow-container {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 25;
+      z-index: 55;
       overflow: hidden;
     }
 
@@ -141,7 +141,7 @@
       pointer-events: none;
     }
 
-    /* Dây đèn Giáng Sinh nhấp nháy ở mép dưới Header */
+    /* Dây đèn Giáng Sinh nhấp nháy */
     .xmas-lights-bar {
       position: absolute;
       bottom: 0;
@@ -265,7 +265,7 @@
     }
 
     /* =======================================================
-       4. MODAL CHI TIẾT MODERN DARK GLASS
+       4. MODAL CHI TIẾT MODERN DARK GLASS + HIỆU ỨNG GIÁNG SINH
        ======================================================= */
     .sheet-open {
       transform: translateY(0%) !important;
@@ -277,14 +277,32 @@
     }
 
     .modern-sheet {
-      background: linear-gradient(180deg, rgba(42, 14, 18, 0.97) 0%, rgba(20, 9, 11, 0.99) 100%);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(229, 41, 50, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 15% 10%, rgba(243, 203, 105, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, rgba(44, 14, 19, 0.98) 0%, rgba(20, 9, 11, 0.99) 100%);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
       color: #F7EFE1;
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
-      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.88);
-      border-top: 1.5px solid rgba(243, 203, 105, 0.45);
+      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.88), 0 0 22px rgba(243, 203, 105, 0.18);
+      border-top: 1.5px solid rgba(243, 203, 105, 0.55);
+    }
+
+    /* Lớp tuyết phủ viền trên cùng của Modal */
+    .modern-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 28px;
+      right: 28px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.8) 25%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.8) 75%, transparent 100%);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      z-index: 25;
     }
 
     #sheet-title {
@@ -297,6 +315,15 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 10px rgba(243, 203, 105, 0.65)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+    }
+
+    /* Con dấu Giáng Sinh xoay nhẹ phát sáng */
+    .xmas-stamp-glow {
+      animation: stampPulse 3.2s infinite ease-in-out;
+    }
+    @keyframes stampPulse {
+      0%, 100% { transform: rotate(-6deg) scale(1); box-shadow: 0 0 12px rgba(243, 203, 105, 0.35); }
+      50% { transform: rotate(-2deg) scale(1.05); box-shadow: 0 0 20px rgba(243, 203, 105, 0.65); }
     }
 
     .mult-btn {
@@ -317,12 +344,25 @@
     .ing-row {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(247, 239, 225, 0.11);
+      position: relative;
+      overflow: hidden;
       transition: all 0.16s ease;
     }
 
+    .ing-row::after {
+      content: "❄";
+      position: absolute;
+      top: 4px;
+      right: 7px;
+      font-size: 9px;
+      color: rgba(243, 203, 105, 0.28);
+      pointer-events: none;
+    }
+
     .ing-row.checked {
-      background: rgba(34, 197, 94, 0.12);
-      border-color: rgba(74, 222, 128, 0.35);
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(74, 222, 128, 0.45);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.15);
     }
 
     .ing-row.checked .ing-label {
@@ -333,13 +373,40 @@
     .step-row {
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid rgba(247, 239, 225, 0.1);
+      position: relative;
+      overflow: hidden;
       transition: all 0.16s ease;
     }
 
     .step-row.done {
-      background: rgba(243, 203, 105, 0.1);
-      border-color: rgba(243, 203, 105, 0.3);
-      opacity: 0.65;
+      background: rgba(243, 203, 105, 0.12);
+      border-color: rgba(243, 203, 105, 0.35);
+      opacity: 0.7;
+    }
+
+    /* Khung Garnish có tuyết phủ mép trên & cây thông lắc lư */
+    .garnish-xmas-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .garnish-xmas-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12px;
+      right: 12px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 253, 248, 0.7), transparent);
+      pointer-events: none;
+    }
+    .tree-wobble {
+      display: inline-block;
+      animation: treeSwing 2.6s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+    @keyframes treeSwing {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
     }
 
     /* =======================================================
@@ -352,7 +419,7 @@
       bottom: 0;
       width: 14px;
       pointer-events: none;
-      z-index: 26;
+      z-index: 52;
       display: flex;
       flex-direction: column;
       justify-content: space-around;
@@ -440,7 +507,7 @@
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
 
-  <!-- LỚP HIỆU ỨNG TUYẾT RƠI LẤT PHẤT -->
+  <!-- LỚP HIỆU ỨNG TUYẾT RƠI LẤT PHẤT (HIỂN THỊ CẢ KHI MỞ MODAL) -->
   <div id="snow-container" aria-hidden="true"></div>
 
   <!-- 2 DÂY ĐÈN LED GIÁNG SINH CHẠY DỌC 2 MÉP MÀN HÌNH -->
@@ -522,7 +589,7 @@
           <div class="flex items-center gap-1.5 mt-1.5">
             <span class="text-[11px] text-[#F3CB69]">❄</span>
             <p class="text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.22em]" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
-              COCKTAILS • XMAS ❄️
+              HANDBOOK OF COCKTAILS • XMAS
             </p>
           </div>
         </div>
@@ -929,19 +996,38 @@
   </main>
 
   <!-- =======================================================
-       MODAL CHI TIẾT MODERN DARK GLASS + MULTIPLIER + TIMER
+       MODAL CHI TIẾT MODERN DARK GLASS + HIỆU ỨNG GIÁNG SINH
        ======================================================= -->
   <div id="sheet-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSheet()"></div>
   <div id="recipe-sheet" class="modern-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[92vh] overflow-y-auto no-scrollbar">
     
-    <!-- Header bảng công thức gọn gàng -->
-    <div class="relative pt-3 px-5 pb-4 border-b border-[#F3CB69]/20 bg-gradient-to-b from-[#3A1117]/75 to-transparent rounded-t-[28px]">
-      <!-- Handle bar -->
-      <div class="flex justify-center mb-3">
-        <div class="w-12 h-1.5 bg-white/30 rounded-full"></div>
+    <!-- Header bảng công thức có trang trí Giáng Sinh & dây đèn LED -->
+    <div class="relative pt-3 px-5 pb-4 border-b border-[#F3CB69]/25 bg-gradient-to-b from-[#3A1117]/85 to-transparent rounded-t-[28px] overflow-hidden">
+      <!-- Cành thông & Quả châu Giáng Sinh góc phải trên trong Modal -->
+      <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-80 z-10" viewBox="0 0 110 70" fill="none">
+        <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M102,6 L94,14 M92,8 L84,18 M82,12 L74,22 M72,16 L64,26 M98,16 L90,26 M88,20 L80,30 M78,25 L70,35" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="88" cy="14" r="3.5" fill="#E52932"/>
+        <circle cx="96" cy="22" r="3" fill="#F3CB69"/>
+        <circle cx="78" cy="18" r="2.8" fill="#E52932"/>
+      </svg>
+
+      <!-- Dây đèn LED Giáng Sinh nhấp nháy dọc đường viền Header Modal -->
+      <div class="xmas-lights-bar" aria-hidden="true">
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
       </div>
 
-      <div class="flex items-start justify-between gap-3">
+      <!-- Handle bar -->
+      <div class="flex justify-center mb-3 relative z-20">
+        <div class="w-12 h-1.5 bg-white/35 rounded-full"></div>
+      </div>
+
+      <div class="flex items-start justify-between gap-3 relative z-20">
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2 mb-1.5">
             <span id="sheet-category" class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-train-red text-white shadow">Cocktail</span>
@@ -949,15 +1035,18 @@
               ⚡ <span id="sheet-method">Shake</span>
             </span>
           </div>
-          <h2 id="sheet-title" class="truncate">--</h2>
+          <div class="flex items-center gap-1.5">
+            <h2 id="sheet-title" class="truncate">--</h2>
+            <span class="text-sm text-[#F3CB69]/80 shrink-0">❄</span>
+          </div>
         </div>
 
         <div class="flex items-center gap-2.5 shrink-0">
-          <!-- Con dấu tròn CHRISTMAS 1881 -->
-          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#3A1117] to-[#1A0709] border-2 border-[#F3CB69]/75 shadow-[0_0_12px_rgba(243,203,105,0.35)] flex items-center justify-center relative -rotate-6 select-none">
-            <div class="w-[40px] h-[40px] rounded-full border border-dashed border-[#F3CB69]/55 flex flex-col items-center justify-center">
+          <!-- Con dấu tròn CHRISTMAS 1881 phát sáng -->
+          <div class="xmas-stamp-glow w-12 h-12 rounded-full bg-gradient-to-br from-[#3A1117] to-[#1A0709] border-2 border-[#F3CB69]/85 flex items-center justify-center relative select-none">
+            <div class="w-[40px] h-[40px] rounded-full border border-dashed border-[#F3CB69]/60 flex flex-col items-center justify-center">
               <span class="text-[6.5px] font-extrabold uppercase tracking-[0.1em] text-[#F3CB69] leading-none">CHRISTMAS</span>
-              <span class="text-[6.5px] font-bold tracking-widest text-[#F3CB69]/85 mt-0.5 leading-none">🎄 1881</span>
+              <span class="text-[6.5px] font-bold tracking-widest text-[#F3CB69]/90 mt-0.5 leading-none">🎄 1881</span>
             </div>
           </div>
 
@@ -970,10 +1059,10 @@
     </div>
 
     <!-- Nội dung chính trong Sheet -->
-    <div class="p-5 pt-3 space-y-5">
+    <div class="p-5 pt-3.5 space-y-5 relative z-10">
 
       <!-- Thanh công cụ nhanh: Nhân định lượng (x1 x2 x3) + Xem cốc + Bar Timer -->
-      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/[0.06] border border-white/15">
+      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/[0.06] border border-[#F3CB69]/20">
         <!-- Multiplier -->
         <div class="flex items-center gap-1.5">
           <span class="text-[11px] font-bold uppercase tracking-wider text-white/60 mr-0.5">Ly:</span>
@@ -995,7 +1084,7 @@
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">Định lượng nguyên liệu</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">❄ Định lượng nguyên liệu</h3>
             <span id="active-mult-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3CB69] text-[#1A0709]">Đang nhân x2</span>
           </div>
           <span class="text-[11px] text-white/60">Chạm ô để tick • Bấm <span class="text-[#F3CB69] font-semibold">Xem chai</span></span>
@@ -1005,17 +1094,17 @@
 
       <!-- Các bước thực hiện (Checklist tương tác) -->
       <div>
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">Các bước pha chế</h3>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">❄ Các bước pha chế</h3>
         <div id="sheet-steps" class="space-y-2"></div>
       </div>
 
       <!-- Trang trí (Garnish) -->
-      <div id="sheet-garnish-box" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#8B1115]/40 to-transparent border border-[#E52932]/40">
+      <div id="sheet-garnish-box" class="garnish-xmas-box flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#8B1115]/45 to-transparent border border-[#E52932]/45">
         <div>
           <span class="block text-[10px] font-bold uppercase tracking-wider text-white/60">Trang trí (Garnish)</span>
           <p id="sheet-garnish" class="text-sm text-[#F3CB69] font-bold mt-0.5"></p>
         </div>
-        <span class="text-xl">🎄</span>
+        <span class="tree-wobble text-2xl">🎄</span>
       </div>
 
       <!-- Nút hành động dưới cùng -->
@@ -1183,6 +1272,24 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
+    function spawnSparks(x, y, count = 6) {
+      const sparks = ['❄', '✦', '•', '🎄'];
+      for (let i = 0; i < count; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'tap-spark';
+        sp.innerText = sparks[i % (count > 8 ? 4 : 3)];
+        sp.style.left = x + 'px';
+        sp.style.top = y + 'px';
+        sp.style.fontSize = (9 + Math.random() * 7) + 'px';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
+        const dist = 24 + Math.random() * (count > 8 ? 55 : 24);
+        sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        sp.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 760);
+      }
+    }
+
     /* Khởi tạo hiệu ứng tuyết rơi + dải sáng thẻ + bung hoa tuyết khi chạm */
     function initChristmasSnow() {
       const container = document.getElementById('snow-container');
@@ -1211,21 +1318,7 @@
       });
 
       document.addEventListener('pointerdown', (e) => {
-        const sparks = ['❄', '✦', '•'];
-        for (let i = 0; i < 6; i++) {
-          const sp = document.createElement('span');
-          sp.className = 'tap-spark';
-          sp.innerText = sparks[i % sparks.length];
-          sp.style.left = e.clientX + 'px';
-          sp.style.top = e.clientY + 'px';
-          sp.style.fontSize = (9 + Math.random() * 6) + 'px';
-          const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4);
-          const dist = 24 + Math.random() * 24;
-          sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-          sp.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
-          document.body.appendChild(sp);
-          setTimeout(() => sp.remove(), 760);
-        }
+        spawnSparks(e.clientX, e.clientY, 6);
       });
     }
 
@@ -1395,8 +1488,12 @@
         const row = document.createElement('div');
         row.className = 'ing-row flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer select-none';
 
+        const shimmer = document.createElement('div');
+        shimmer.className = 'card-shimmer';
+        row.appendChild(shimmer);
+
         const left = document.createElement('div');
-        left.className = 'flex items-center gap-3 min-w-0 flex-1';
+        left.className = 'flex items-center gap-3 min-w-0 flex-1 relative z-10';
         left.innerHTML = `
           <span class="check-box w-5 h-5 rounded-md border border-white/25 bg-black/30 flex items-center justify-center text-xs text-transparent transition-all shrink-0">✓</span>
           <span class="ing-label text-[13.5px] font-semibold ${currentMultiplier > 1 ? 'text-[#F3CB69]' : 'text-[#F7EFE1]'} leading-snug">${scaledText}</span>
@@ -1419,7 +1516,7 @@
         if (imgUrl) {
           const bottleBtn = document.createElement('button');
           bottleBtn.type = 'button';
-          bottleBtn.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 border border-[#F3CB69]/45 text-[#F3CB69] text-[11px] font-bold transition-all';
+          bottleBtn.className = 'relative z-10 shrink-0 px-2.5 py-1 rounded-lg bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 border border-[#F3CB69]/45 text-[#F3CB69] text-[11px] font-bold transition-all';
           bottleBtn.innerHTML = '📷 Xem chai';
           bottleBtn.onclick = (e) => {
             e.stopPropagation();
@@ -1475,7 +1572,8 @@
     function completeDrink() {
       document.querySelectorAll('.ing-row').forEach(r => r.classList.add('checked'));
       document.querySelectorAll('.step-row').forEach(s => s.classList.add('done'));
-      setTimeout(() => closeSheet(), 260);
+      spawnSparks(window.innerWidth / 2, window.innerHeight * 0.72, 16);
+      setTimeout(() => closeSheet(), 320);
     }
 
     function closeSheet() {
