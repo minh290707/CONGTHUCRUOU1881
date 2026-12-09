@@ -701,7 +701,7 @@
 
     <!-- ĐOÀN TÀU GIÁNG SINH 3 TOA TÁCH RỜI UỐN LƯỢN THEO GÓC BO VIỀN TRẮNG -->
     <!-- Toa 1: Toa cuối chở hộp quà Giáng Sinh đỏ - vàng lắc lư -->
-    <div class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 19px; height: 18px; animation-delay: -13.62s;" title="Chạm vào đoàn tàu!">
+    <div id="train-car-1" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 19px; height: 18px;" title="Chạm vào đoàn tàu!">
       <svg width="19" height="18" viewBox="0 0 19 18" fill="none">
         <!-- Hộp quà trên nóc toa -->
         <g class="cargo-sway">
@@ -721,7 +721,7 @@
     </div>
 
     <!-- Toa 2: Toa giữa xanh Noel chở cây thông có ngôi sao phát sáng -->
-    <div class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 20px; height: 20px; animation-delay: -13.81s;" title="Chạm vào đoàn tàu!">
+    <div id="train-car-2" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 20px; height: 20px;" title="Chạm vào đoàn tàu!">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <!-- Cây thông Noel mini lắc lư -->
         <g class="cargo-sway">
@@ -742,7 +742,7 @@
     </div>
 
     <!-- Đầu tàu kéo dẫn đường + Đèn pha Spotlight hình nón quét sáng -->
-    <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; animation-delay: 0s;" title="Chạm vào đoàn tàu!">
+    <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; offset-anchor: 24% 88%;" title="Chạm vào đoàn tàu!">
       <svg width="56" height="20" viewBox="0 0 56 20" fill="none">
         <defs>
           <linearGradient id="headlightCone" x1="22" y1="10" x2="55" y2="10" gradientUnits="userSpaceOnUse">
@@ -1502,23 +1502,42 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
-    /* Cập nhật quỹ đạo viền trắng chuẩn xác cho từng toa tàu & vệt sáng đường ray */
+    /* Cập nhật quỹ đạo viền trắng & chia đều khoảng cách các toa theo chu vi thực tế */
     function updateBorderTrainPath() {
       const header = document.getElementById('main-header-box');
-      const cars = document.querySelectorAll('.train-car-unit');
+      const loco = document.getElementById('train-locomotive');
+      const car2 = document.getElementById('train-car-2');
+      const car1 = document.getElementById('train-car-1');
       const railTrail = document.getElementById('rail-spark-trail');
-      if (!header || !cars.length) return;
+      if (!header || !loco) return;
 
       const w = header.offsetWidth;
       const h = header.offsetHeight;
       const r = 19;
+      const duration = 14; // 14 giây / vòng
 
       const pathStr = `path("M ${r},0 L ${w - r},0 A ${r},${r} 0 0 1 ${w},${r} L ${w},${h - r} A ${r},${r} 0 0 1 ${w - r},${h} L ${r},${h} A ${r},${r} 0 0 1 0,${h - r} L 0,${r} A ${r},${r} 0 0 1 ${r},0 Z")`;
-      cars.forEach(car => {
-        car.style.offsetPath = pathStr;
+
+      // Tính chu vi đường ray thực tế (px) để quy đổi chính xác khoảng cách px -> giây
+      const perimeter = 2 * (w + h - 4 * r) + 2 * Math.PI * r;
+      const speedPxPerSec = perimeter / duration;
+
+      // Khoảng cách tâm giữa các toa (23px tạo khe hở thanh nối vừa khít)
+      const gapLocoToCar2 = 23 / speedPxPerSec;
+      const gapLocoToCar1 = 45 / speedPxPerSec;
+      const gapTrail = 24 / speedPxPerSec;
+
+      [loco, car2, car1].forEach(el => {
+        if (el) el.style.offsetPath = pathStr;
       });
+
+      loco.style.animationDelay = '0s';
+      if (car2) car2.style.animationDelay = `-${(duration - gapLocoToCar2).toFixed(3)}s`;
+      if (car1) car1.style.animationDelay = `-${(duration - gapLocoToCar1).toFixed(3)}s`;
+
       if (railTrail) {
         railTrail.style.offsetPath = pathStr;
+        railTrail.style.animationDelay = `-${(duration - gapTrail).toFixed(3)}s`;
       }
     }
 
@@ -1541,7 +1560,7 @@
         puff.style.height = size + 'px';
 
         // Tâm đầu tàu tương đối so với Header
-        const centerX = lRect.left - hRect.left + lRect.width * 0.45;
+        const centerX = lRect.left - hRect.left + lRect.width * 0.25;
         const centerY = lRect.top - hRect.top + lRect.height * 0.35;
         puff.style.left = centerX + 'px';
         puff.style.top = centerY + 'px';
@@ -1567,7 +1586,7 @@
       const loco = document.getElementById('train-locomotive');
       if (loco) {
         const rect = loco.getBoundingClientRect();
-        spawnSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 16, ['❄', '🔔', '✨', '🎄', '⭐']);
+        spawnSparks(rect.left + rect.width * 0.25, rect.top + rect.height * 0.5, 16, ['❄', '🔔', '✨', '🎄', '⭐']);
       }
     }
 
