@@ -174,7 +174,7 @@
     }
 
     /* =======================================================
-       LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH
+       LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH (QUAY VÀO TRONG)
        ======================================================= */
     #screen-track-layer {
       position: fixed;
@@ -211,13 +211,13 @@
       animation: orbitScreenTrain 22s linear infinite;
     }
 
-    /* Từng toa tàu tách rời uốn lượn quanh khung màn hình */
+    /* Từng toa tàu tách rời, neo bánh tàu sát đường ray & lật nóc quay vào trong màn hình */
     .train-car-unit {
       position: absolute;
       top: 0;
       left: 0;
       offset-rotate: auto 0deg;
-      offset-anchor: 50% 88%;
+      offset-anchor: 50% 12%;
       pointer-events: auto;
       cursor: pointer;
       z-index: 42;
@@ -226,21 +226,27 @@
       transition: filter 0.2s ease;
     }
 
+    /* Lật dọc SVG để bánh xe nằm ngoài cùng sát mép đường ray và nóc tàu hướng vào trung tâm */
+    .train-car-unit svg {
+      transform: scaleY(-1);
+      transform-origin: center;
+    }
+
     /* Hiệu ứng rung & lóe đèn pha khi chạm vào tàu */
     .train-car-unit.train-honk {
       filter: drop-shadow(0 0 12px #FFFDF8) drop-shadow(0 0 18px #F3CB69) brightness(1.35) !important;
     }
 
     .train-car-unit.train-honk svg {
-      animation: trainShake 0.45s ease-in-out;
+      animation: trainShakeInward 0.45s ease-in-out;
     }
 
-    @keyframes trainShake {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      20% { transform: translateY(-2.5px) rotate(-4deg); }
-      40% { transform: translateY(0.5px) rotate(4deg); }
-      60% { transform: translateY(-2px) rotate(-3deg); }
-      80% { transform: translateY(0) rotate(2deg); }
+    @keyframes trainShakeInward {
+      0%, 100% { transform: scaleY(-1) translateY(0) rotate(0deg); }
+      20% { transform: scaleY(-1) translateY(-2.5px) rotate(-4deg); }
+      40% { transform: scaleY(-1) translateY(0.5px) rotate(4deg); }
+      60% { transform: scaleY(-1) translateY(-2px) rotate(-3deg); }
+      80% { transform: scaleY(-1) translateY(0) rotate(2deg); }
     }
 
     /* Cây thông Noel mini và hộp quà lắc lư nhẹ theo quán tính trên tàu */
@@ -270,7 +276,7 @@
         opacity: 0.9;
       }
       100% {
-        transform: translate(var(--sx, -10px), var(--sy, -18px)) scale(2.2);
+        transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(2.2);
         opacity: 0;
       }
     }
@@ -709,7 +715,7 @@
     <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
   </div>
 
-  <!-- LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH -->
+  <!-- LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH (QUAY VÀO TRONG) -->
   <div id="screen-track-layer">
     <div id="screen-rail-border" aria-hidden="true"></div>
 
@@ -754,7 +760,7 @@
     </div>
 
     <!-- Đầu tàu kéo dẫn đường + Đèn pha Spotlight hình nón quét sáng -->
-    <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; offset-anchor: 24% 88%;" title="Chạm vào đoàn tàu!">
+    <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; offset-anchor: 24% 12%;" title="Chạm vào đoàn tàu!">
       <svg width="56" height="20" viewBox="0 0 56 20" fill="none">
         <defs>
           <linearGradient id="headlightCone" x1="22" y1="10" x2="55" y2="10" gradientUnits="userSpaceOnUse">
@@ -1503,7 +1509,7 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
-    /* Cập nhật quỹ đạo viền toàn khung màn hình & chia đều khoảng cách các toa */
+    /* Cập nhật quỹ đạo ngược chiều kim đồng hồ để khi lật toa quay vào trong, đầu tàu vẫn tiến tới */
     function updateScreenTrainPath() {
       const loco = document.getElementById('train-locomotive');
       const car2 = document.getElementById('train-car-2');
@@ -1517,7 +1523,8 @@
       const r = 26;
       const duration = 22; // 22 giây / vòng quanh toàn màn hình
 
-      const pathStr = `path("M ${pad + r},${pad} L ${pad + w - r},${pad} A ${r},${r} 0 0 1 ${pad + w},${pad + r} L ${pad + w},${pad + h - r} A ${r},${r} 0 0 1 ${pad + w - r},${pad + h} L ${pad + r},${pad + h} A ${r},${r} 0 0 1 ${pad},${pad + h - r} L ${pad},${pad + r} A ${r},${r} 0 0 1 ${pad + r},${pad} Z")`;
+      // Chạy ngược chiều kim đồng hồ (CCW) để khi lật scaleY(-1), đầu tàu hướng thẳng về phía trước & nóc quay vào trong
+      const pathStr = `path("M ${pad + w - r},${pad} L ${pad + r},${pad} A ${r},${r} 0 0 0 ${pad},${pad + r} L ${pad},${pad + h - r} A ${r},${r} 0 0 0 ${pad + r},${pad + h} L ${pad + w - r},${pad + h} A ${r},${r} 0 0 0 ${pad + w},${pad + h - r} L ${pad + w},${pad + r} A ${r},${r} 0 0 0 ${pad + w - r},${pad} Z")`;
 
       const perimeter = 2 * (w + h - 4 * r) + 2 * Math.PI * r;
       const speedPxPerSec = perimeter / duration;
@@ -1540,7 +1547,7 @@
       }
     }
 
-    /* Tự động thả hạt khói từ ống khói đầu tàu bay lên dọc theo mép màn hình */
+    /* Tự động thả hạt khói từ ống khói hướng vào phía trung tâm màn hình */
     function startTrainSmokeEmitter() {
       setInterval(() => {
         if (document.hidden) return;
@@ -1558,10 +1565,15 @@
 
         const centerX = lRect.left + lRect.width * 0.5;
         const centerY = lRect.top + lRect.height * 0.5;
+
+        // Tính vector hướng nhẹ từ vị trí tàu vào trung tâm màn hình để khói bay vào trong
+        const toCenterX = (window.innerWidth * 0.5 - centerX) * 0.06;
+        const toCenterY = (window.innerHeight * 0.5 - centerY) * 0.04;
+
         puff.style.left = centerX + 'px';
         puff.style.top = centerY + 'px';
-        puff.style.setProperty('--sx', ((Math.random() - 0.5) * 20).toFixed(0) + 'px');
-        puff.style.setProperty('--sy', (-14 - Math.random() * 14).toFixed(0) + 'px');
+        puff.style.setProperty('--sx', (toCenterX + (Math.random() - 0.5) * 14).toFixed(0) + 'px');
+        puff.style.setProperty('--sy', (toCenterY + (Math.random() - 0.5) * 14).toFixed(0) + 'px');
 
         document.body.appendChild(puff);
         setTimeout(() => puff.remove(), 1360);
