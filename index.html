@@ -2,7 +2,7 @@
 <html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>The Train 1881 - Bar Staff Handbook (Christmas Edition)</title>
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="icon" type="image/png" href="logo.png">
@@ -133,13 +133,20 @@
     }
 
     /* =======================================================
-       2. HEADER GLASSMORPHISM + TÀ VẸT ĐƯỜNG RAY PHÁT SÁNG + ĐOÀN TÀU
+       2. HEADER GLASSMORPHISM + KHÓA SÁT MÉP TRÊN (CHỐNG LỘ THẺ KHI CUỘN)
        ======================================================= */
-    .header-led-wrap {
+    .sticky-top-shield {
       position: sticky;
-      top: 10px;
+      top: 0;
       z-index: 30;
-      background-color: rgba(46, 12, 17, 0.88);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+      padding-bottom: 6px;
+      background: linear-gradient(180deg, #120709 0%, #16080B 82%, rgba(18, 7, 9, 0) 100%);
+    }
+
+    .header-led-wrap {
+      position: relative;
+      background-color: rgba(46, 12, 17, 0.94);
       background-image:
         radial-gradient(circle at 85% 15%, rgba(243, 203, 105, 0.14) 0%, transparent 45%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23F3CB69' stroke-width='1.1' opacity='0.1'%3E%3Cpath d='M15,38 C10,24 28,16 38,26 C48,16 66,24 61,38 C70,40 70,54 58,56 C46,58 24,58 15,54 C6,51 6,40 15,38 Z'/%3E%3Cpath d='M30,40 C30,34 39,34 39,40 C39,44 33,44 33,40'/%3E%3Cpath d='M85,18 C82,10 94,6 100,12 C106,6 116,10 113,18'/%3E%3C/g%3E%3C/svg%3E");
@@ -149,23 +156,12 @@
       -webkit-backdrop-filter: blur(20px);
       border: 1.5px solid rgba(255, 255, 255, 0.92);
       border-radius: 20px;
-      margin: 10px 12px 0 12px;
+      margin: 0 12px;
       box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.65),
+        0 8px 32px rgba(0, 0, 0, 0.72),
         0 0 12px rgba(255, 255, 255, 0.45),
         inset 0 0 14px rgba(255, 255, 255, 0.14);
       overflow: visible;
-    }
-
-    /* Tà vẹt đường ray nhỏ chạy dọc khung viền */
-    .header-led-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -3px;
-      border-radius: 22px;
-      border: 3px dashed rgba(243, 203, 105, 0.32);
-      pointer-events: none;
-      z-index: 25;
     }
 
     .header-led-wrap::after {
@@ -177,24 +173,45 @@
       pointer-events: none;
     }
 
+    /* =======================================================
+       LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH
+       ======================================================= */
+    #screen-track-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 36;
+      overflow: hidden;
+    }
+
+    /* Đường ray mảnh chạy sát viền màn hình */
+    #screen-rail-border {
+      position: fixed;
+      inset: 4px;
+      border-radius: 26px;
+      border: 1.5px dashed rgba(243, 203, 105, 0.32);
+      box-shadow: inset 0 0 12px rgba(243, 203, 105, 0.12);
+      pointer-events: none;
+    }
+
     /* Vệt sáng vàng ấm trên đường ray đuổi theo bánh tàu */
     .rail-spark-trail {
       position: absolute;
       top: 0;
       left: 0;
-      width: 44px;
+      width: 52px;
       height: 5px;
       border-radius: 999px;
-      background: linear-gradient(90deg, transparent 0%, rgba(243, 203, 105, 0.55) 45%, #FFFDF8 100%);
-      box-shadow: 0 0 10px #F3CB69, 0 0 16px rgba(255, 190, 60, 0.85);
+      background: linear-gradient(90deg, transparent 0%, rgba(243, 203, 105, 0.6) 45%, #FFFDF8 100%);
+      box-shadow: 0 0 10px #F3CB69, 0 0 18px rgba(255, 190, 60, 0.9);
       offset-rotate: auto 0deg;
       offset-anchor: 50% 50%;
       pointer-events: none;
-      z-index: 35;
-      animation: orbitBorderTrain 14s linear infinite;
+      z-index: 37;
+      animation: orbitScreenTrain 22s linear infinite;
     }
 
-    /* Từng toa tàu tách rời để uốn lượn mượt theo góc bo viền trắng */
+    /* Từng toa tàu tách rời uốn lượn quanh khung màn hình */
     .train-car-unit {
       position: absolute;
       top: 0;
@@ -204,8 +221,8 @@
       pointer-events: auto;
       cursor: pointer;
       z-index: 42;
-      filter: drop-shadow(0 0 5px rgba(243, 203, 105, 0.85)) drop-shadow(0 0 8px rgba(229, 41, 50, 0.65));
-      animation: orbitBorderTrain 14s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(243, 203, 105, 0.9)) drop-shadow(0 0 10px rgba(229, 41, 50, 0.7));
+      animation: orbitScreenTrain 22s linear infinite;
       transition: filter 0.2s ease;
     }
 
@@ -237,11 +254,11 @@
       50% { transform: rotate(5deg); }
     }
 
-    /* Hạt khói tàu tự động tách ra và tan dần dọc đường ray */
+    /* Hạt khói tàu tự động tách ra và tan dần dọc đường ray màn hình */
     .train-smoke-puff {
-      position: absolute;
+      position: fixed;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255, 253, 248, 0.9) 0%, rgba(243, 203, 105, 0.45) 60%, transparent 100%);
+      background: radial-gradient(circle, rgba(255, 253, 248, 0.92) 0%, rgba(243, 203, 105, 0.48) 60%, transparent 100%);
       pointer-events: none;
       z-index: 38;
       animation: smokeRiseFade 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -258,7 +275,7 @@
       }
     }
 
-    @keyframes orbitBorderTrain {
+    @keyframes orbitScreenTrain {
       0% { offset-distance: 0%; }
       100% { offset-distance: 100%; }
     }
@@ -290,7 +307,6 @@
       color: rgba(247, 239, 225, 0.85);
     }
 
-    /* Viền tuyết mỏng phủ trên đỉnh từng nút danh mục */
     .cat-pill::before {
       content: "";
       position: absolute;
@@ -693,24 +709,22 @@
     <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
   </div>
 
-  <!-- HEADER: VIỀN LED TRẮNG + TÀ VẸT ĐƯỜNG RAY PHÁT SÁNG + ĐOÀN TÀU GIÁNG SINH -->
-  <header id="main-header-box" class="header-led-wrap p-4">
+  <!-- LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH -->
+  <div id="screen-track-layer">
+    <div id="screen-rail-border" aria-hidden="true"></div>
 
     <!-- Vệt sáng vàng ấm trên đường ray đuổi theo bánh tàu -->
     <div id="rail-spark-trail" class="rail-spark-trail" aria-hidden="true"></div>
 
-    <!-- ĐOÀN TÀU GIÁNG SINH 3 TOA TÁCH RỜI UỐN LƯỢN THEO GÓC BO VIỀN TRẮNG -->
     <!-- Toa 1: Toa cuối chở hộp quà Giáng Sinh đỏ - vàng lắc lư -->
     <div id="train-car-1" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 19px; height: 18px;" title="Chạm vào đoàn tàu!">
       <svg width="19" height="18" viewBox="0 0 19 18" fill="none">
-        <!-- Hộp quà trên nóc toa -->
         <g class="cargo-sway">
           <rect x="3" y="2.5" width="4.5" height="4.5" rx="0.6" fill="#F3CB69" stroke="#8B1115" stroke-width="0.6"/>
           <line x1="5.25" y1="2.5" x2="5.25" y2="7" stroke="#E52932" stroke-width="0.9"/>
           <rect x="8.5" y="1.5" width="5" height="5.5" rx="0.6" fill="#E52932" stroke="#F3CB69" stroke-width="0.6"/>
           <line x1="11" y1="1.5" x2="11" y2="7" stroke="#F3CB69" stroke-width="0.9"/>
         </g>
-        <!-- Thân toa -->
         <rect x="1" y="7" width="15" height="7" rx="1.5" fill="#E52932" stroke="#F3CB69" stroke-width="0.8"/>
         <rect x="3.5" y="8.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
         <rect x="9.5" y="8.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
@@ -723,7 +737,6 @@
     <!-- Toa 2: Toa giữa xanh Noel chở cây thông có ngôi sao phát sáng -->
     <div id="train-car-2" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 20px; height: 20px;" title="Chạm vào đoàn tàu!">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <!-- Cây thông Noel mini lắc lư -->
         <g class="cargo-sway">
           <polygon points="9,2.2 4.8,6.5 13.2,6.5" fill="#22C55E"/>
           <polygon points="9,4.5 4,9 14,9" fill="#16A34A"/>
@@ -731,7 +744,6 @@
           <circle cx="7.5" cy="6.2" r="0.7" fill="#FF3B42"/>
           <circle cx="10.8" cy="7.5" r="0.7" fill="#F3CB69"/>
         </g>
-        <!-- Thân toa -->
         <rect x="1" y="9" width="16" height="7" rx="1.5" fill="#15803D" stroke="#F3CB69" stroke-width="0.8"/>
         <rect x="3.8" y="10.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
         <rect x="10.2" y="10.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
@@ -751,103 +763,104 @@
             <stop offset="100%" stop-color="#F3CB69" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <!-- Tia sáng hình nón (Spotlight) quét phía trước mũi đầu tàu -->
         <polygon points="22.5,9.5 55,2.5 55,18.5 22.5,11.5" fill="url(#headlightCone)"/>
-        <!-- Cabin & Nồi hơi đầu tàu -->
         <rect x="1" y="6.5" width="8.5" height="8.5" rx="1.2" fill="#E52932" stroke="#F3CB69" stroke-width="0.85"/>
         <rect x="3.2" y="8.2" width="4.2" height="2.8" rx="0.5" fill="#FFF7D6"/>
         <rect x="9.5" y="8.8" width="12.5" height="6.2" rx="1.2" fill="#B91C1C" stroke="#F3CB69" stroke-width="0.85"/>
-        <!-- Ống khói -->
         <rect x="16.5" y="4.8" width="3.2" height="4" rx="0.5" fill="#F3CB69"/>
-        <!-- Mũi rẽ tuyết & Đèn pha vàng rực -->
         <polygon points="22,10.5 26.8,15 22,15" fill="#F3CB69"/>
         <circle cx="22.8" cy="10.2" r="1.8" fill="#FFFDF8"/>
-        <!-- Bánh xe vàng kim -->
         <circle cx="5.2" cy="16.5" r="2" fill="#F3CB69"/>
         <circle cx="13" cy="16.5" r="1.6" fill="#F3CB69"/>
         <circle cx="18.8" cy="16.5" r="1.6" fill="#F3CB69"/>
       </svg>
     </div>
+  </div>
 
-    <!-- Cành thông & Quả châu Giáng Sinh góc phải trên -->
-    <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-85 z-20" viewBox="0 0 110 70" fill="none">
-      <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M102,6 L94,14 M92,8 L84,18 M82,12 L74,22 M72,16 L64,26 M98,16 L90,26 M88,20 L80,30 M78,25 L70,35" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round"/>
-      <circle cx="88" cy="14" r="3.5" fill="#E52932"/>
-      <circle cx="96" cy="22" r="3" fill="#F3CB69"/>
-      <circle cx="78" cy="18" r="2.8" fill="#E52932"/>
-    </svg>
+  <!-- LỚP CHE KÍN KHOẢNG HỞ ĐỈNH MÀN HÌNH + HEADER VIỀN LED TRẮNG -->
+  <div class="sticky-top-shield">
+    <header id="main-header-box" class="header-led-wrap p-4">
 
-    <!-- Cành thông nhỏ góc trái dưới -->
-    <svg class="absolute bottom-1 left-1 w-14 h-10 pointer-events-none opacity-65 z-20" viewBox="0 0 60 40" fill="none">
-      <path d="M2,38 Q22,34 40,22" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
-      <path d="M10,36 L16,28 M20,33 L26,24 M30,28 L35,20" stroke="#22C55E" stroke-width="1.3" stroke-linecap="round"/>
-      <circle cx="18" cy="33" r="2.5" fill="#E52932"/>
-      <circle cx="26" cy="30" r="2" fill="#F3CB69"/>
-    </svg>
+      <!-- Cành thông & Quả châu Giáng Sinh góc phải trên -->
+      <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-85 z-20" viewBox="0 0 110 70" fill="none">
+        <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M102,6 L94,14 M92,8 L84,18 M82,12 L74,22 M72,16 L64,26 M98,16 L90,26 M88,20 L80,30 M78,25 L70,35" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="88" cy="14" r="3.5" fill="#E52932"/>
+        <circle cx="96" cy="22" r="3" fill="#F3CB69"/>
+        <circle cx="78" cy="18" r="2.8" fill="#E52932"/>
+      </svg>
 
-    <!-- Dây đèn LED Giáng Sinh nhấp nháy dọc cạnh dưới Header -->
-    <div class="xmas-lights-bar" aria-hidden="true">
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span>
-    </div>
+      <!-- Cành thông nhỏ góc trái dưới -->
+      <svg class="absolute bottom-1 left-1 w-14 h-10 pointer-events-none opacity-65 z-20" viewBox="0 0 60 40" fill="none">
+        <path d="M2,38 Q22,34 40,22" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10,36 L16,28 M20,33 L26,24 M30,28 L35,20" stroke="#22C55E" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="18" cy="33" r="2.5" fill="#E52932"/>
+        <circle cx="26" cy="30" r="2" fill="#F3CB69"/>
+      </svg>
 
-    <div class="relative z-10 flex items-center justify-between mb-3.5">
-      <div class="flex items-center gap-3.5">
-        <div class="relative">
-          <!-- Mũ Ông Già Noel mini trên góc logo -->
-          <svg class="w-8 h-8 -top-3.5 -left-2.5 absolute z-20 -rotate-12 drop-shadow" viewBox="0 0 40 40" fill="none">
-            <path d="M8,26 C11,12 24,8 33,14 C28,17 25,22 26,27 Z" fill="#E52932"/>
-            <rect x="6" y="25" width="22" height="5.5" rx="2.75" fill="#FFFDF9"/>
-            <circle cx="34" cy="14" r="3.2" fill="#FFFDF9"/>
-          </svg>
-          <img src="logo.png" alt="The Train 1881" loading="lazy" decoding="async" class="w-[52px] h-[52px] rounded-full object-cover ring-2 ring-[#F3CB69]/85 shadow-lg">
-          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#22090D]" title="Bar Online"></span>
-        </div>
-        <div class="flex flex-col justify-center">
-          <h1 class="neon-led-red text-[21px] leading-none">
-            THE TRAIN 1881
-          </h1>
-          <div onclick="triggerSnowStorm(event)" class="flex items-center gap-1.5 mt-1.5 cursor-pointer select-none active:scale-95 transition-transform" title="Chạm để gọi tuyết rơi!">
-            <span class="text-[11px] text-[#F3CB69]">❄</span>
-            <p class="text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.22em]" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
-              CHRISTMAS VERSION ❄
-            </p>
-          </div>
-        </div>
+      <!-- Dây đèn LED Giáng Sinh nhấp nháy dọc cạnh dưới Header -->
+      <div class="xmas-lights-bar" aria-hidden="true">
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
       </div>
 
-      <span id="recipe-count" class="shrink-0 z-10 text-xs font-bold bg-black/45 text-[#F3CB69] px-3 py-1.5 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow">
-        -- món
-      </span>
-    </div>
+      <div class="relative z-10 flex items-center justify-between mb-3.5">
+        <div class="flex items-center gap-3.5">
+          <div class="relative">
+            <!-- Mũ Ông Già Noel mini trên góc logo -->
+            <svg class="w-8 h-8 -top-3.5 -left-2.5 absolute z-20 -rotate-12 drop-shadow" viewBox="0 0 40 40" fill="none">
+              <path d="M8,26 C11,12 24,8 33,14 C28,17 25,22 26,27 Z" fill="#E52932"/>
+              <rect x="6" y="25" width="22" height="5.5" rx="2.75" fill="#FFFDF9"/>
+              <circle cx="34" cy="14" r="3.2" fill="#FFFDF9"/>
+            </svg>
+            <img src="logo.png" alt="The Train 1881" loading="lazy" decoding="async" class="w-[52px] h-[52px] rounded-full object-cover ring-2 ring-[#F3CB69]/85 shadow-lg">
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#22090D]" title="Bar Online"></span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <h1 class="neon-led-red text-[21px] leading-none">
+              THE TRAIN 1881
+            </h1>
+            <div onclick="triggerSnowStorm(event)" class="flex items-center gap-1.5 mt-1.5 cursor-pointer select-none active:scale-95 transition-transform" title="Chạm để gọi tuyết rơi!">
+              <span class="text-[11px] text-[#F3CB69]">❄</span>
+              <p class="text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.22em]" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
+                CHRISTMAS VERSION ❄
+              </p>
+            </div>
+          </div>
+        </div>
 
-    <!-- Thanh tìm kiếm Glass có viền tuyết đọng -->
-    <div class="relative z-10 w-full snow-cap-search">
-      <input type="text" id="search-input" onkeyup="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
-        class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] placeholder-[#F7EFE1]/50 text-sm focus:outline-none focus:border-[#F3CB69]/80 focus:bg-black/60 transition-all">
-      <svg class="w-4 h-4 text-[#F3CB69]/85 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-      </svg>
-      <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-xs text-white/60 hover:text-white px-1.5 py-0.5 rounded bg-white/15">✕</button>
-    </div>
+        <span id="recipe-count" class="shrink-0 z-10 text-xs font-bold bg-black/45 text-[#F3CB69] px-3 py-1.5 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow">
+          -- món
+        </span>
+      </div>
 
-    <!-- Bộ lọc danh mục có viền tuyết đọng -->
-    <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-1 text-xs">
-      <button onclick="setTab('All', this)" class="cat-pill active-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🎄 Tất cả</button>
-      <button onclick="setTab('Cocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍸 Cocktail</button>
-      <button onclick="setTab('Mocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍹 Mocktail</button>
-      <button onclick="setTab('Alcoholic', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🥃 Alcoholic</button>
-      <button onclick="setTab('Shots', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍺 Beer Upside Down</button>
-    </div>
-  </header>
+      <!-- Thanh tìm kiếm Glass có viền tuyết đọng -->
+      <div class="relative z-10 w-full snow-cap-search">
+        <input type="text" id="search-input" onkeyup="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] placeholder-[#F7EFE1]/50 text-sm focus:outline-none focus:border-[#F3CB69]/80 focus:bg-black/60 transition-all">
+        <svg class="w-4 h-4 text-[#F3CB69]/85 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-xs text-white/60 hover:text-white px-1.5 py-0.5 rounded bg-white/15">✕</button>
+      </div>
+
+      <!-- Bộ lọc danh mục có viền tuyết đọng -->
+      <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-1 text-xs">
+        <button onclick="setTab('All', this)" class="cat-pill active-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🎄 Tất cả</button>
+        <button onclick="setTab('Cocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍸 Cocktail</button>
+        <button onclick="setTab('Mocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍹 Mocktail</button>
+        <button onclick="setTab('Alcoholic', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🥃 Alcoholic</button>
+        <button onclick="setTab('Shots', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍺 Beer Upside Down</button>
+      </div>
+    </header>
+  </div>
 
   <!-- DANH SÁCH MÓN: THẺ ĐỎ RƯỢU VANG ẤM SÁNG + HOA VĂN -->
-  <main class="px-3.5 pt-4 max-w-4xl mx-auto">
+  <main class="px-3.5 pt-3 max-w-4xl mx-auto">
     <div id="recipe-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
       <!-- COCKTAIL CLASSIC & SIGNATURE -->
@@ -1047,7 +1060,7 @@
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vodka • Chanh • Lòng trắng trứng • Bitters</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="whiskey sour jack daniels bitters chanh trung" onclick="showDetail('Whiskey Sour', 'Cocktail', 'Double Shake', ['60ml Jimbean', '6-8 dash Angostura bitters', '1.5 quả Chanh', '15ml Đường', '1 Lòng trắng trứng'], 'Shake lò xo không đá 15s. Thêm đá shake 10s. Lọc rót ra ly.', 'Vỏ cam decor')">
+      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="whiskey sour jack daniels bitters chanh trung" onclick="showDetail('Whiskey Sour', 'Cocktail', 'Double Shake', ['60ml Jimbean', '6-8 dash Angostura bitters', '1.5 quả Chanh', '15ml Đường', '1 Lòng trắng trứng'], 'Shake lò xo không đá 15s. Thêm đá shake tiếp 10s. Lọc rót ra ly.', 'Vỏ cam decor')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Whiskey Sour</h3>
         <p class="text-xs text-train-gold mb-2">Double Shake</p>
@@ -1232,7 +1245,6 @@
 
     <!-- Header bảng công thức có trang trí Giáng Sinh & dây đèn LED -->
     <div class="relative pt-3 px-5 pb-4 border-b border-[#F3CB69]/25 bg-gradient-to-b from-[#3A1117]/85 to-transparent rounded-t-[28px] overflow-hidden z-10">
-      <!-- Cành thông & Quả châu Giáng Sinh góc phải trên trong Modal -->
       <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-80 z-10" viewBox="0 0 110 70" fill="none">
         <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M102,6 L94,14 M92,8 L84,18 M82,12 L74,22 M72,16 L64,26 M98,16 L90,26 M88,20 L80,30 M78,25 L70,35" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round"/>
@@ -1241,7 +1253,6 @@
         <circle cx="78" cy="18" r="2.8" fill="#E52932"/>
       </svg>
 
-      <!-- Dây đèn LED Giáng Sinh nhấp nháy dọc đường viền Header Modal -->
       <div class="xmas-lights-bar" aria-hidden="true">
         <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
         <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
@@ -1251,7 +1262,6 @@
         <span class="xmas-bulb"></span>
       </div>
 
-      <!-- Handle bar -->
       <div class="flex justify-center mb-3 relative z-20">
         <div class="w-12 h-1.5 bg-white/35 rounded-full"></div>
       </div>
@@ -1271,7 +1281,6 @@
         </div>
 
         <div class="flex items-center gap-2.5 shrink-0">
-          <!-- Con dấu tròn CHRISTMAS 1881 phát sáng -->
           <div class="xmas-stamp-glow w-12 h-12 rounded-full bg-gradient-to-br from-[#3A1117] to-[#1A0709] border-2 border-[#F3CB69]/85 flex items-center justify-center relative select-none">
             <div class="w-[40px] h-[40px] rounded-full border border-dashed border-[#F3CB69]/60 flex flex-col items-center justify-center">
               <span class="text-[6.5px] font-extrabold uppercase tracking-[0.1em] text-[#F3CB69] leading-none">CHRISTMAS</span>
@@ -1279,7 +1288,6 @@
             </div>
           </div>
 
-          <!-- Nút đóng -->
           <button type="button" onclick="closeSheet()" class="w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white/90 flex items-center justify-center hover:bg-train-red transition-colors">
             ✕
           </button>
@@ -1290,9 +1298,7 @@
     <!-- Nội dung chính trong Sheet -->
     <div class="p-5 pt-3.5 space-y-5 relative z-10">
 
-      <!-- Thanh công cụ nhanh: Nhân định lượng (x1 x2 x3) + Xem cốc + Bar Timer -->
       <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/[0.06] border border-[#F3CB69]/20">
-        <!-- Multiplier -->
         <div class="flex items-center gap-1.5">
           <span class="text-[11px] font-bold uppercase tracking-wider text-white/60 mr-0.5">Ly:</span>
           <button onclick="requestMultiplier(1)" data-mult="1" class="mult-btn active px-2.5 py-1 rounded-lg text-xs font-bold">x1</button>
@@ -1300,7 +1306,6 @@
           <button onclick="requestMultiplier(3)" data-mult="3" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-bold">x3</button>
         </div>
 
-        <!-- Nút Xem ảnh cốc rượu + Quick Bar Timer -->
         <div class="flex items-center gap-1.5">
           <button onclick="openDrinkPhotoModal()" class="px-2.5 py-1 rounded-lg bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 border border-[#F3CB69]/45 text-[11px] font-bold text-[#F3CB69] transition-all">📷 Xem cốc</button>
           <button onclick="startBarTimer(15)" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white/85 transition-all">⏱ 15s</button>
@@ -1309,7 +1314,6 @@
         </div>
       </div>
 
-      <!-- Thành phần & Định lượng -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
@@ -1321,13 +1325,11 @@
         <div id="sheet-ingredients" class="grid grid-cols-1 gap-2"></div>
       </div>
 
-      <!-- Các bước thực hiện (Checklist tương tác) -->
       <div>
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">❄ Các bước pha chế</h3>
         <div id="sheet-steps" class="space-y-2"></div>
       </div>
 
-      <!-- Trang trí (Garnish) -->
       <div id="sheet-garnish-box" class="garnish-xmas-box flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#8B1115]/45 to-transparent border border-[#E52932]/45">
         <div>
           <span class="block text-[10px] font-bold uppercase tracking-wider text-white/60">Trang trí (Garnish)</span>
@@ -1336,7 +1338,6 @@
         <span class="tree-wobble text-2xl">🎄</span>
       </div>
 
-      <!-- Nút hành động dưới cùng -->
       <div class="grid grid-cols-3 gap-2.5 pt-1 pb-2">
         <button onclick="closeSheet()" class="col-span-1 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-bold text-white/90 transition-all">
           Quay lại
@@ -1502,27 +1503,25 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
-    /* Cập nhật quỹ đạo viền trắng & chia đều khoảng cách các toa theo chu vi thực tế */
-    function updateBorderTrainPath() {
-      const header = document.getElementById('main-header-box');
+    /* Cập nhật quỹ đạo viền toàn khung màn hình & chia đều khoảng cách các toa */
+    function updateScreenTrainPath() {
       const loco = document.getElementById('train-locomotive');
       const car2 = document.getElementById('train-car-2');
       const car1 = document.getElementById('train-car-1');
       const railTrail = document.getElementById('rail-spark-trail');
-      if (!header || !loco) return;
+      if (!loco) return;
 
-      const w = header.offsetWidth;
-      const h = header.offsetHeight;
-      const r = 19;
-      const duration = 14; // 14 giây / vòng
+      const pad = 4; // Khớp với inset: 4px của #screen-rail-border
+      const w = window.innerWidth - pad * 2;
+      const h = window.innerHeight - pad * 2;
+      const r = 26;
+      const duration = 22; // 22 giây / vòng quanh toàn màn hình
 
-      const pathStr = `path("M ${r},0 L ${w - r},0 A ${r},${r} 0 0 1 ${w},${r} L ${w},${h - r} A ${r},${r} 0 0 1 ${w - r},${h} L ${r},${h} A ${r},${r} 0 0 1 0,${h - r} L 0,${r} A ${r},${r} 0 0 1 ${r},0 Z")`;
+      const pathStr = `path("M ${pad + r},${pad} L ${pad + w - r},${pad} A ${r},${r} 0 0 1 ${pad + w},${pad + r} L ${pad + w},${pad + h - r} A ${r},${r} 0 0 1 ${pad + w - r},${pad + h} L ${pad + r},${pad + h} A ${r},${r} 0 0 1 ${pad},${pad + h - r} L ${pad},${pad + r} A ${r},${r} 0 0 1 ${pad + r},${pad} Z")`;
 
-      // Tính chu vi đường ray thực tế (px) để quy đổi chính xác khoảng cách px -> giây
       const perimeter = 2 * (w + h - 4 * r) + 2 * Math.PI * r;
       const speedPxPerSec = perimeter / duration;
 
-      // Khoảng cách tâm giữa các toa (23px tạo khe hở thanh nối vừa khít)
       const gapLocoToCar2 = 23 / speedPxPerSec;
       const gapLocoToCar1 = 45 / speedPxPerSec;
       const gapTrail = 24 / speedPxPerSec;
@@ -1541,15 +1540,13 @@
       }
     }
 
-    /* Tự động thả hạt khói từ ống khói đầu tàu bay lên dọc theo quỹ đạo */
+    /* Tự động thả hạt khói từ ống khói đầu tàu bay lên dọc theo mép màn hình */
     function startTrainSmokeEmitter() {
       setInterval(() => {
         if (document.hidden) return;
-        const header = document.getElementById('main-header-box');
         const loco = document.getElementById('train-locomotive');
-        if (!header || !loco) return;
+        if (!loco) return;
 
-        const hRect = header.getBoundingClientRect();
         const lRect = loco.getBoundingClientRect();
         if (lRect.width === 0) return;
 
@@ -1559,15 +1556,14 @@
         puff.style.width = size + 'px';
         puff.style.height = size + 'px';
 
-        // Tâm đầu tàu tương đối so với Header
-        const centerX = lRect.left - hRect.left + lRect.width * 0.25;
-        const centerY = lRect.top - hRect.top + lRect.height * 0.35;
+        const centerX = lRect.left + lRect.width * 0.5;
+        const centerY = lRect.top + lRect.height * 0.5;
         puff.style.left = centerX + 'px';
         puff.style.top = centerY + 'px';
         puff.style.setProperty('--sx', ((Math.random() - 0.5) * 20).toFixed(0) + 'px');
         puff.style.setProperty('--sy', (-14 - Math.random() * 14).toFixed(0) + 'px');
 
-        header.appendChild(puff);
+        document.body.appendChild(puff);
         setTimeout(() => puff.remove(), 1360);
       }, 280);
     }
@@ -1586,7 +1582,7 @@
       const loco = document.getElementById('train-locomotive');
       if (loco) {
         const rect = loco.getBoundingClientRect();
-        spawnSparks(rect.left + rect.width * 0.25, rect.top + rect.height * 0.5, 16, ['❄', '🔔', '✨', '🎄', '⭐']);
+        spawnSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 16, ['❄', '🔔', '✨', '🎄', '⭐']);
       }
     }
 
@@ -1658,7 +1654,6 @@
         }
       }
 
-      // Khởi tạo bokeh ánh nến vàng ấm bên trong Modal công thức
       const bokehLayer = document.getElementById('modal-bokeh-layer');
       if (bokehLayer) {
         for (let i = 0; i < 18; i++) {
@@ -1687,7 +1682,6 @@
         spawnSparks(e.clientX, e.clientY, 6);
       });
 
-      // Bắt sự kiện vuốt nhanh danh sách để gọi đợt tuyết rơi
       let touchStartY = 0;
       let touchStartTime = 0;
       document.addEventListener('touchstart', (e) => {
@@ -1707,7 +1701,6 @@
         }
       }, { passive: true });
 
-      // Bắt sự kiện lắc điện thoại (Shake) trên thiết bị di động
       let lastAcc = { x: 0, y: 0, z: 0 };
       window.addEventListener('devicemotion', (e) => {
         const acc = e.accelerationIncludingGravity;
@@ -2043,19 +2036,14 @@
       upgradeCardsUI();
       initChristmasSnow();
       filterItems();
-      updateBorderTrainPath();
+      updateScreenTrainPath();
       startTrainSmokeEmitter();
 
-      const headerEl = document.getElementById('main-header-box');
-      if (headerEl && 'ResizeObserver' in window) {
-        new ResizeObserver(updateBorderTrainPath).observe(headerEl);
-      }
-      window.addEventListener('resize', updateBorderTrainPath);
+      window.addEventListener('resize', updateScreenTrainPath);
     });
   </script>
 
   <script>
-    // Kiểm tra cập nhật mỗi 12 tiếng 1 lần (12 * 60 * 60 * 1000 ms)
     const CHECK_INTERVAL = 12 * 60 * 60 * 1000;
 
     async function checkAndReloadIfUpdated() {
