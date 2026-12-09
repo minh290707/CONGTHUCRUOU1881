@@ -174,7 +174,7 @@
     }
 
     /* =======================================================
-       LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH (QUAY VÀO TRONG)
+       LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH
        ======================================================= */
     #screen-track-layer {
       position: fixed;
@@ -211,12 +211,12 @@
       animation: orbitScreenTrain 22s linear infinite;
     }
 
-    /* Từng toa tàu tách rời, xoay ngược 180deg và neo đúng bánh xe (88%) vào đường ray */
+    /* Từng toa tàu tách rời, chạy đúng chiều kim đồng hồ & bánh xe bám sát viền ngoài */
     .train-car-unit {
       position: absolute;
       top: 0;
       left: 0;
-      offset-rotate: auto 180deg;
+      offset-rotate: auto 0deg;
       offset-anchor: 50% 88%;
       pointer-events: auto;
       cursor: pointer;
@@ -254,23 +254,25 @@
       50% { transform: rotate(5deg); }
     }
 
-    /* Hạt khói tàu tự động tách ra và tan dần dọc đường ray màn hình */
+    /* Hạt khói tàu bốc ra từ ống khói đầu tàu và bay ngược về phía sau */
     .train-smoke-puff {
       position: fixed;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255, 253, 248, 0.92) 0%, rgba(243, 203, 105, 0.48) 60%, transparent 100%);
+      background: radial-gradient(circle, rgba(255, 253, 248, 0.95) 0%, rgba(243, 203, 105, 0.55) 55%, rgba(255, 255, 255, 0) 100%);
+      box-shadow: 0 0 6px rgba(255, 253, 248, 0.65);
       pointer-events: none;
-      z-index: 38;
-      animation: smokeRiseFade 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 43;
+      transform: translate(-50%, -50%) scale(0.45);
+      animation: smokeTrailFade 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes smokeRiseFade {
+    @keyframes smokeTrailFade {
       0% {
-        transform: translate(0, 0) scale(0.5);
-        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.45);
+        opacity: 0.95;
       }
       100% {
-        transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(2.2);
+        transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px))) scale(2.4);
         opacity: 0;
       }
     }
@@ -709,7 +711,7 @@
     <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
   </div>
 
-  <!-- LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH (QUAY VÀO TRONG) -->
+  <!-- LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY VÒNG QUANH KHUNG MÀN HÌNH -->
   <div id="screen-track-layer">
     <div id="screen-rail-border" aria-hidden="true"></div>
 
@@ -753,7 +755,7 @@
       </svg>
     </div>
 
-    <!-- Đầu tàu kéo dẫn đường + Đèn pha Spotlight hình nón quét sáng -->
+    <!-- Đầu tàu kéo dẫn đường tiến đúng chiều chạy + Đèn pha Spotlight hình nón quét sáng -->
     <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; offset-anchor: 24% 88%;" title="Chạm vào đoàn tàu!">
       <svg width="56" height="20" viewBox="0 0 56 20" fill="none">
         <defs>
@@ -1517,7 +1519,7 @@
       const r = 26;
       const duration = 22; // 22 giây / vòng quanh toàn màn hình
 
-      // Chạy thuận kim đồng hồ (CW) kết hợp với offset-rotate: auto 180deg -> đầu tàu tiến tới & bánh xe bám sát viền ngoài
+      // Chạy thuận kim đồng hồ (CW) kết hợp offset-rotate: auto 0deg -> đầu tàu tiến đúng về phía trước & bánh xe bám sát đường ray ngoài
       const pathStr = `path("M ${pad + r},${pad} L ${pad + w - r},${pad} A ${r},${r} 0 0 1 ${pad + w},${pad + r} L ${pad + w},${pad + h - r} A ${r},${r} 0 0 1 ${pad + w - r},${pad + h} L ${pad + r},${pad + h} A ${r},${r} 0 0 1 ${pad},${pad + h - r} L ${pad},${pad + r} A ${r},${r} 0 0 1 ${pad + r},${pad} Z")`;
 
       const perimeter = 2 * (w + h - 4 * r) + 2 * Math.PI * r;
@@ -1541,36 +1543,64 @@
       }
     }
 
-    /* Tự động thả hạt khói từ ống khói hướng vào phía trung tâm màn hình */
+    /* Tự động thả hạt khói bốc ra trực tiếp từ ống khói đầu tàu và bay ngược về phía sau */
     function startTrainSmokeEmitter() {
+      let prevX = null;
+      let prevY = null;
+
       setInterval(() => {
-        if (document.hidden) return;
         const loco = document.getElementById('train-locomotive');
         if (!loco) return;
 
         const lRect = loco.getBoundingClientRect();
         if (lRect.width === 0) return;
 
+        // Tâm hộp bao hiện tại của đầu tàu
+        const cx = lRect.left + lRect.width * 0.5;
+        const cy = lRect.top + lRect.height * 0.5;
+
+        if (document.hidden || prevX === null) {
+          prevX = cx;
+          prevY = cy;
+          return;
+        }
+
+        const dx = cx - prevX;
+        const dy = cy - prevY;
+        const dist = Math.hypot(dx, dy);
+        prevX = cx;
+        prevY = cy;
+
+        if (dist < 0.2) return;
+
+        // Vector hướng di chuyển (ux, uy) và vector hướng lên ống khói (nx, ny)
+        const ux = dx / dist;
+        const uy = dy / dist;
+        const nx = uy;
+        const ny = -ux;
+
+        // Vị trí chính xác của ống khói trên đầu tàu
+        const chimneyX = cx - ux * 8 + nx * 7;
+        const chimneyY = cy - uy * 8 + ny * 7;
+
         const puff = document.createElement('span');
         puff.className = 'train-smoke-puff';
-        const size = (4 + Math.random() * 4).toFixed(1);
+        const size = (4.5 + Math.random() * 4.5).toFixed(1);
         puff.style.width = size + 'px';
         puff.style.height = size + 'px';
+        puff.style.left = chimneyX.toFixed(1) + 'px';
+        puff.style.top = chimneyY.toFixed(1) + 'px';
 
-        const centerX = lRect.left + lRect.width * 0.5;
-        const centerY = lRect.top + lRect.height * 0.5;
+        // Khói bốc cao lên khỏi ống khói và tạt ngược về phía đuôi tàu
+        const trailX = -ux * (18 + Math.random() * 14) + nx * (14 + Math.random() * 10);
+        const trailY = -uy * (18 + Math.random() * 14) + ny * (14 + Math.random() * 10);
 
-        const toCenterX = (window.innerWidth * 0.5 - centerX) * 0.06;
-        const toCenterY = (window.innerHeight * 0.5 - centerY) * 0.04;
-
-        puff.style.left = centerX + 'px';
-        puff.style.top = centerY + 'px';
-        puff.style.setProperty('--sx', (toCenterX + (Math.random() - 0.5) * 14).toFixed(0) + 'px');
-        puff.style.setProperty('--sy', (toCenterY + (Math.random() - 0.5) * 14).toFixed(0) + 'px');
+        puff.style.setProperty('--sx', trailX.toFixed(1) + 'px');
+        puff.style.setProperty('--sy', trailY.toFixed(1) + 'px');
 
         document.body.appendChild(puff);
-        setTimeout(() => puff.remove(), 1360);
-      }, 280);
+        setTimeout(() => puff.remove(), 1560);
+      }, 160);
     }
 
     /* Tương tác khi chạm vào đoàn tàu: lóe sáng đèn pha, rung nhẹ và bung pháo hoa Giáng Sinh */
