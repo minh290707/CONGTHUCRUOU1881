@@ -58,7 +58,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =======================================================
-       HIỆU ỨNG TUYẾT RƠI LẤT PHẤT (HIỂN THỊ CẢ TRONG MODAL)
+       HIỆU ỨNG TUYẾT RƠI LẤT PHẤT & ĐỔ TUYẾT KHI VUỐT/LẮC
        ======================================================= */
     #snow-container {
       position: fixed;
@@ -78,6 +78,17 @@
       animation: snowfall linear infinite;
     }
 
+    .burst-snowflake {
+      position: fixed;
+      top: -18px;
+      color: #FFFDF8;
+      user-select: none;
+      pointer-events: none;
+      z-index: 58;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 12px rgba(243, 203, 105, 0.5);
+      animation: burstSnowfall cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
     @keyframes snowfall {
       0% {
         transform: translateY(-10px) translateX(0) rotate(0deg);
@@ -95,6 +106,20 @@
       }
     }
 
+    @keyframes burstSnowfall {
+      0% {
+        transform: translateY(-10px) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(105vh) translateX(var(--burst-drift, 45px)) rotate(540deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
     /* =======================================================
        HIỆU ỨNG CHỮ MẠ VÀNG PHÁT SÁNG CHO TÊN CỐC RƯỢU
        ======================================================= */
@@ -108,7 +133,7 @@
     }
 
     /* =======================================================
-       2. HEADER GLASSMORPHISM + HOA VĂN MÂY XOÁY + VIỀN LED TRẮNG + ĐOÀN TÀU CHẠY VÒNG QUANH VIỀN
+       2. HEADER GLASSMORPHISM + TÀ VẸT ĐƯỜNG RAY PHÁT SÁNG + ĐOÀN TÀU
        ======================================================= */
     .header-led-wrap {
       position: sticky;
@@ -132,13 +157,41 @@
       overflow: visible;
     }
 
+    /* Tà vẹt đường ray nhỏ chạy dọc khung viền */
     .header-led-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 22px;
+      border: 3px dashed rgba(243, 203, 105, 0.32);
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .header-led-wrap::after {
       content: "";
       position: absolute;
       inset: 4px;
       border-radius: 15px;
-      border: 1px solid rgba(243, 203, 105, 0.25);
+      border: 1px solid rgba(243, 203, 105, 0.22);
       pointer-events: none;
+    }
+
+    /* Vệt sáng vàng ấm trên đường ray đuổi theo bánh tàu */
+    .rail-spark-trail {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, rgba(243, 203, 105, 0.55) 45%, #FFFDF8 100%);
+      box-shadow: 0 0 10px #F3CB69, 0 0 16px rgba(255, 190, 60, 0.85);
+      offset-rotate: auto 0deg;
+      offset-anchor: 50% 50%;
+      pointer-events: none;
+      z-index: 35;
+      animation: orbitBorderTrain 14s linear infinite;
     }
 
     /* Từng toa tàu tách rời để uốn lượn mượt theo góc bo viền trắng */
@@ -148,15 +201,120 @@
       left: 0;
       offset-rotate: auto 0deg;
       offset-anchor: 50% 88%;
-      pointer-events: none;
-      z-index: 40;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 42;
       filter: drop-shadow(0 0 5px rgba(243, 203, 105, 0.85)) drop-shadow(0 0 8px rgba(229, 41, 50, 0.65));
       animation: orbitBorderTrain 14s linear infinite;
+      transition: filter 0.2s ease;
+    }
+
+    /* Hiệu ứng rung & lóe đèn pha khi chạm vào tàu */
+    .train-car-unit.train-honk {
+      filter: drop-shadow(0 0 12px #FFFDF8) drop-shadow(0 0 18px #F3CB69) brightness(1.35) !important;
+    }
+
+    .train-car-unit.train-honk svg {
+      animation: trainShake 0.45s ease-in-out;
+    }
+
+    @keyframes trainShake {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      20% { transform: translateY(-2.5px) rotate(-4deg); }
+      40% { transform: translateY(0.5px) rotate(4deg); }
+      60% { transform: translateY(-2px) rotate(-3deg); }
+      80% { transform: translateY(0) rotate(2deg); }
+    }
+
+    /* Cây thông Noel mini và hộp quà lắc lư nhẹ theo quán tính trên tàu */
+    .cargo-sway {
+      transform-origin: bottom center;
+      animation: cargoInertia 1.8s ease-in-out infinite;
+    }
+
+    @keyframes cargoInertia {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* Hạt khói tàu tự động tách ra và tan dần dọc đường ray */
+    .train-smoke-puff {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 253, 248, 0.9) 0%, rgba(243, 203, 105, 0.45) 60%, transparent 100%);
+      pointer-events: none;
+      z-index: 38;
+      animation: smokeRiseFade 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes smokeRiseFade {
+      0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(var(--sx, -10px), var(--sy, -18px)) scale(2.2);
+        opacity: 0;
+      }
     }
 
     @keyframes orbitBorderTrain {
       0% { offset-distance: 0%; }
       100% { offset-distance: 100%; }
+    }
+
+    /* =======================================================
+       TUYẾT ĐỌNG TỰ NHIÊN TRÊN KHUNG TÌM KIẾM & NÚT DANH MỤC
+       ======================================================= */
+    .snow-cap-search {
+      position: relative;
+    }
+    .snow-cap-search::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 14px;
+      right: 14px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.82) 18%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.78) 82%, transparent 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 2px 7px rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .cat-pill {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(247, 239, 225, 0.16);
+      color: rgba(247, 239, 225, 0.85);
+    }
+
+    /* Viền tuyết mỏng phủ trên đỉnh từng nút danh mục */
+    .cat-pill::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 10px;
+      right: 10px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.85) 30%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.85) 70%, transparent 100%);
+      border-radius: 999px;
+      box-shadow: 0 1px 4px rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+
+    .cat-pill:hover {
+      background: rgba(229, 41, 50, 0.22);
+      border-color: rgba(229, 41, 50, 0.45);
+    }
+
+    .active-tab {
+      background: linear-gradient(135deg, #E52932 0%, #9E1419 100%) !important;
+      color: #FFF9F0 !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+      box-shadow: 0 4px 14px rgba(229, 41, 50, 0.5);
+      font-weight: 700;
     }
 
     /* Dây đèn Giáng Sinh nhấp nháy */
@@ -215,25 +373,6 @@
         0 0 16px rgba(229, 41, 50, 0.65);
     }
 
-    .cat-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(247, 239, 225, 0.16);
-      color: rgba(247, 239, 225, 0.85);
-    }
-
-    .cat-pill:hover {
-      background: rgba(229, 41, 50, 0.22);
-      border-color: rgba(229, 41, 50, 0.45);
-    }
-
-    .active-tab {
-      background: linear-gradient(135deg, #E52932 0%, #9E1419 100%) !important;
-      color: #FFF9F0 !important;
-      border-color: rgba(255, 255, 255, 0.4) !important;
-      box-shadow: 0 4px 14px rgba(229, 41, 50, 0.5);
-      font-weight: 700;
-    }
-
     /* =======================================================
        3. THẺ MÓN DANH SÁCH: TÔNG ĐỎ RƯỢU VANG ẤM SÁNG + BÔNG TUYẾT GIÁNG SINH
        ======================================================= */
@@ -283,7 +422,7 @@
     }
 
     /* =======================================================
-       4. MODAL CHI TIẾT MODERN DARK GLASS + HIỆU ỨNG GIÁNG SINH
+       4. MODAL CHI TIẾT MODERN DARK GLASS + ÁNH NẾN & BOKEH GIÁNG SINH
        ======================================================= */
     .sheet-open {
       transform: translateY(0%) !important;
@@ -320,6 +459,41 @@
       box-shadow: 0 2px 10px rgba(255, 255, 255, 0.55);
       pointer-events: none;
       z-index: 25;
+    }
+
+    /* Bokeh ánh nến vàng ấm bay lơ lửng trong Modal */
+    #modal-bokeh-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .modal-ember {
+      position: absolute;
+      bottom: -10px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFF9E6 0%, #F3CB69 45%, rgba(255, 122, 47, 0) 100%);
+      box-shadow: 0 0 8px rgba(243, 203, 105, 0.7);
+      animation: emberFloat linear infinite;
+    }
+
+    @keyframes emberFloat {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.7);
+        opacity: 0;
+      }
+      20% {
+        opacity: var(--ember-opacity, 0.65);
+      }
+      80% {
+        opacity: var(--ember-opacity, 0.65);
+      }
+      100% {
+        transform: translateY(-480px) translateX(var(--ember-drift, 24px)) scale(1.25);
+        opacity: 0;
+      }
     }
 
     #sheet-title {
@@ -519,48 +693,79 @@
     <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
   </div>
 
-  <!-- HEADER: VIỀN LED TRẮNG + ĐOÀN TÀU CHẠY VÒNG QUANH ĐÚNG VIỀN TRẮNG -->
+  <!-- HEADER: VIỀN LED TRẮNG + TÀ VẸT ĐƯỜNG RAY PHÁT SÁNG + ĐOÀN TÀU GIÁNG SINH -->
   <header id="main-header-box" class="header-led-wrap p-4">
 
+    <!-- Vệt sáng vàng ấm trên đường ray đuổi theo bánh tàu -->
+    <div id="rail-spark-trail" class="rail-spark-trail" aria-hidden="true"></div>
+
     <!-- ĐOÀN TÀU GIÁNG SINH 3 TOA TÁCH RỜI UỐN LƯỢN THEO GÓC BO VIỀN TRẮNG -->
-    <!-- Toa 1: Đuôi tàu (trễ 0.36s) -->
-    <div class="train-car-unit" style="width: 17px; height: 14px; animation-delay: -13.64s;" aria-hidden="true">
-      <svg width="17" height="14" viewBox="0 0 17 14" fill="none">
-        <rect x="1" y="4" width="14" height="6.5" rx="1.5" fill="#E52932" stroke="#F3CB69" stroke-width="0.8"/>
-        <rect x="3.5" y="5.8" width="3.5" height="2.2" rx="0.5" fill="#FFF7D6"/>
-        <rect x="9" y="5.8" width="3.5" height="2.2" rx="0.5" fill="#FFF7D6"/>
-        <line x1="15" y1="8.5" x2="17" y2="8.5" stroke="#F3CB69" stroke-width="1.2"/>
-        <circle cx="4.5" cy="11.8" r="1.5" fill="#F3CB69"/>
-        <circle cx="11.5" cy="11.8" r="1.5" fill="#F3CB69"/>
+    <!-- Toa 1: Toa cuối chở hộp quà Giáng Sinh đỏ - vàng lắc lư -->
+    <div class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 19px; height: 18px; animation-delay: -13.62s;" title="Chạm vào đoàn tàu!">
+      <svg width="19" height="18" viewBox="0 0 19 18" fill="none">
+        <!-- Hộp quà trên nóc toa -->
+        <g class="cargo-sway">
+          <rect x="3" y="2.5" width="4.5" height="4.5" rx="0.6" fill="#F3CB69" stroke="#8B1115" stroke-width="0.6"/>
+          <line x1="5.25" y1="2.5" x2="5.25" y2="7" stroke="#E52932" stroke-width="0.9"/>
+          <rect x="8.5" y="1.5" width="5" height="5.5" rx="0.6" fill="#E52932" stroke="#F3CB69" stroke-width="0.6"/>
+          <line x1="11" y1="1.5" x2="11" y2="7" stroke="#F3CB69" stroke-width="0.9"/>
+        </g>
+        <!-- Thân toa -->
+        <rect x="1" y="7" width="15" height="7" rx="1.5" fill="#E52932" stroke="#F3CB69" stroke-width="0.8"/>
+        <rect x="3.5" y="8.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
+        <rect x="9.5" y="8.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
+        <line x1="16" y1="12" x2="19" y2="12" stroke="#F3CB69" stroke-width="1.3"/>
+        <circle cx="4.8" cy="15.4" r="1.6" fill="#F3CB69"/>
+        <circle cx="12.2" cy="15.4" r="1.6" fill="#F3CB69"/>
       </svg>
     </div>
 
-    <!-- Toa 2: Toa giữa xanh Noel (trễ 0.18s) -->
-    <div class="train-car-unit" style="width: 18px; height: 14px; animation-delay: -13.82s;" aria-hidden="true">
-      <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
-        <rect x="1" y="4" width="15" height="6.5" rx="1.5" fill="#15803D" stroke="#F3CB69" stroke-width="0.8"/>
-        <rect x="3.8" y="5.8" width="3.5" height="2.2" rx="0.5" fill="#FFF7D6"/>
-        <rect x="9.5" y="5.8" width="3.5" height="2.2" rx="0.5" fill="#FFF7D6"/>
-        <line x1="16" y1="8.5" x2="18" y2="8.5" stroke="#F3CB69" stroke-width="1.2"/>
-        <circle cx="5" cy="11.8" r="1.5" fill="#F3CB69"/>
-        <circle cx="12" cy="11.8" r="1.5" fill="#F3CB69"/>
+    <!-- Toa 2: Toa giữa xanh Noel chở cây thông có ngôi sao phát sáng -->
+    <div class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 20px; height: 20px; animation-delay: -13.81s;" title="Chạm vào đoàn tàu!">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <!-- Cây thông Noel mini lắc lư -->
+        <g class="cargo-sway">
+          <polygon points="9,2.2 4.8,6.5 13.2,6.5" fill="#22C55E"/>
+          <polygon points="9,4.5 4,9 14,9" fill="#16A34A"/>
+          <circle cx="9" cy="1.7" r="1.2" fill="#FFFDF8"/>
+          <circle cx="7.5" cy="6.2" r="0.7" fill="#FF3B42"/>
+          <circle cx="10.8" cy="7.5" r="0.7" fill="#F3CB69"/>
+        </g>
+        <!-- Thân toa -->
+        <rect x="1" y="9" width="16" height="7" rx="1.5" fill="#15803D" stroke="#F3CB69" stroke-width="0.8"/>
+        <rect x="3.8" y="10.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
+        <rect x="10.2" y="10.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
+        <line x1="17" y1="14" x2="20" y2="14" stroke="#F3CB69" stroke-width="1.3"/>
+        <circle cx="5.2" cy="17.4" r="1.6" fill="#F3CB69"/>
+        <circle cx="12.8" cy="17.4" r="1.6" fill="#F3CB69"/>
       </svg>
     </div>
 
-    <!-- Đầu tàu kéo dẫn đường -->
-    <div class="train-car-unit" style="width: 26px; height: 16px; animation-delay: 0s;" aria-hidden="true">
-      <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
-        <circle cx="17" cy="2" r="1.3" fill="#FFFDF8" opacity="0.85"/>
-        <circle cx="13" cy="1.4" r="1" fill="#F3CB69" opacity="0.65"/>
-        <rect x="1" y="4.5" width="8" height="7.5" rx="1.2" fill="#E52932" stroke="#F3CB69" stroke-width="0.8"/>
-        <rect x="3" y="6" width="4" height="2.5" rx="0.5" fill="#FFF7D6"/>
-        <rect x="9" y="6.5" width="12" height="5.5" rx="1.2" fill="#B91C1C" stroke="#F3CB69" stroke-width="0.8"/>
-        <rect x="16" y="2.8" width="3" height="3.7" rx="0.5" fill="#F3CB69"/>
-        <polygon points="21,8 25.5,12 21,12" fill="#F3CB69"/>
-        <circle cx="22.2" cy="7.6" r="1.4" fill="#FFFDF8"/>
-        <circle cx="5" cy="13.2" r="1.8" fill="#F3CB69"/>
-        <circle cx="12.5" cy="13.2" r="1.5" fill="#F3CB69"/>
-        <circle cx="18" cy="13.2" r="1.5" fill="#F3CB69"/>
+    <!-- Đầu tàu kéo dẫn đường + Đèn pha Spotlight hình nón quét sáng -->
+    <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; animation-delay: 0s;" title="Chạm vào đoàn tàu!">
+      <svg width="56" height="20" viewBox="0 0 56 20" fill="none">
+        <defs>
+          <linearGradient id="headlightCone" x1="22" y1="10" x2="55" y2="10" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.92"/>
+            <stop offset="45%" stop-color="#F3CB69" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#F3CB69" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Tia sáng hình nón (Spotlight) quét phía trước mũi đầu tàu -->
+        <polygon points="22.5,9.5 55,2.5 55,18.5 22.5,11.5" fill="url(#headlightCone)"/>
+        <!-- Cabin & Nồi hơi đầu tàu -->
+        <rect x="1" y="6.5" width="8.5" height="8.5" rx="1.2" fill="#E52932" stroke="#F3CB69" stroke-width="0.85"/>
+        <rect x="3.2" y="8.2" width="4.2" height="2.8" rx="0.5" fill="#FFF7D6"/>
+        <rect x="9.5" y="8.8" width="12.5" height="6.2" rx="1.2" fill="#B91C1C" stroke="#F3CB69" stroke-width="0.85"/>
+        <!-- Ống khói -->
+        <rect x="16.5" y="4.8" width="3.2" height="4" rx="0.5" fill="#F3CB69"/>
+        <!-- Mũi rẽ tuyết & Đèn pha vàng rực -->
+        <polygon points="22,10.5 26.8,15 22,15" fill="#F3CB69"/>
+        <circle cx="22.8" cy="10.2" r="1.8" fill="#FFFDF8"/>
+        <!-- Bánh xe vàng kim -->
+        <circle cx="5.2" cy="16.5" r="2" fill="#F3CB69"/>
+        <circle cx="13" cy="16.5" r="1.6" fill="#F3CB69"/>
+        <circle cx="18.8" cy="16.5" r="1.6" fill="#F3CB69"/>
       </svg>
     </div>
 
@@ -607,7 +812,7 @@
           <h1 class="neon-led-red text-[21px] leading-none">
             THE TRAIN 1881
           </h1>
-          <div class="flex items-center gap-1.5 mt-1.5">
+          <div onclick="triggerSnowStorm(event)" class="flex items-center gap-1.5 mt-1.5 cursor-pointer select-none active:scale-95 transition-transform" title="Chạm để gọi tuyết rơi!">
             <span class="text-[11px] text-[#F3CB69]">❄</span>
             <p class="text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.22em]" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
               CHRISTMAS VERSION ❄
@@ -621,8 +826,8 @@
       </span>
     </div>
 
-    <!-- Thanh tìm kiếm Glass -->
-    <div class="relative z-10 w-full">
+    <!-- Thanh tìm kiếm Glass có viền tuyết đọng -->
+    <div class="relative z-10 w-full snow-cap-search">
       <input type="text" id="search-input" onkeyup="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
         class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] placeholder-[#F7EFE1]/50 text-sm focus:outline-none focus:border-[#F3CB69]/80 focus:bg-black/60 transition-all">
       <svg class="w-4 h-4 text-[#F3CB69]/85 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -631,7 +836,7 @@
       <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-xs text-white/60 hover:text-white px-1.5 py-0.5 rounded bg-white/15">✕</button>
     </div>
 
-    <!-- Bộ lọc danh mục -->
+    <!-- Bộ lọc danh mục có viền tuyết đọng -->
     <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-1 text-xs">
       <button onclick="setTab('All', this)" class="cat-pill active-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🎄 Tất cả</button>
       <button onclick="setTab('Cocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍸 Cocktail</button>
@@ -1022,8 +1227,11 @@
   <div id="sheet-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSheet()"></div>
   <div id="recipe-sheet" class="modern-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[92vh] overflow-y-auto no-scrollbar">
     
+    <!-- Lớp Bokeh ánh nến vàng ấm bay lơ lửng trong Modal -->
+    <div id="modal-bokeh-layer" aria-hidden="true"></div>
+
     <!-- Header bảng công thức có trang trí Giáng Sinh & dây đèn LED -->
-    <div class="relative pt-3 px-5 pb-4 border-b border-[#F3CB69]/25 bg-gradient-to-b from-[#3A1117]/85 to-transparent rounded-t-[28px] overflow-hidden">
+    <div class="relative pt-3 px-5 pb-4 border-b border-[#F3CB69]/25 bg-gradient-to-b from-[#3A1117]/85 to-transparent rounded-t-[28px] overflow-hidden z-10">
       <!-- Cành thông & Quả châu Giáng Sinh góc phải trên trong Modal -->
       <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-80 z-10" viewBox="0 0 110 70" fill="none">
         <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
@@ -1193,6 +1401,7 @@
     let pendingMultiplier = 1;
     let currentRecipeData = null;
     let timerInterval = null;
+    let lastSnowStormTime = 0;
 
     const ingredientImages = {
       'vang nổ': 'vangno1881.jpg',
@@ -1293,34 +1502,86 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
-    /* Cập nhật quỹ đạo viền trắng chuẩn xác cho từng toa tàu chạy vòng quanh Header */
+    /* Cập nhật quỹ đạo viền trắng chuẩn xác cho từng toa tàu & vệt sáng đường ray */
     function updateBorderTrainPath() {
       const header = document.getElementById('main-header-box');
       const cars = document.querySelectorAll('.train-car-unit');
+      const railTrail = document.getElementById('rail-spark-trail');
       if (!header || !cars.length) return;
 
       const w = header.offsetWidth;
       const h = header.offsetHeight;
-      const r = 19; // Bán kính bo góc khớp với border-radius: 20px
+      const r = 19;
 
-      // Đường đi khép kín theo chiều kim đồng hồ quanh đúng đường viền trắng
       const pathStr = `path("M ${r},0 L ${w - r},0 A ${r},${r} 0 0 1 ${w},${r} L ${w},${h - r} A ${r},${r} 0 0 1 ${w - r},${h} L ${r},${h} A ${r},${r} 0 0 1 0,${h - r} L 0,${r} A ${r},${r} 0 0 1 ${r},0 Z")`;
       cars.forEach(car => {
         car.style.offsetPath = pathStr;
       });
+      if (railTrail) {
+        railTrail.style.offsetPath = pathStr;
+      }
     }
 
-    function spawnSparks(x, y, count = 6) {
-      const sparks = ['❄', '✦', '•', '🎄'];
+    /* Tự động thả hạt khói từ ống khói đầu tàu bay lên dọc theo quỹ đạo */
+    function startTrainSmokeEmitter() {
+      setInterval(() => {
+        if (document.hidden) return;
+        const header = document.getElementById('main-header-box');
+        const loco = document.getElementById('train-locomotive');
+        if (!header || !loco) return;
+
+        const hRect = header.getBoundingClientRect();
+        const lRect = loco.getBoundingClientRect();
+        if (lRect.width === 0) return;
+
+        const puff = document.createElement('span');
+        puff.className = 'train-smoke-puff';
+        const size = (4 + Math.random() * 4).toFixed(1);
+        puff.style.width = size + 'px';
+        puff.style.height = size + 'px';
+
+        // Tâm đầu tàu tương đối so với Header
+        const centerX = lRect.left - hRect.left + lRect.width * 0.45;
+        const centerY = lRect.top - hRect.top + lRect.height * 0.35;
+        puff.style.left = centerX + 'px';
+        puff.style.top = centerY + 'px';
+        puff.style.setProperty('--sx', ((Math.random() - 0.5) * 20).toFixed(0) + 'px');
+        puff.style.setProperty('--sy', (-14 - Math.random() * 14).toFixed(0) + 'px');
+
+        header.appendChild(puff);
+        setTimeout(() => puff.remove(), 1360);
+      }, 280);
+    }
+
+    /* Tương tác khi chạm vào đoàn tàu: lóe sáng đèn pha, rung nhẹ và bung pháo hoa Giáng Sinh */
+    function triggerTrainInteraction(e) {
+      if (e) e.stopPropagation();
+      const cars = document.querySelectorAll('.train-car-unit');
+      cars.forEach(car => {
+        car.classList.remove('train-honk');
+        void car.offsetWidth;
+        car.classList.add('train-honk');
+        setTimeout(() => car.classList.remove('train-honk'), 520);
+      });
+
+      const loco = document.getElementById('train-locomotive');
+      if (loco) {
+        const rect = loco.getBoundingClientRect();
+        spawnSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 16, ['❄', '🔔', '✨', '🎄', '⭐']);
+      }
+    }
+
+    function spawnSparks(x, y, count = 6, customIcons = null) {
+      const sparks = customIcons || ['❄', '✦', '•', '🎄'];
       for (let i = 0; i < count; i++) {
         const sp = document.createElement('span');
         sp.className = 'tap-spark';
-        sp.innerText = sparks[i % (count > 8 ? 4 : 3)];
+        sp.innerText = sparks[i % sparks.length];
         sp.style.left = x + 'px';
         sp.style.top = y + 'px';
-        sp.style.fontSize = (9 + Math.random() * 7) + 'px';
+        sp.style.fontSize = (9 + Math.random() * 8) + 'px';
         const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
-        const dist = 24 + Math.random() * (count > 8 ? 55 : 24);
+        const dist = 24 + Math.random() * (count > 8 ? 58 : 24);
         sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
         sp.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
         document.body.appendChild(sp);
@@ -1328,24 +1589,72 @@
       }
     }
 
-    /* Khởi tạo hiệu ứng tuyết rơi + dải sáng thẻ + bung hoa tuyết khi chạm */
-    function initChristmasSnow() {
+    /* Gọi một đợt tuyết rơi dày đặc khi lắc máy, vuốt nhanh hoặc chạm CHRISTMAS VERSION */
+    function triggerSnowStorm(e) {
+      const now = Date.now();
+      if (now - lastSnowStormTime < 1400) return;
+      lastSnowStormTime = now;
+
+      if (e && e.clientX) {
+        spawnSparks(e.clientX, e.clientY, 12, ['❄', '❅', '✨', '🎄']);
+      }
+
       const container = document.getElementById('snow-container');
       if (!container) return;
-      const flakes = ['❄', '❅', '❆', '•', '✦'];
-      const totalFlakes = 38;
+      const flakes = ['❄', '❅', '❆', '✨'];
 
-      for (let i = 0; i < totalFlakes; i++) {
+      for (let i = 0; i < 36; i++) {
         const el = document.createElement('span');
-        el.className = 'snowflake';
+        el.className = 'burst-snowflake';
         el.innerText = flakes[i % flakes.length];
-        el.style.left = Math.random() * 100 + '%';
-        el.style.fontSize = (7 + Math.random() * 10) + 'px';
-        el.style.setProperty('--snow-opacity', (0.35 + Math.random() * 0.5).toFixed(2));
-        el.style.setProperty('--snow-drift', ((Math.random() - 0.5) * 65).toFixed(0) + 'px');
-        el.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
-        el.style.animationDelay = (-Math.random() * 15).toFixed(1) + 's';
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.fontSize = (10 + Math.random() * 13) + 'px';
+        el.style.setProperty('--burst-drift', ((Math.random() - 0.5) * 120).toFixed(0) + 'px');
+        const duration = (2.2 + Math.random() * 1.8).toFixed(2);
+        el.style.animationDuration = duration + 's';
+        el.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
         container.appendChild(el);
+        setTimeout(() => el.remove(), (parseFloat(duration) + 0.5) * 1000);
+      }
+    }
+
+    /* Khởi tạo hiệu ứng tuyết rơi + bokeh ánh nến Modal + lắc máy/vuốt nhanh */
+    function initChristmasSnow() {
+      const container = document.getElementById('snow-container');
+      if (container) {
+        const flakes = ['❄', '❅', '❆', '•', '✦'];
+        const totalFlakes = 38;
+
+        for (let i = 0; i < totalFlakes; i++) {
+          const el = document.createElement('span');
+          el.className = 'snowflake';
+          el.innerText = flakes[i % flakes.length];
+          el.style.left = Math.random() * 100 + '%';
+          el.style.fontSize = (7 + Math.random() * 10) + 'px';
+          el.style.setProperty('--snow-opacity', (0.35 + Math.random() * 0.5).toFixed(2));
+          el.style.setProperty('--snow-drift', ((Math.random() - 0.5) * 65).toFixed(0) + 'px');
+          el.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
+          el.style.animationDelay = (-Math.random() * 15).toFixed(1) + 's';
+          container.appendChild(el);
+        }
+      }
+
+      // Khởi tạo bokeh ánh nến vàng ấm bên trong Modal công thức
+      const bokehLayer = document.getElementById('modal-bokeh-layer');
+      if (bokehLayer) {
+        for (let i = 0; i < 18; i++) {
+          const ember = document.createElement('span');
+          ember.className = 'modal-ember';
+          const size = (4 + Math.random() * 7).toFixed(1);
+          ember.style.width = size + 'px';
+          ember.style.height = size + 'px';
+          ember.style.left = (Math.random() * 100) + '%';
+          ember.style.setProperty('--ember-opacity', (0.3 + Math.random() * 0.45).toFixed(2));
+          ember.style.setProperty('--ember-drift', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
+          ember.style.animationDuration = (5 + Math.random() * 6).toFixed(1) + 's';
+          ember.style.animationDelay = (-Math.random() * 10).toFixed(1) + 's';
+          bokehLayer.appendChild(ember);
+        }
       }
 
       document.querySelectorAll('.glass-card').forEach((card, idx) => {
@@ -1357,6 +1666,38 @@
 
       document.addEventListener('pointerdown', (e) => {
         spawnSparks(e.clientX, e.clientY, 6);
+      });
+
+      // Bắt sự kiện vuốt nhanh danh sách để gọi đợt tuyết rơi
+      let touchStartY = 0;
+      let touchStartTime = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+          touchStartTime = Date.now();
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+          const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+          const dt = Date.now() - touchStartTime;
+          if (dy > 160 && dt < 260) {
+            triggerSnowStorm();
+          }
+        }
+      }, { passive: true });
+
+      // Bắt sự kiện lắc điện thoại (Shake) trên thiết bị di động
+      let lastAcc = { x: 0, y: 0, z: 0 };
+      window.addEventListener('devicemotion', (e) => {
+        const acc = e.accelerationIncludingGravity;
+        if (!acc || acc.x === null) return;
+        const delta = Math.abs(acc.x - lastAcc.x) + Math.abs(acc.y - lastAcc.y) + Math.abs(acc.z - lastAcc.z);
+        if (delta > 28) {
+          triggerSnowStorm();
+        }
+        lastAcc = { x: acc.x, y: acc.y, z: acc.z };
       });
     }
 
@@ -1610,8 +1951,8 @@
     function completeDrink() {
       document.querySelectorAll('.ing-row').forEach(r => r.classList.add('checked'));
       document.querySelectorAll('.step-row').forEach(s => s.classList.add('done'));
-      spawnSparks(window.innerWidth / 2, window.innerHeight * 0.72, 16);
-      setTimeout(() => closeSheet(), 320);
+      spawnSparks(window.innerWidth / 2, window.innerHeight * 0.72, 22, ['✨', '🎄', '❄', '⭐', '🍸']);
+      setTimeout(() => closeSheet(), 360);
     }
 
     function closeSheet() {
@@ -1684,6 +2025,7 @@
       initChristmasSnow();
       filterItems();
       updateBorderTrainPath();
+      startTrainSmokeEmitter();
 
       const headerEl = document.getElementById('main-header-box');
       if (headerEl && 'ResizeObserver' in window) {
