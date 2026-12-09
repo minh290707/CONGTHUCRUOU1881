@@ -186,7 +186,7 @@
     }
 
     /* =======================================================
-       LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER
+       LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER (KHÔNG NÉT ĐỨT)
        ======================================================= */
     #screen-track-layer {
       position: fixed;
@@ -196,20 +196,7 @@
       overflow: hidden;
     }
 
-    /* Đường ray mảnh chạy ngang ngay mép trên Header (đường vàng) và ôm xuống 2 bên khung màn hình */
-    #screen-rail-border {
-      position: fixed;
-      left: 6px;
-      right: 6px;
-      bottom: 6px;
-      top: 64px;
-      border-radius: 24px;
-      border: 1.5px dashed rgba(243, 203, 105, 0.36);
-      box-shadow: inset 0 0 12px rgba(243, 203, 105, 0.14);
-      pointer-events: none;
-    }
-
-    /* Vệt sáng vàng ấm trên đường ray đuổi theo bánh tàu */
+    /* Vệt sáng vàng ấm đuổi theo bánh tàu */
     .rail-spark-trail {
       position: absolute;
       top: 0;
@@ -637,7 +624,7 @@
     }
 
     /* =======================================================
-       5. BỔ SUNG HIỆU ỨNG GIÁNG SINH NÂNG CAO
+       5. BỔ SUNG HIỆU ỨNG GIÁNG SINH NÂNG CAO (ĐÃ BỎ NÉT ĐỨT VÀNG)
        ======================================================= */
     .side-garland {
       position: fixed;
@@ -652,8 +639,8 @@
       align-items: center;
       padding: 20px 0;
     }
-    .side-garland.left { left: 2px; border-left: 1px dashed rgba(243, 203, 105, 0.22); }
-    .side-garland.right { right: 2px; border-right: 1px dashed rgba(243, 203, 105, 0.22); }
+    .side-garland.left { left: 2px; }
+    .side-garland.right { right: 2px; }
 
     .side-bulb {
       width: 6px;
@@ -731,11 +718,9 @@
     <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
   </div>
 
-  <!-- LỚP ĐƯỜNG RAY & ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER -->
+  <!-- LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER -->
   <div id="screen-track-layer">
-    <div id="screen-rail-border" aria-hidden="true"></div>
-
-    <!-- Vệt sáng vàng ấm trên đường ray đuổi theo bánh tàu -->
+    <!-- Vệt sáng vàng ấm đuổi theo bánh tàu -->
     <div id="rail-spark-trail" class="rail-spark-trail" aria-hidden="true"></div>
 
     <!-- Toa 1: Toa cuối chở hộp quà Giáng Sinh đỏ - vàng lắc lư -->
@@ -803,7 +788,7 @@
   <div id="sticky-header-shield" class="sticky-top-shield">
     <header id="main-header-box" class="header-led-wrap p-4">
 
-      <!-- Rừng cây thông Noel phủ tuyết nằm ngay phía trên Header (khu vực gạch đỏ) -->
+      <!-- Rừng cây thông Noel phủ tuyết nằm ngay phía trên Header -->
       <div class="pine-forest-strip" aria-hidden="true">
         <svg class="w-full h-full overflow-visible" viewBox="0 0 360 58" preserveAspectRatio="none">
           <defs>
@@ -1399,7 +1384,7 @@
 
         <div class="flex items-center gap-2.5 shrink-0">
           <div class="xmas-stamp-glow w-12 h-12 rounded-full bg-gradient-to-br from-[#3A1117] to-[#1A0709] border-2 border-[#F3CB69]/85 flex items-center justify-center relative select-none">
-            <div class="w-[40px] h-[40px] rounded-full border border-dashed border-[#F3CB69]/60 flex flex-col items-center justify-center">
+            <div class="w-[40px] h-[40px] rounded-full border border-[#F3CB69]/45 flex flex-col items-center justify-center">
               <span class="text-[6.5px] font-extrabold uppercase tracking-[0.1em] text-[#F3CB69] leading-none">CHRISTMAS</span>
               <span class="text-[6.5px] font-bold tracking-widest text-[#F3CB69]/90 mt-0.5 leading-none">🎄 1881</span>
             </div>
@@ -1620,28 +1605,22 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
-    /* Cập nhật quỹ đạo đường ray hạ thấp ngay trên viền Header & chia đều khoảng cách các toa */
+    /* Cập nhật quỹ đạo chạy của đoàn tàu ngay trên viền Header & chia đều khoảng cách các toa */
     function updateScreenTrainPath() {
       const loco = document.getElementById('train-locomotive');
       const car2 = document.getElementById('train-car-2');
       const car1 = document.getElementById('train-car-1');
       const railTrail = document.getElementById('rail-spark-trail');
-      const railBorder = document.getElementById('screen-rail-border');
       const headerBox = document.getElementById('main-header-box');
       if (!loco) return;
 
       const pad = 6;
-      // Lấy đúng mép trên của Header (đường kẻ vàng) làm đỉnh đường ray
       let topY = 64;
       if (headerBox) {
         const hRect = headerBox.getBoundingClientRect();
         if (hRect.top > 20) {
           topY = Math.round(hRect.top);
         }
-      }
-
-      if (railBorder) {
-        railBorder.style.top = topY + 'px';
       }
 
       const w = window.innerWidth - pad * 2;
