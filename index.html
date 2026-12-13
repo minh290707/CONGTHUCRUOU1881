@@ -57,51 +57,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* =======================================================
-       HIỆU ỨNG TUYẾT RƠI LẤT PHẤT & ĐỔ TUYẾT KHI VUỐT/LẮC
-       ======================================================= */
-    #snow-container {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 55;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -16px;
-      color: #FFFDF8;
-      user-select: none;
-      pointer-events: none;
-      text-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
-      animation: snowfall linear infinite;
-    }
-
-    .burst-snowflake {
-      position: fixed;
-      top: -18px;
-      color: #FFFDF8;
-      user-select: none;
-      pointer-events: none;
-      z-index: 58;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 12px rgba(243, 203, 105, 0.5);
-      animation: burstSnowfall cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-
-    @keyframes snowfall {
-      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
-      12% { opacity: var(--snow-opacity, 0.65); }
-      88% { opacity: var(--snow-opacity, 0.65); }
-      100% { transform: translateY(105vh) translateX(var(--snow-drift, 18px)) rotate(360deg); opacity: 0; }
-    }
-
-    @keyframes burstSnowfall {
-      0% { transform: translateY(-10px) translateX(0) rotate(0deg) scale(0.7); opacity: 0; }
-      15% { opacity: 0.95; }
-      100% { transform: translateY(105vh) translateX(var(--burst-drift, 45px)) rotate(540deg) scale(1.15); opacity: 0; }
-    }
-
     .gold-foil-title {
       background: linear-gradient(180deg, #FFF9E6 0%, #F8D872 48%, #DBA132 100%);
       -webkit-background-clip: text;
@@ -256,41 +211,13 @@
     }
 
     /* =======================================================
-       TUYẾT ĐỌNG & DANH MỤC
+       DANH MỤC & ĐÈN LED GIÁNG SINH
        ======================================================= */
-    .snow-cap-search { position: relative; }
-    .snow-cap-search::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 14px;
-      right: 14px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.82) 18%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.78) 82%, transparent 100%);
-      border-radius: 0 0 6px 6px;
-      box-shadow: 0 2px 7px rgba(255, 255, 255, 0.55);
-      pointer-events: none;
-      z-index: 15;
-    }
-
     .cat-pill {
       position: relative;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(247, 239, 225, 0.16);
       color: rgba(247, 239, 225, 0.85);
-    }
-
-    .cat-pill::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 10px;
-      right: 10px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.85) 30%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.85) 70%, transparent 100%);
-      border-radius: 999px;
-      box-shadow: 0 1px 4px rgba(255, 255, 255, 0.55);
-      pointer-events: none;
     }
 
     .cat-pill:hover {
@@ -338,7 +265,7 @@
 
     .neon-led-red {
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       color: #ff3b42;
       text-shadow: 0 0 6px rgba(255, 40, 50, 0.9), 0 0 16px rgba(229, 41, 50, 0.65);
     }
@@ -350,11 +277,7 @@
       background-color: rgba(66, 18, 24, 0.88);
       background-image:
         radial-gradient(circle at 0% 50%, rgba(243, 203, 105, 0.12) 0%, transparent 55%),
-        linear-gradient(135deg, rgba(94, 24, 33, 0.86) 0%, rgba(46, 12, 17, 0.92) 55%, rgba(34, 9, 13, 0.96) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96' viewBox='0 0 160 96'%3E%3Cg fill='none' stroke='%23F3CB69'%3E%3Cg opacity='0.14' stroke-width='1.1' transform='translate(108, 28)'%3E%3Cline x1='0' y1='-14' x2='0' y2='14'/%3E%3Cline x1='-14' y1='0' x2='14' y2='0'/%3E%3Cline x1='-10' y1='-10' x2='10' y2='10'/%3E%3Cline x1='-10' y1='10' x2='10' y2='-10'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3C/g%3E%3Cg opacity='0.12' stroke-width='1.15'%3E%3Cline x1='144' y1='0' x2='144' y2='96'/%3E%3Cline x1='152' y1='0' x2='152' y2='96'/%3E%3Cline x1='141' y1='12' x2='155' y2='12'/%3E%3Cline x1='141' y1='32' x2='155' y2='32'/%3E%3Cline x1='141' y1='52' x2='155' y2='52'/%3E%3Cline x1='141' y1='72' x2='155' y2='72'/%3E%3Cline x1='141' y1='90' x2='155' y2='90'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: no-repeat, no-repeat, no-repeat;
-      background-position: left center, center, right center;
-      background-size: cover, cover, 160px 96px;
+        linear-gradient(135deg, rgba(94, 24, 33, 0.86) 0%, rgba(46, 12, 17, 0.92) 55%, rgba(34, 9, 13, 0.96) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(243, 203, 105, 0.34);
@@ -365,17 +288,7 @@
         inset 0 0 18px rgba(185, 38, 48, 0.22);
       position: relative;
       overflow: hidden;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .drink-card::after {
-      content: "❄";
-      position: absolute;
-      top: 5px;
-      right: 8px;
-      font-size: 11px;
-      color: rgba(243, 203, 105, 0.55);
-      pointer-events: none;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .glass-card:hover {
@@ -406,20 +319,6 @@
       border-top-right-radius: 28px;
       box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.88), 0 0 22px rgba(243, 203, 105, 0.18);
       border-top: 1.5px solid rgba(243, 203, 105, 0.55);
-    }
-
-    .modern-sheet::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 28px;
-      right: 28px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.8) 25%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.8) 75%, transparent 100%);
-      border-radius: 0 0 8px 8px;
-      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.55);
-      pointer-events: none;
-      z-index: 25;
     }
 
     #modal-bokeh-layer {
@@ -487,16 +386,6 @@
       transition: all 0.16s ease;
     }
 
-    .ing-row::after {
-      content: "❄";
-      position: absolute;
-      top: 4px;
-      right: 7px;
-      font-size: 9px;
-      color: rgba(243, 203, 105, 0.28);
-      pointer-events: none;
-    }
-
     .ing-row.checked {
       background: rgba(34, 197, 94, 0.14);
       border-color: rgba(74, 222, 94, 0.45);
@@ -519,17 +408,6 @@
       opacity: 0.7;
     }
 
-    .garnish-xmas-box { position: relative; overflow: hidden; }
-    .garnish-xmas-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12px;
-      right: 12px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(255, 253, 248, 0.7), transparent);
-      pointer-events: none;
-    }
     .tree-wobble { display: inline-block; animation: treeSwing 2.6s infinite ease-in-out; transform-origin: bottom center; }
     @keyframes treeSwing {
       0%, 100% { transform: rotate(-6deg); }
@@ -571,20 +449,6 @@
       50% { opacity: 0.2; transform: scale(0.75); }
     }
 
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 14px;
-      right: 14px;
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.75) 20%, rgba(255, 253, 248, 0.9) 50%, rgba(255, 253, 248, 0.75) 80%, transparent 100%);
-      border-radius: 0 0 6px 6px;
-      box-shadow: 0 2px 6px rgba(255, 255, 255, 0.45);
-      pointer-events: none;
-      z-index: 15;
-    }
-
     .card-shimmer {
       position: absolute;
       inset: 0;
@@ -622,8 +486,6 @@
       box-shadow: 0 0 14px rgba(243, 203, 105, 0.3);
     }
 
-    input[type="date"]::-webkit-calendar-picker-indicator,
-    input[type="month"]::-webkit-calendar-picker-indicator,
     input[type="datetime-local"]::-webkit-calendar-picker-indicator {
       filter: invert(0.85) sepia(0.5) saturate(3) hue-rotate(5deg);
       cursor: pointer;
@@ -631,9 +493,6 @@
   </style>
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
-
-  <!-- LỚP HIỆU ỨNG TUYẾT RƠI LẤT PHẤT -->
-  <div id="snow-container" aria-hidden="true"></div>
 
   <!-- 2 DÂY ĐÈN LED GIÁNG SINH CHẠY DỌC 2 MÉP MÀN HÌNH -->
   <div class="side-garland left" aria-hidden="true">
@@ -718,16 +577,9 @@
     <div id="sticky-header-shield" class="sticky-top-shield">
       <header id="main-header-box" class="header-led-wrap p-4">
 
-        <!-- Rừng cây thông Noel phủ tuyết nằm ngay phía trên Header -->
+        <!-- Rừng cây thông Noel nằm ngay phía trên Header -->
         <div class="pine-forest-strip" aria-hidden="true">
           <svg class="w-full h-full overflow-visible" viewBox="0 0 360 58" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="snowGroundGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#F3CB69" stop-opacity="0.25"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,56 Q48,47 96,54 Q152,46 210,55 Q275,45 360,56 L360,58 L0,58 Z" fill="url(#snowGroundGrad)" opacity="0.55"/>
             <g fill="#0A3622" opacity="0.9">
               <polygon points="18,22 7,44 29,44"/><polygon points="18,32 5,56 31,56"/>
               <polygon points="68,18 55,42 81,42"/><polygon points="68,29 52,56 84,56"/>
@@ -742,7 +594,6 @@
               <polygon points="0,12 -11,30 11,30" fill="#15803D"/>
               <polygon points="0,22 -14,42 14,42" fill="#166534"/>
               <polygon points="0,33 -17,53 17,53" fill="#14532D"/>
-              <polygon points="0,12 -5,20 5,20" fill="#FFFDF8" opacity="0.88"/>
               <circle cx="-4" cy="36" r="1.4" fill="#FF3B42"/>
               <circle cx="5" cy="44" r="1.4" fill="#F3CB69"/>
             </g>
@@ -751,7 +602,6 @@
               <polygon points="0,6 -12,26 12,26" fill="#16A34A"/>
               <polygon points="0,17 -15,39 15,39" fill="#15803D"/>
               <polygon points="0,29 -18,53 18,53" fill="#166534"/>
-              <polygon points="0,6 -5.5,15 5.5,15" fill="#FFFDF8" opacity="0.9"/>
               <circle cx="0" cy="4.5" r="2.2" fill="#F3CB69"/>
               <circle cx="4" cy="28" r="1.5" fill="#FF3B42"/>
               <circle cx="-6" cy="43" r="1.5" fill="#FFFDF8"/>
@@ -761,7 +611,6 @@
               <polygon points="0,14 -11,31 11,31" fill="#15803D"/>
               <polygon points="0,24 -14,43 14,43" fill="#166534"/>
               <polygon points="0,34 -16,53 16,53" fill="#14532D"/>
-              <polygon points="0,14 -5,21 5,21" fill="#FFFDF8" opacity="0.85"/>
               <circle cx="-3" cy="38" r="1.4" fill="#F3CB69"/>
             </g>
             <g transform="translate(212, 0)">
@@ -769,7 +618,6 @@
               <polygon points="0,5 -13,26 13,26" fill="#22C55E"/>
               <polygon points="0,16 -16,39 16,39" fill="#15803D"/>
               <polygon points="0,28 -19,53 19,53" fill="#166534"/>
-              <polygon points="0,5 -6,14 6,14" fill="#FFFDF8" opacity="0.92"/>
               <circle cx="0" cy="3.5" r="2.4" fill="#FFFDF8"/>
               <circle cx="-5" cy="29" r="1.5" fill="#FF3B42"/>
               <circle cx="6" cy="35" r="1.5" fill="#F3CB69"/>
@@ -780,7 +628,6 @@
               <polygon points="0,11 -11,29 11,29" fill="#16A34A"/>
               <polygon points="0,21 -14,41 14,41" fill="#15803D"/>
               <polygon points="0,32 -17,53 17,53" fill="#14532D"/>
-              <polygon points="0,11 -5,19 5,19" fill="#FFFDF8" opacity="0.88"/>
               <circle cx="4" cy="34" r="1.4" fill="#FF3B42"/>
               <circle cx="-5" cy="45" r="1.4" fill="#F3CB69"/>
             </g>
@@ -789,7 +636,6 @@
               <polygon points="0,8 -11,27 11,27" fill="#15803D"/>
               <polygon points="0,19 -14,40 14,40" fill="#166534"/>
               <polygon points="0,30 -16,53 16,53" fill="#14532D"/>
-              <polygon points="0,8 -5,16 5,16" fill="#FFFDF8" opacity="0.9"/>
               <circle cx="0" cy="6.5" r="2" fill="#F3CB69"/>
               <circle cx="-4" cy="33" r="1.4" fill="#FF3B42"/>
             </g>
@@ -835,31 +681,30 @@
               <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#22090D]" title="Bar Online"></span>
             </div>
             <div class="flex flex-col justify-center min-w-0">
-              <h1 class="neon-led-red text-[19px] sm:text-[21px] leading-none truncate">
+              <h1 class="neon-led-red text-[19px] sm:text-[21px] leading-none whitespace-nowrap">
                 THE TRAIN 1881
               </h1>
-              <div onclick="triggerSnowStorm(event)" class="flex items-center gap-1 mt-1.5 cursor-pointer select-none active:scale-95 transition-transform" title="Chạm để gọi tuyết rơi!">
-                <span class="text-[10px] text-[#F3CB69]">❄</span>
-                <p class="text-[10px] sm:text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.18em] truncate" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
-                  CHRISTMAS VERSION ❄
+              <div class="flex items-center gap-1 mt-1.5 select-none">
+                <p class="text-[10px] sm:text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.16em] whitespace-nowrap" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
+                  CHRISTMAS VERSION
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Cụm nút bên phải: Nút khóa mở trang Tiền Phạt + Số món -->
-          <div class="flex items-center gap-1.5 shrink-0 z-10">
-            <button type="button" onclick="openPasswordGate()" class="text-[11px] font-extrabold bg-gradient-to-r from-[#8B1115] to-[#E52932] hover:brightness-110 active:scale-95 text-[#FFF9F0] px-2.5 py-1.5 rounded-full border border-[#F3CB69]/65 shadow-md flex items-center gap-1 transition-all" title="Chỉ quản lý có mật khẩu mới xem được">
-              <span>🔒</span> <span>Tiền phạt</span>
+          <!-- Nút NOTE xếp dọc ngay phía trên ô 52 món -->
+          <div class="flex flex-col items-end gap-1.5 shrink-0 z-10">
+            <button type="button" onclick="openPasswordGate()" class="w-full text-[10px] font-extrabold tracking-wider bg-gradient-to-r from-[#8B1115] to-[#E52932] hover:brightness-110 active:scale-95 text-[#FFF9F0] px-2.5 py-1 rounded-full border border-[#F3CB69]/65 shadow-md flex items-center justify-center gap-1 transition-all" title="Mở ghi chú nội bộ">
+              <span>🔒</span> <span>NOTE</span>
             </button>
-            <span id="recipe-count" class="text-xs font-bold bg-black/45 text-[#F3CB69] px-2.5 py-1.5 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow">
+            <span id="recipe-count" class="w-full text-center text-[11px] font-bold bg-black/50 text-[#F3CB69] px-2.5 py-1 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow whitespace-nowrap">
               -- món
             </span>
           </div>
         </div>
 
         <!-- Thanh tìm kiếm Glass -->
-        <div class="relative z-10 w-full snow-cap-search">
+        <div class="relative z-10 w-full">
           <input type="text" id="search-input" onkeyup="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
             class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] placeholder-[#F7EFE1]/50 text-sm focus:outline-none focus:border-[#F3CB69]/80 focus:bg-black/60 transition-all">
           <svg class="w-4 h-4 text-[#F3CB69]/85 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1254,90 +1099,61 @@
   </div>
 
   <!-- =======================================================
-       KHU VỰC 2: TRANG QUẢN LÝ VI PHẠM & TIỀN PHẠT (CHỈ MỞ KHI NHẬP MK)
+       KHU VỰC 2: TRANG QUẢN LÝ TIỀN PHẠT (CHỈ MỞ KHI NHẬP MK 269700)
        ======================================================= -->
   <div id="penalty-view-wrapper" class="hidden">
-    <!-- Header trang quản lý phạt + Đồng hồ thời gian thực cả giây ở góc trên bên phải -->
-    <header class="sticky top-0 z-30 pt-2.5 pb-2 px-3 bg-gradient-to-b from-[#120709] via-[#120709]/95 to-transparent">
-      <div class="max-w-4xl mx-auto header-led-wrap !mx-0 p-3.5">
-        <div class="relative z-10 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <button type="button" onclick="lockAndExitPenaltyView()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-train-red border border-[#F3CB69]/40 text-xs font-extrabold text-[#F7EFE1] flex items-center gap-1 shrink-0 transition-all" title="Khóa & quay lại trang công thức">
-              <span>🔒</span> <span>Khóa / Công thức</span>
-            </button>
-            <div class="min-w-0">
-              <h1 class="neon-led-red text-base sm:text-lg leading-none truncate">QUẢN LÝ TIỀN PHẠT</h1>
-              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F3CB69] mt-1 truncate">The Train 1881 • Nội Bộ</p>
-            </div>
-          </div>
+    <!-- Header 2 tầng thoáng rộng trên điện thoại, hiển thị đầy đủ 100% chữ -->
+    <header class="sticky top-0 z-30 pt-3 pb-2 px-3 bg-gradient-to-b from-[#120709] via-[#120709]/95 to-transparent">
+      <div class="max-w-4xl mx-auto header-led-wrap !mx-0 p-3.5 space-y-3">
+        <!-- Tầng 1: Tiêu đề đầy đủ không cắt chữ -->
+        <div class="relative z-10 text-center border-b border-[#F3CB69]/20 pb-2">
+          <h1 class="neon-led-red text-lg sm:text-xl leading-tight">QUẢN LÝ TIỀN PHẠT</h1>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F3CB69] mt-0.5">THE TRAIN 1881 • NỘI BỘ</p>
+        </div>
 
-          <!-- Đồng hồ thời gian thực cả giây ở góc trên bên phải -->
-          <div class="shrink-0 text-right bg-black/50 border border-[#F3CB69]/40 rounded-xl px-3 py-1.5 shadow-inner">
+        <!-- Tầng 2: Nút Khóa / Công thức bên trái + Đồng hồ cả giây bên phải -->
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <button type="button" onclick="lockAndExitPenaltyView()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-train-red border border-[#F3CB69]/45 text-xs font-extrabold text-[#F7EFE1] flex items-center gap-1.5 whitespace-nowrap active:scale-95 transition-all">
+            <span>🔒</span> <span>Khóa / Công thức</span>
+          </button>
+
+          <div class="text-right bg-black/55 border border-[#F3CB69]/40 rounded-xl px-3 py-1.5 shadow-inner">
             <div id="live-clock-time" class="font-mono font-extrabold text-sm sm:text-base text-[#F3CB69] tracking-wider leading-none">
               00:00:00
             </div>
-            <div id="live-clock-date" class="text-[10px] font-semibold text-[#F7EFE1]/75 mt-1 leading-none">
+            <div id="live-clock-date" class="text-[10px] font-semibold text-[#F7EFE1]/80 mt-1 leading-none">
               --/--/----
             </div>
           </div>
         </div>
 
-        <!-- Thanh hành động nhanh: Ghi phạt nhanh | Thêm NV | Xuất GG Trang tính -->
-        <div class="relative z-10 grid grid-cols-12 gap-2 mt-3">
-          <button type="button" onclick="openRecordModal()" class="col-span-6 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-train-red/35 flex items-center justify-center gap-1.5 border border-[#F3CB69]/45 transition-all">
-            <span class="text-base leading-none">＋</span> Ghi lỗi / Phạt nhanh
+        <!-- Tầng 3: Nút hành động chia 2 hàng rộng rãi, hiện rõ 100% chữ -->
+        <div class="relative z-10 space-y-2">
+          <button type="button" onclick="openRecordModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-train-red/35 flex items-center justify-center gap-2 border border-[#F3CB69]/50 transition-all">
+            <span class="text-base leading-none">＋</span> <span>Ghi lỗi / Phạt nhanh</span>
           </button>
 
-          <button type="button" onclick="openStaffModal()" class="col-span-3 py-2.5 px-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.98] text-[#F7EFE1] font-bold text-xs border border-[#F3CB69]/30 flex items-center justify-center gap-1 transition-all">
-            <span>👤</span> <span class="truncate">+ Nhân viên</span>
-          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openStaffModal()" class="py-2.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.98] text-[#F7EFE1] font-bold text-xs border border-[#F3CB69]/35 flex items-center justify-center gap-1.5 whitespace-nowrap transition-all">
+              <span>👤</span> <span>＋ Thêm nhân viên</span>
+            </button>
 
-          <button type="button" onclick="openExportModal()" class="col-span-3 py-2.5 px-2 rounded-xl bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 active:scale-[0.98] text-[#F3CB69] font-extrabold text-xs border border-[#F3CB69]/50 flex items-center justify-center gap-1 transition-all">
-            <span>📊</span> <span class="truncate">GG Sheet</span>
-          </button>
+            <button type="button" onclick="openExportModal()" class="py-2.5 px-2.5 rounded-xl bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 active:scale-[0.98] text-[#F3CB69] font-extrabold text-xs border border-[#F3CB69]/55 flex items-center justify-center gap-1.5 whitespace-nowrap transition-all">
+              <span>📊</span> <span>Xuất GG Sheet</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>
 
     <main class="max-w-4xl mx-auto px-3 pt-2 space-y-4">
-      <!-- Bộ lọc Tháng / Ngày & Tìm kiếm -->
-      <section class="glass-card p-3.5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 relative z-10">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">📅 Kỳ thống kê</span>
-            <button type="button" onclick="resetFiltersToCurrentMonth()" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F7EFE1]/85 border border-white/15">Tháng này</button>
-          </div>
-          <div class="text-xs font-bold text-[#F7EFE1]/85">
-            Tổng tiền phạt kỳ lọc: <span id="total-period-fine" class="text-sm font-extrabold text-[#F3CB69]">0₫</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 relative z-10">
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-[#F7EFE1]/60 mb-1">Theo Tháng</label>
-            <input type="month" id="filter-month" onchange="onMonthFilterChange()" class="w-full px-2.5 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/30 text-xs font-bold text-[#F7EFE1] focus:outline-none focus:border-[#F3CB69]">
-          </div>
-
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-[#F7EFE1]/60 mb-1">Lọc theo Ngày</label>
-            <div class="relative flex items-center">
-              <input type="date" id="filter-date" onchange="onDateFilterChange()" class="w-full px-2.5 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/30 text-xs font-bold text-[#F7EFE1] focus:outline-none focus:border-[#F3CB69]">
-              <button type="button" id="clear-date-btn" onclick="clearDateFilter()" class="hidden absolute right-7 text-[10px] bg-train-red text-white px-1.5 py-0.5 rounded font-bold" title="Xóa lọc ngày">✕</button>
-            </div>
-          </div>
-
-          <div class="col-span-2 sm:col-span-1">
-            <label class="block text-[10px] font-bold uppercase text-[#F7EFE1]/60 mb-1">Tìm tên NV / Lỗi / Ghi chú</label>
-            <input type="text" id="filter-search" onkeyup="renderPenaltyDashboard()" placeholder="Nhập từ khóa..." class="w-full px-3 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/30 text-xs text-[#F7EFE1] placeholder-[#F7EFE1]/40 focus:outline-none focus:border-[#F3CB69]">
-          </div>
-        </div>
-      </section>
-
       <!-- Tổng hợp tiền phạt từng nhân viên -->
-      <section>
-        <div class="flex items-center justify-between mb-2 px-1">
+      <section class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">👥 Tổng tiền phạt từng nhân viên</h2>
-          <span class="text-[11px] text-[#F7EFE1]/60">Chạm thẻ để lọc theo người</span>
+          <div class="text-xs font-bold text-[#F7EFE1]/85">
+            Tổng quỹ phạt: <span id="total-period-fine" class="text-sm font-extrabold text-[#F3CB69]">0₫</span>
+          </div>
         </div>
         <div id="staff-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </section>
@@ -1358,7 +1174,7 @@
   </div>
 
   <!-- =======================================================
-       MODAL NHẬP MẬT KHẨU (269700) ĐỂ MỞ KHÓA TRANG TIỀN PHẠT
+       MODAL NHẬP MẬT KHẨU (269700) ĐỂ MỞ KHÓA NOTE / TIỀN PHẠT
        ======================================================= -->
   <div id="password-gate-modal" class="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden" onclick="closePasswordGate()">
     <div class="bg-[#240B0F] border-2 border-[#F3CB69]/60 rounded-2xl p-5 w-full max-w-xs shadow-2xl text-center space-y-4" onclick="event.stopPropagation()">
@@ -1368,7 +1184,7 @@
       <div>
         <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#F3CB69]">Khu vực quản lý</span>
         <h3 class="font-serif font-bold text-lg text-[#F7EFE1] mt-0.5">Nhập Mật Khẩu Truy Cập</h3>
-        <p class="text-xs text-[#F7EFE1]/65 mt-1">Vui lòng nhập mã bảo mật để xem và quản lý tiền phạt nhân viên.</p>
+        <p class="text-xs text-[#F7EFE1]/65 mt-1">Vui lòng nhập mã bảo mật để mở ghi chú nội bộ.</p>
       </div>
 
       <form onsubmit="verifyPenaltyPassword(event)" class="space-y-3">
@@ -1403,9 +1219,9 @@
 
       <!-- 1. Chọn nhân viên (Được tích nhiều người) -->
       <div>
-        <div class="flex items-center justify-between mb-2">
-          <label class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">1. Chọn nhân viên vi phạm <span id="multi-select-hint" class="text-[10px] font-normal text-[#F7EFE1]/70">(Tích chọn 1 hoặc nhiều người)</span></label>
-          <button type="button" id="select-all-staff-btn" onclick="toggleSelectAllStaff()" class="text-[11px] font-bold text-[#F3CB69] bg-[#F3CB69]/15 px-2.5 py-0.5 rounded-lg border border-[#F3CB69]/35">Chọn tất cả</button>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">1. Chọn nhân viên <span id="multi-select-hint" class="text-[10px] font-normal text-[#F7EFE1]/70">(Tích chọn nhiều người)</span></label>
+          <button type="button" id="select-all-staff-btn" onclick="toggleSelectAllStaff()" class="text-[11px] font-bold text-[#F3CB69] bg-[#F3CB69]/15 px-2.5 py-1 rounded-lg border border-[#F3CB69]/35 whitespace-nowrap">Chọn tất cả</button>
         </div>
         <div id="modal-staff-selector" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
       </div>
@@ -1440,11 +1256,11 @@
           </div>
           <div id="quick-fine-pills" class="flex items-center gap-1.5 mt-2 flex-wrap">
             <span class="text-[10px] text-[#F7EFE1]/60">Chọn nhanh:</span>
-            <button type="button" onclick="setQuickFine(20)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">20k</button>
-            <button type="button" onclick="setQuickFine(50)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">50k</button>
-            <button type="button" onclick="setQuickFine(100)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">100k</button>
-            <button type="button" onclick="setQuickFine(200)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">200k</button>
-            <button type="button" onclick="setQuickFine(500)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">500k</button>
+            <button type="button" onclick="setQuickFine(20)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">20k</button>
+            <button type="button" onclick="setQuickFine(50)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">50k</button>
+            <button type="button" onclick="setQuickFine(100)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">100k</button>
+            <button type="button" onclick="setQuickFine(200)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">200k</button>
+            <button type="button" onclick="setQuickFine(500)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">500k</button>
           </div>
         </div>
 
@@ -1497,7 +1313,7 @@
       <form onsubmit="addNewStaff(event)" class="flex gap-2">
         <input type="text" id="new-staff-name" required placeholder="Nhập tên nhân viên mới..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/40 text-sm text-[#F7EFE1] placeholder-[#F7EFE1]/40 focus:outline-none focus:border-[#F3CB69]">
         <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#F3CB69] to-[#D49B2A] text-xs font-extrabold text-[#1A0709] shadow-md active:scale-95 transition-all whitespace-nowrap">
-          + Thêm NV
+          ＋ Thêm NV
         </button>
       </form>
 
@@ -1522,7 +1338,7 @@
       </div>
 
       <p class="text-xs text-[#F7EFE1]/85 leading-relaxed">
-        Xuất toàn bộ danh sách vi phạm & tổng hợp tiền phạt từng nhân viên của kỳ đang chọn (<strong id="export-period-label" class="text-[#F3CB69]">--</strong>) mở trực tiếp trên <strong>Google Trang tính (Google Sheets)</strong>.
+        Xuất toàn bộ danh sách vi phạm & tổng hợp tiền phạt từng nhân viên theo định dạng chuẩn tiếng Việt có dấu mở trực tiếp trên <strong>Google Trang tính (Google Sheets)</strong>.
       </p>
 
       <div class="space-y-2.5">
@@ -1580,7 +1396,6 @@
           </div>
           <div class="flex items-center gap-1.5">
             <h2 id="sheet-title" class="truncate">--</h2>
-            <span class="text-sm text-[#F3CB69]/80 shrink-0">❄</span>
           </div>
         </div>
 
@@ -1619,7 +1434,7 @@
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">❄ Định lượng nguyên liệu</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">🍸 Định lượng nguyên liệu</h3>
             <span id="active-mult-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3CB69] text-[#1A0709]">Đang nhân x2</span>
           </div>
           <span class="text-[11px] text-white/60">Chạm ô để tick • Bấm <span class="text-[#F3CB69] font-semibold">Xem chai</span></span>
@@ -1628,11 +1443,11 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">❄ Các bước pha chế</h3>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">📋 Các bước pha chế</h3>
         <div id="sheet-steps" class="space-y-2"></div>
       </div>
 
-      <div id="sheet-garnish-box" class="garnish-xmas-box flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#8B1115]/45 to-transparent border border-[#E52932]/45">
+      <div id="sheet-garnish-box" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#8B1115]/45 to-transparent border border-[#E52932]/45">
         <div>
           <span class="block text-[10px] font-bold uppercase tracking-wider text-white/60">Trang trí (Garnish)</span>
           <p id="sheet-garnish" class="text-sm text-[#F3CB69] font-bold mt-0.5"></p>
@@ -1699,14 +1514,13 @@
 
   <script>
     /* =======================================================
-       PHẦN A: LOGIC SỔ TAY CÔNG THỨC & HIỆU ỨNG ĐOÀN TÀU
+       PHẦN A: LOGIC SỔ TAY CÔNG THỨC & HIỆU ỨNG ĐOÀN TÀU (KHÔNG TUYẾT)
        ======================================================= */
     let activeCategory = 'All';
     let currentMultiplier = 1;
     let pendingMultiplier = 1;
     let currentRecipeData = null;
     let timerInterval = null;
-    let lastSnowStormTime = 0;
 
     const ingredientImages = {
       'vang nổ': 'vangno1881.jpg',
@@ -1821,7 +1635,7 @@
         const hRect = headerBox.getBoundingClientRect();
         if (hRect.top > 20) topY = Math.round(hRect.top);
       } else {
-        topY = 10;
+        topY = 12;
       }
 
       const w = window.innerWidth - pad * 2;
@@ -1916,21 +1730,21 @@
       const loco = document.getElementById('train-locomotive');
       if (loco) {
         const rect = loco.getBoundingClientRect();
-        spawnSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 16, ['❄', '🔔', '✨', '🎄', '⭐']);
+        spawnSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 14, ['🔔', '✨', '🎄', '⭐']);
       }
     }
 
-    function spawnSparks(x, y, count = 6, customIcons = null) {
-      const sparks = customIcons || ['❄', '✦', '•', '🎄'];
+    function spawnSparks(x, y, count = 5, customIcons = null) {
+      const sparks = customIcons || ['✦', '•', '✨', '⭐'];
       for (let i = 0; i < count; i++) {
         const sp = document.createElement('span');
         sp.className = 'tap-spark';
         sp.innerText = sparks[i % sparks.length];
         sp.style.left = x + 'px';
         sp.style.top = y + 'px';
-        sp.style.fontSize = (9 + Math.random() * 8) + 'px';
+        sp.style.fontSize = (9 + Math.random() * 7) + 'px';
         const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
-        const dist = 24 + Math.random() * (count > 8 ? 58 : 24);
+        const dist = 22 + Math.random() * (count > 8 ? 52 : 22);
         sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
         sp.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
         document.body.appendChild(sp);
@@ -1938,55 +1752,10 @@
       }
     }
 
-    function triggerSnowStorm(e) {
-      const now = Date.now();
-      if (now - lastSnowStormTime < 1400) return;
-      lastSnowStormTime = now;
-
-      if (e && e.clientX) {
-        spawnSparks(e.clientX, e.clientY, 12, ['❄', '❅', '✨', '🎄']);
-      }
-
-      const container = document.getElementById('snow-container');
-      if (!container) return;
-      const flakes = ['❄', '❅', '❆', '✨'];
-
-      for (let i = 0; i < 36; i++) {
-        const el = document.createElement('span');
-        el.className = 'burst-snowflake';
-        el.innerText = flakes[i % flakes.length];
-        el.style.left = (Math.random() * 100) + '%';
-        el.style.fontSize = (10 + Math.random() * 13) + 'px';
-        el.style.setProperty('--burst-drift', ((Math.random() - 0.5) * 120).toFixed(0) + 'px');
-        const duration = (2.2 + Math.random() * 1.8).toFixed(2);
-        el.style.animationDuration = duration + 's';
-        el.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
-        container.appendChild(el);
-        setTimeout(() => el.remove(), (parseFloat(duration) + 0.5) * 1000);
-      }
-    }
-
-    function initChristmasSnow() {
-      const container = document.getElementById('snow-container');
-      if (container) {
-        const flakes = ['❄', '❅', '❆', '•', '✦'];
-        for (let i = 0; i < 38; i++) {
-          const el = document.createElement('span');
-          el.className = 'snowflake';
-          el.innerText = flakes[i % flakes.length];
-          el.style.left = Math.random() * 100 + '%';
-          el.style.fontSize = (7 + Math.random() * 10) + 'px';
-          el.style.setProperty('--snow-opacity', (0.35 + Math.random() * 0.5).toFixed(2));
-          el.style.setProperty('--snow-drift', ((Math.random() - 0.5) * 65).toFixed(0) + 'px');
-          el.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
-          el.style.animationDelay = (-Math.random() * 15).toFixed(1) + 's';
-          container.appendChild(el);
-        }
-      }
-
+    function initAmbientEffects() {
       const bokehLayer = document.getElementById('modal-bokeh-layer');
       if (bokehLayer) {
-        for (let i = 0; i < 18; i++) {
+        for (let i = 0; i < 16; i++) {
           const ember = document.createElement('span');
           ember.className = 'modal-ember';
           const size = (4 + Math.random() * 7).toFixed(1);
@@ -2009,7 +1778,7 @@
       });
 
       document.addEventListener('pointerdown', (e) => {
-        spawnSparks(e.clientX, e.clientY, 6);
+        spawnSparks(e.clientX, e.clientY, 5);
       });
     }
 
@@ -2043,7 +1812,7 @@
               <img src="${imgSrc}" alt="${name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='bird.jpg';" class="w-full h-full object-cover">
             </div>
             <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2 mb-1 pr-3">
+              <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${badgeClass}">${badgeText}</span>
                 <span class="text-[11px] font-semibold text-[#F8D872] truncate">${method}</span>
               </div>
@@ -2246,7 +2015,7 @@
     function completeDrink() {
       document.querySelectorAll('.ing-row').forEach(r => r.classList.add('checked'));
       document.querySelectorAll('.step-row').forEach(s => s.classList.add('done'));
-      spawnSparks(window.innerWidth / 2, window.innerHeight * 0.72, 22, ['✨', '🎄', '❄', '⭐', '🍸']);
+      spawnSparks(window.innerWidth / 2, window.innerHeight * 0.72, 18, ['✨', '🎄', '⭐', '🍸']);
       setTimeout(() => closeSheet(), 360);
     }
 
@@ -2379,6 +2148,7 @@
 
     function switchToPenaltyView() {
       if (!isPenaltyUnlocked) return;
+      activeStaffFilter = 'ALL';
       document.getElementById('recipes-view-wrapper').classList.add('hidden');
       document.getElementById('penalty-view-wrapper').classList.remove('hidden');
       renderPenaltyDashboard();
@@ -2455,71 +2225,17 @@
       }).join('');
     }
 
-    function resetFiltersToCurrentMonth() {
-      const now = new Date();
-      const monthStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
-      document.getElementById('filter-month').value = monthStr;
-      document.getElementById('filter-date').value = '';
-      document.getElementById('clear-date-btn').classList.add('hidden');
-      document.getElementById('filter-search').value = '';
-      activeStaffFilter = 'ALL';
-      renderPenaltyDashboard();
-    }
-
-    function onMonthFilterChange() {
-      document.getElementById('filter-date').value = '';
-      document.getElementById('clear-date-btn').classList.add('hidden');
-      renderPenaltyDashboard();
-    }
-
-    function onDateFilterChange() {
-      const dateVal = document.getElementById('filter-date').value;
-      const clearBtn = document.getElementById('clear-date-btn');
-      if (dateVal) {
-        clearBtn.classList.remove('hidden');
-        document.getElementById('filter-month').value = dateVal.slice(0, 7);
-      } else {
-        clearBtn.classList.add('hidden');
-      }
-      renderPenaltyDashboard();
-    }
-
-    function clearDateFilter() {
-      document.getElementById('filter-date').value = '';
-      document.getElementById('clear-date-btn').classList.add('hidden');
-      renderPenaltyDashboard();
-    }
-
     function setStaffFilter(staffName) {
       activeStaffFilter = (activeStaffFilter === staffName) ? 'ALL' : staffName;
       renderPenaltyDashboard();
     }
 
-    function getFilteredRecords(ignoreStaffFilter = false) {
-      const monthVal = document.getElementById('filter-month').value;
-      const dateVal = document.getElementById('filter-date').value;
-      const searchVal = document.getElementById('filter-search').value.trim().toLowerCase();
-
+    function getSortedRecords(ignoreStaffFilter = false) {
       return violationRecords
         .filter(rec => {
-          const recDate = rec.datetime.slice(0, 10);
-          const recMonth = rec.datetime.slice(0, 7);
-
-          if (dateVal) {
-            if (recDate !== dateVal) return false;
-          } else if (monthVal) {
-            if (recMonth !== monthVal) return false;
-          }
-
           if (!ignoreStaffFilter && activeStaffFilter !== 'ALL' && rec.staffName !== activeStaffFilter) {
             return false;
           }
-
-          if (searchVal) {
-            const haystack = `${rec.staffName} ${rec.violationName} ${rec.note || ''}`.toLowerCase();
-            if (!haystack.includes(searchVal)) return false;
-          }
-
           return true;
         })
         .sort((a, b) => b.datetime.localeCompare(a.datetime));
@@ -2536,17 +2252,17 @@
     function renderPenaltyDashboard() {
       if (!isPenaltyUnlocked) return;
 
-      const periodRecordsAllStaff = getFilteredRecords(true);
-      const displayRecords = getFilteredRecords(false);
+      const allRecords = getSortedRecords(true);
+      const displayRecords = getSortedRecords(false);
 
-      const totalPeriodAmount = periodRecordsAllStaff.reduce((sum, r) => sum + (Number(r.fineAmount) || 0), 0);
+      const totalPeriodAmount = allRecords.reduce((sum, r) => sum + (Number(r.fineAmount) || 0), 0);
       document.getElementById('total-period-fine').innerText = formatCurrencyVND(totalPeriodAmount);
 
       const summaryGrid = document.getElementById('staff-summary-grid');
-      const allNames = Array.from(new Set([...staffList, ...periodRecordsAllStaff.map(r => r.staffName)]));
+      const allNames = Array.from(new Set([...staffList, ...allRecords.map(r => r.staffName)]));
 
       summaryGrid.innerHTML = allNames.map(name => {
-        const personRecs = periodRecordsAllStaff.filter(r => r.staffName === name);
+        const personRecs = allRecords.filter(r => r.staffName === name);
         const totalFine = personRecs.reduce((s, r) => s + (Number(r.fineAmount) || 0), 0);
         const isSelected = activeStaffFilter === name;
 
@@ -2554,11 +2270,11 @@
           <div onclick="setStaffFilter('${name.replace(/'/g, "\\'")}')" class="glass-card p-3 cursor-pointer select-none ${isSelected ? 'ring-2 ring-[#F3CB69] bg-train-crimson/60' : ''}">
             <div class="flex items-center justify-between gap-1 relative z-10">
               <span class="font-bold text-sm text-[#F7EFE1] truncate">👤 ${escapeHtml(name)}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${personRecs.length > 0 ? 'bg-train-red/30 text-[#FF8589] border border-train-red/40' : 'bg-white/10 text-white/50'}">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${personRecs.length > 0 ? 'bg-train-red/30 text-[#FF8589] border border-train-red/40' : 'bg-white/10 text-white/50'}">
                 ${personRecs.length} lỗi
               </span>
             </div>
-            <div class="mt-2 flex items-baseline justify-between relative z-10">
+            <div class="mt-2 flex items-baseline justify-between gap-1 relative z-10">
               <span class="text-[10px] uppercase text-[#F7EFE1]/55">Tổng phạt:</span>
               <span class="font-display font-bold text-base sm:text-lg ${totalFine > 0 ? 'text-[#F3CB69]' : 'text-white/40'}">
                 ${formatCurrencyVND(totalFine)}
@@ -2575,7 +2291,7 @@
       if (displayRecords.length === 0) {
         listEl.innerHTML = `
           <div class="glass-card p-8 text-center">
-            <p class="text-sm font-bold text-[#F7EFE1]/75 relative z-10">Chưa có bản ghi vi phạm nào trong kỳ đang chọn</p>
+            <p class="text-sm font-bold text-[#F7EFE1]/75 relative z-10">Chưa có bản ghi vi phạm nào</p>
             <p class="text-xs text-[#F7EFE1]/50 mt-1 relative z-10">Bấm nút "＋ Ghi lỗi / Phạt nhanh" phía trên để lập biên bản</p>
           </div>
         `;
@@ -2614,10 +2330,10 @@
                   ${formatCurrencyVND(rec.fineAmount)}
                 </div>
                 <div class="flex items-center justify-end gap-1.5 mt-2">
-                  <button type="button" onclick="openEditRecordModal('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-[#F3CB69]/25 border border-white/15 text-[11px] font-bold text-[#F3CB69]">
+                  <button type="button" onclick="openEditRecordModal('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-[#F3CB69]/25 border border-white/15 text-[11px] font-bold text-[#F3CB69] whitespace-nowrap">
                     ✏️ Sửa
                   </button>
-                  <button type="button" onclick="deleteRecord('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-train-red/20 hover:bg-train-red border border-train-red/40 text-[11px] font-bold text-white">
+                  <button type="button" onclick="deleteRecord('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-train-red/20 hover:bg-train-red border border-train-red/40 text-[11px] font-bold text-white whitespace-nowrap">
                     🗑️ Xóa
                   </button>
                 </div>
@@ -2668,7 +2384,7 @@
       selectedStaffForForm = [];
       document.getElementById('record-modal-badge').innerText = 'Lập biên bản mới';
       document.getElementById('record-modal-title').innerText = 'Ghi Nhận Vi Phạm Nhân Viên';
-      document.getElementById('multi-select-hint').innerText = '(Tích chọn 1 hoặc nhiều người)';
+      document.getElementById('multi-select-hint').innerText = '(Tích chọn nhiều người)';
       document.getElementById('select-all-staff-btn').classList.remove('hidden');
 
       document.getElementById('violation-select').value = VIOLATION_TYPES[0].id;
@@ -2698,7 +2414,7 @@
 
       document.getElementById('record-modal-badge').innerText = 'Chỉnh sửa biên bản';
       document.getElementById('record-modal-title').innerText = 'Sửa Thông Tin Vi Phạm';
-      document.getElementById('multi-select-hint').innerText = '(Chọn 1 nhân viên cho bản ghi này)';
+      document.getElementById('multi-select-hint').innerText = '(Chọn 1 nhân viên)';
       document.getElementById('select-all-staff-btn').classList.add('hidden');
 
       const matchedType = VIOLATION_TYPES.find(v => v.id === rec.violationId) ? rec.violationId : 'other';
@@ -2932,17 +2648,13 @@
 
     function openExportModal() {
       if (!isPenaltyUnlocked) return;
-      const dateVal = document.getElementById('filter-date').value;
-      const monthVal = document.getElementById('filter-month').value;
-      const label = dateVal ? `Ngày ${dateVal.split('-').reverse().join('/')}` : `Tháng ${monthVal.split('-').reverse().join('/')}`;
-      document.getElementById('export-period-label').innerText = label;
       document.getElementById('export-modal').classList.remove('hidden');
     }
 
     function closeExportModal() { document.getElementById('export-modal').classList.add('hidden'); }
 
     function buildReportRows() {
-      const records = getFilteredRecords(false).slice().reverse();
+      const records = getSortedRecords(false).slice().reverse();
       const rows = [
         ['STT', 'Ngày', 'Giờ:Phút:Giây', 'Nhân viên', 'Lỗi vi phạm', 'Số phút', 'Tiền phạt (VNĐ)', 'Ghi chú']
       ];
@@ -2988,9 +2700,8 @@
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const dateVal = document.getElementById('filter-date').value;
-      const monthVal = document.getElementById('filter-month').value;
-      const fileTag = dateVal || monthVal || 'baocao';
+      const now = new Date();
+      const fileTag = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
 
       const link = document.createElement('a');
       link.href = url;
@@ -3027,7 +2738,7 @@
        ======================================================= */
     window.addEventListener('DOMContentLoaded', () => {
       upgradeCardsUI();
-      initChristmasSnow();
+      initAmbientEffects();
       filterItems();
       updateScreenTrainPath();
       requestAnimationFrame(updateScreenTrainPath);
@@ -3038,7 +2749,6 @@
       populateViolationSelect();
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
-      resetFiltersToCurrentMonth();
     });
   </script>
 </body>
