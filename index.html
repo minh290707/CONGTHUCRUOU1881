@@ -360,16 +360,6 @@
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    .glass-card::after {
-      content: "❄";
-      position: absolute;
-      top: 5px;
-      right: 8px;
-      font-size: 11px;
-      color: rgba(243, 203, 105, 0.55);
-      pointer-events: none;
-    }
-
     .glass-card:hover {
       border-color: rgba(243, 203, 105, 0.65);
       filter: brightness(1.07);
@@ -471,11 +461,11 @@
     }
 
     .xmas-stamp-glow {
-      animation: stampPulse 3.2s infinite ease-in-out;
+      animation: stampPulse 3.4s infinite ease-in-out;
     }
     @keyframes stampPulse {
-      0%, 100% { transform: rotate(-6deg) scale(1); box-shadow: 0 0 12px rgba(243, 203, 105, 0.35); }
-      50% { transform: rotate(-2deg) scale(1.05); box-shadow: 0 0 20px rgba(243, 203, 105, 0.65); }
+      0%, 100% { transform: rotate(-6deg) scale(1); filter: drop-shadow(0 0 6px rgba(243, 203, 105, 0.35)); }
+      50% { transform: rotate(-2deg) scale(1.04); filter: drop-shadow(0 0 12px rgba(243, 203, 105, 0.65)); }
     }
 
     .mult-btn {
@@ -499,16 +489,6 @@
       position: relative;
       overflow: hidden;
       transition: all 0.16s ease;
-    }
-
-    .ing-row::after {
-      content: "❄";
-      position: absolute;
-      top: 4px;
-      right: 7px;
-      font-size: 9px;
-      color: rgba(243, 203, 105, 0.28);
-      pointer-events: none;
     }
 
     .ing-row.checked {
@@ -622,18 +602,6 @@
       100% { transform: translateX(120%); }
     }
 
-    .tap-spark {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      color: #F3CB69;
-      text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
-      animation: sparkBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes sparkBurst {
-      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(180deg); opacity: 0; }
-    }
   </style>
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
@@ -844,44 +812,33 @@
         <span class="xmas-bulb"></span>
       </div>
 
-      <div class="relative z-10 flex items-center justify-between mb-3.5">
-        <div class="flex items-center gap-3.5">
-          <div class="relative">
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+          <div class="relative shrink-0">
             <!-- Mũ Ông Già Noel mini trên góc logo -->
             <svg class="w-8 h-8 -top-3.5 -left-2.5 absolute z-20 -rotate-12 drop-shadow" viewBox="0 0 40 40" fill="none">
               <path d="M8,26 C11,12 24,8 33,14 C28,17 25,22 26,27 Z" fill="#E52932"/>
               <rect x="6" y="25" width="22" height="5.5" rx="2.75" fill="#FFFDF9"/>
               <circle cx="34" cy="14" r="3.2" fill="#FFFDF9"/>
             </svg>
-            <img src="logo.png" alt="The Train 1881" loading="lazy" decoding="async" class="w-[52px] h-[52px] rounded-full object-cover ring-2 ring-[#F3CB69]/85 shadow-lg">
+            <img src="logo.png" alt="The Train 1881" loading="lazy" decoding="async" class="w-[46px] h-[46px] sm:w-[52px] sm:h-[52px] rounded-full object-cover ring-2 ring-[#F3CB69]/85 shadow-lg">
             <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#22090D]" title="Bar Online"></span>
           </div>
-          <div class="flex flex-col justify-center">
-            <h1 class="neon-led-red text-[21px] leading-none">
+          <div class="flex flex-col justify-center min-w-0">
+            <h1 class="neon-led-red text-[18px] sm:text-[21px] leading-none whitespace-nowrap">
               THE TRAIN 1881
             </h1>
-            <div class="flex items-center gap-1.5 mt-1.5 select-none">
-              <span class="text-[11px] text-[#F3CB69]">❄</span>
-              <p class="text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.22em]" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
-                CHRISTMAS VERSION ❄
+            <div class="flex items-center mt-1.5 select-none">
+              <p class="text-[10px] sm:text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] whitespace-nowrap" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
+                CHRISTMAS VERSION
               </p>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0 z-10">
-          <span id="realtime-clock" class="hidden text-[11px] font-bold font-mono tracking-wider bg-black/55 text-[#F3CB69] px-2.5 py-1.5 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow tabular-nums">
-            00:00:00
-          </span>
-          <span id="recipe-count" class="text-xs font-bold bg-black/45 text-[#F3CB69] px-3 py-1.5 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow">
-            -- món
-          </span>
-          <button id="penalty-nav-btn" type="button" onclick="handlePenaltyNavClick()"
-            class="text-xs font-bold bg-gradient-to-r from-[#8B1115]/90 to-[#5A0A0D]/90 hover:from-[#E52932] hover:to-[#9E1419] text-[#F3CB69] px-3 py-1.5 rounded-full border border-[#F3CB69]/50 backdrop-blur-md shadow transition-all active:scale-95 flex items-center gap-1">
-            <span>🔒</span>
-            <span id="penalty-nav-label">Tiền phạt</span>
-          </button>
-        </div>
+        <span id="recipe-count" class="shrink-0 z-10 text-xs font-bold bg-black/45 text-[#F3CB69] px-3 py-1.5 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow whitespace-nowrap">
+          -- món
+        </span>
       </div>
 
       <!-- Thanh tìm kiếm Glass có viền tuyết đọng -->
@@ -900,7 +857,8 @@
         <button onclick="setTab('Cocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍸 Cocktail</button>
         <button onclick="setTab('Mocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍹 Mocktail</button>
         <button onclick="setTab('Alcoholic', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🥃 Alcoholic</button>
-        <button onclick="setTab('Shots', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍺 Beer Upside Down</button>
+        <button onclick="setTab('Beer', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍺 Beer Upside Down</button>
+        <button onclick="setTab('Shots', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🔥 Shots</button>
       </div>
     </header>
   </div>
@@ -1212,29 +1170,44 @@
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước cam • Nước táo • Syrup Monin Dâu</p>
       </div>
 
+      <!-- SHOTS -->
+      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="monkey brain vodka baileys siro dau vo cam chanh shot" onclick="showDetail('Monkey Brain', 'Shots', 'Layer', ['5ml Nước chanh', '15ml Smirnoff Vodka', '10ml Baileys', 'Siro dâu', 'Siro vỏ cam'], 'Rót chanh và Vodka vào ly shot. Rót từ từ Baileys vào để kết tủa thành hình não. Nhỏ thêm siro dâu.', 'Tạo hình vệt máu')">
+        <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Shots</span></div>
+        <h3 class="font-serif font-bold text-lg text-train-cream">Monkey Brain</h3>
+        <p class="text-xs text-train-gold mb-2">Layer</p>
+        <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Chanh • Vodka • Baileys • Siro dâu • Siro vỏ cam</p>
+      </div>
+
+      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="b52 kahlua baileys cointreau shot" onclick="showDetail('B52', 'Shots', 'Layer', ['1/3 ly Kahlua', '1/3 ly Baileys', '1/3 ly Cointreau'], 'Rót lần lượt theo thứ tự Kahlua ở đáy, Baileys tầng giữa và Cointreau tầng trên cùng.', 'Đốt lửa tầng trên')">
+        <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Shots</span></div>
+        <h3 class="font-serif font-bold text-lg text-train-cream">B52</h3>
+        <p class="text-xs text-train-gold mb-2">Layer</p>
+        <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Kahlua • Baileys • Cointreau</p>
+      </div>
+
       <!-- Beer Upside Down -->
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="beer local hanoi quat chanh mat ong bia ha noi" onclick="showDetail('Beer Local Hanoi', 'Beer Upside Down', 'Build', ['3-4 quả Quất', '1/2 Chanh', '40ml Mật ong', 'Bia Hà Nội'], 'Lăn cốc qua muối ớt. Dầm quất, chanh với mật ong. Cho đá, nhét thêm lát chanh và úp ngược lon bia.', 'Viền muối ớt')">
+      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer local hanoi quat chanh mat ong bia ha noi" onclick="showDetail('Beer Local Hanoi', 'Beer Upside Down', 'Build', ['3-4 quả Quất', '1/2 Chanh', '40ml Mật ong', 'Bia Hà Nội'], 'Lăn cốc qua muối ớt. Dầm quất, chanh với mật ong. Cho đá, nhét thêm lát chanh và úp ngược lon bia.', 'Viền muối ớt')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer Local Hanoi</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Quất • Chanh • Mật ong • Bia Hà Nội</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="beer green mountain siro tao chanh bia truc bach" onclick="showDetail('Beer Green Mountain', 'Beer Upside Down', 'Build', ['35ml Siro táo xanh', '1/2 quả Chanh', 'Bia Trúc Bạch'], 'Cho siro táo xanh và nước cốt chanh vào cốc đá. Thả vài lát táo mỏng và lá bạc hà, úp lon bia.', 'Lát táo mỏng')">
+      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer green mountain siro tao chanh bia truc bach" onclick="showDetail('Beer Green Mountain', 'Beer Upside Down', 'Build', ['35ml Siro táo xanh', '1/2 quả Chanh', 'Bia Trúc Bạch'], 'Cho siro táo xanh và nước cốt chanh vào cốc đá. Thả vài lát táo mỏng và lá bạc hà, úp lon bia.', 'Lát táo mỏng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer Green Mountain</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Siro táo xanh • Chanh • Bia Trúc Bạch</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="beer yellowred sinh to dau siro dau bia corona" onclick="showDetail('Beer YellowRed', 'Beer Upside Down', 'Build', ['30ml Sinh tố dâu', '25ml Siro dâu', 'Bia Corona'], 'Cho sinh tố dâu và siro dâu vào cốc. Thêm đá, lát chanh vàng và úp chai Corona.', 'Lát cam vàng')">
+      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer yellowred sinh to dau siro dau bia corona" onclick="showDetail('Beer YellowRed', 'Beer Upside Down', 'Build', ['30ml Sinh tố dâu', '25ml Siro dâu', 'Bia Corona'], 'Cho sinh tố dâu và siro dâu vào cốc. Thêm đá, lát chanh vàng và úp chai Corona.', 'Lát cam vàng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer YellowRed</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Sinh tố dâu • Siro dâu • Bia Corona</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="beer oceania siro vo cam chanh tequila bia strongbow" onclick="showDetail('Beer Oceania', 'Beer Upside Down', 'Build', ['35ml Siro vỏ cam', '1 quả Chanh', '40ml Tequila', 'Bia Strongbow'], 'Lăn cốc qua muối trắng. Cho siro vỏ cam, chanh và Tequila vào cốc đầy đá. Úp ngược lon Strongbow.', 'Viền muối trắng')">
+      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer oceania siro vo cam chanh tequila bia strongbow" onclick="showDetail('Beer Oceania', 'Beer Upside Down', 'Build', ['35ml Siro vỏ cam', '1 quả Chanh', '40ml Tequila', 'Bia Strongbow'], 'Lăn cốc qua muối trắng. Cho siro vỏ cam, chanh và Tequila vào cốc đầy đá. Úp ngược lon Strongbow.', 'Viền muối trắng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer Oceania</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
@@ -1280,236 +1253,6 @@
     </div>
   </main>
 
-  <!-- =======================================================
-       KHU VỰC QUẢN LÝ VI PHẠM & TIỀN PHẠT (MẶC ĐỊNH ẨN HOÀN TOÀN)
-       ======================================================= -->
-  <section id="penalty-main" class="hidden px-3.5 pt-3 pb-16 max-w-4xl mx-auto space-y-4">
-    <!-- Thanh tiêu đề & nút thao tác nhanh -->
-    <div class="rounded-2xl bg-[#2E0C11]/90 border border-[#F3CB69]/35 p-4 backdrop-blur-xl shadow-2xl">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h2 class="font-serif font-bold text-xl text-[#F3CB69] flex items-center gap-2">
-            <span>⚖️</span>
-            <span>Quản lý Vi phạm &amp; Tiền phạt</span>
-          </h2>
-          <p id="penalty-clock-date" class="text-xs text-[#F7EFE1]/65 mt-0.5">Đang tải thời gian thực...</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openPenaltyFormModal()"
-            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] hover:from-[#FF3B42] hover:to-[#B81D23] text-white text-xs font-extrabold border border-[#F3CB69]/50 shadow-lg transition-all active:scale-95">
-            ＋ Ghi lỗi / Phạt nhanh
-          </button>
-          <button type="button" onclick="openStaffModal()"
-            class="px-3 py-2 rounded-xl bg-black/45 hover:bg-black/65 text-[#F3CB69] text-xs font-bold border border-[#F3CB69]/35 transition-all active:scale-95">
-            👤 + Nhân viên
-          </button>
-          <button type="button" onclick="exportPenaltyToGoogleSheets()"
-            class="px-3 py-2 rounded-xl bg-emerald-700/80 hover:bg-emerald-600/90 text-white text-xs font-bold border border-emerald-400/40 transition-all active:scale-95">
-            📊 Xuất Google Trang tính
-          </button>
-        </div>
-      </div>
-
-      <!-- Bộ lọc Tháng / Ngày / Nhân viên -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 pt-3.5 border-t border-[#F3CB69]/20">
-        <div>
-          <label class="block text-[11px] font-semibold text-[#F3CB69]/85 mb-1">Lọc theo Tháng</label>
-          <div class="flex items-center gap-1.5">
-            <input type="month" id="filter-month" onchange="onFilterMonthChange()"
-              class="w-full px-3 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] text-xs focus:outline-none focus:border-[#F3CB69]">
-            <button type="button" onclick="clearMonthFilter()" title="Tất cả các tháng"
-              class="shrink-0 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] text-[#F7EFE1]/80 font-semibold">
-              Tất cả
-            </button>
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-[#F3CB69]/85 mb-1">Lọc theo Ngày</label>
-          <div class="flex items-center gap-1.5">
-            <input type="date" id="filter-date" onchange="renderPenaltyDashboard()"
-              class="w-full px-3 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] text-xs focus:outline-none focus:border-[#F3CB69]">
-            <button type="button" onclick="setTodayFilter()"
-              class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 text-[11px] text-[#F3CB69] font-bold">
-              Hôm nay
-            </button>
-            <button type="button" onclick="clearDateFilter()" title="Bỏ lọc ngày"
-              class="shrink-0 px-2 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] text-[#F7EFE1]/80">
-              ✕
-            </button>
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-[#F3CB69]/85 mb-1">Lọc theo Nhân viên</label>
-          <select id="filter-staff" onchange="renderPenaltyDashboard()"
-            class="w-full px-3 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] text-xs focus:outline-none focus:border-[#F3CB69]">
-            <option value="ALL">Tất cả nhân viên</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tổng tiền phạt từng nhân viên -->
-    <div id="penalty-summary-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-
-    <!-- Danh sách bản ghi vi phạm -->
-    <div class="rounded-2xl bg-[#1C080B]/90 border border-[#F3CB69]/25 p-4 backdrop-blur-xl shadow-xl">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-bold text-sm text-[#F3CB69] uppercase tracking-wider">Danh sách vi phạm</h3>
-        <span id="penalty-records-count" class="text-xs text-[#F7EFE1]/70 font-semibold">0 bản ghi</span>
-      </div>
-      <div id="penalty-records-list" class="space-y-2.5"></div>
-    </div>
-  </section>
-
-  <!-- MODAL XÁC THỰC MẬT KHẨU QUẢN LÝ PHẠT -->
-  <div id="penalty-auth-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-sm rounded-2xl bg-[#2A0A0F] border border-[#F3CB69]/50 p-5 shadow-2xl relative">
-      <button type="button" onclick="closeAuthModal()" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center">✕</button>
-      <div class="text-center mb-4">
-        <div class="w-12 h-12 mx-auto mb-2.5 rounded-full bg-[#E52932]/25 border border-[#F3CB69]/50 flex items-center justify-center text-2xl">🔒</div>
-        <h3 class="font-serif font-bold text-lg text-[#F3CB69]">Khu vực Quản lý Phạt</h3>
-        <p class="text-xs text-[#F7EFE1]/70 mt-1">Nhập mật khẩu quản lý để mở khóa dữ liệu</p>
-      </div>
-      <form onsubmit="submitPenaltyPassword(event)" class="space-y-3">
-        <input type="password" id="penalty-password-input" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Nhập mật khẩu..."
-          class="w-full px-4 py-3 rounded-xl bg-black/50 border border-[#F3CB69]/35 text-center text-lg tracking-[0.35em] font-bold text-[#F3CB69] placeholder-[#F7EFE1]/35 focus:outline-none focus:border-[#F3CB69]">
-        <p id="penalty-auth-error" class="hidden text-center text-xs text-red-400 font-semibold">Mật khẩu không đúng! Vui lòng kiểm tra lại.</p>
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" onclick="closeAuthModal()" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F7EFE1] text-xs font-bold">Hủy</button>
-          <button type="submit" class="py-2.5 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] text-white text-xs font-extrabold border border-[#F3CB69]/40 shadow-lg">Mở khóa</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL GHI LỖI / PHẠT NHANH & SỬA BẢN GHI -->
-  <div id="penalty-form-modal" class="fixed inset-0 z-[75] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-2xl bg-[#2A0A0F] border border-[#F3CB69]/50 p-5 shadow-2xl relative">
-      <button type="button" onclick="closePenaltyFormModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center">✕</button>
-      <h3 id="penalty-form-title" class="font-serif font-bold text-lg text-[#F3CB69] mb-4 pr-8">＋ Ghi lỗi / Phạt nhanh</h3>
-
-      <form id="penalty-record-form" onsubmit="savePenaltyRecord(event)" class="space-y-4">
-        <input type="hidden" id="pf-edit-id" value="">
-
-        <!-- Chọn nhân viên (tích chọn 1 hoặc nhiều) -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-bold text-[#F3CB69]">Chọn nhân viên vi phạm *</label>
-            <div id="pf-staff-quick-actions" class="flex items-center gap-2 text-[11px]">
-              <button type="button" onclick="toggleAllStaffCheckboxes(true)" class="text-[#F3CB69] hover:underline">Chọn tất cả</button>
-              <span class="text-white/30">|</span>
-              <button type="button" onclick="toggleAllStaffCheckboxes(false)" class="text-white/65 hover:underline">Bỏ chọn</button>
-            </div>
-          </div>
-          <div id="pf-staff-checkboxes" class="flex flex-wrap gap-2"></div>
-          <p id="pf-staff-error" class="hidden text-xs text-red-400 mt-1">Vui lòng chọn ít nhất 1 nhân viên.</p>
-        </div>
-
-        <!-- Chọn lỗi vi phạm -->
-        <div>
-          <label for="pf-violation" class="block text-xs font-bold text-[#F3CB69] mb-1.5">Lỗi vi phạm *</label>
-          <select id="pf-violation" onchange="onViolationTypeChange()"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/30 text-[#F7EFE1] text-sm focus:outline-none focus:border-[#F3CB69]"></select>
-        </div>
-
-        <!-- Ô nhập tên lỗi tùy chỉnh khi chọn Khác -->
-        <div id="pf-custom-violation-wrap" class="hidden">
-          <label for="pf-custom-violation" class="block text-xs font-bold text-[#F3CB69] mb-1.5">Nhập tên lỗi khác *</label>
-          <input type="text" id="pf-custom-violation" placeholder="Ví dụ: Quên khóa tủ nguyên liệu..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/30 text-[#F7EFE1] text-sm focus:outline-none focus:border-[#F3CB69]">
-        </div>
-
-        <!-- Ô nhập số phút (hiện khi Đi làm muộn / Nghỉ ngơi quá thời gian cho phép) -->
-        <div id="pf-minutes-wrap" class="hidden rounded-xl bg-black/35 border border-[#F3CB69]/25 p-3">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex-1">
-              <label for="pf-minutes" class="block text-xs font-bold text-[#F3CB69] mb-1">Số phút muộn / quá giờ *</label>
-              <input type="number" id="pf-minutes" min="1" step="1" oninput="onMinutesInput()" placeholder="Nhập số phút (VD: 10)"
-                class="w-full px-3 py-2 rounded-lg bg-black/55 border border-[#F3CB69]/30 text-[#F7EFE1] text-sm focus:outline-none focus:border-[#F3CB69]">
-            </div>
-            <div class="text-right shrink-0">
-              <span class="block text-[11px] text-[#F7EFE1]/65">Đơn giá</span>
-              <span class="text-xs font-extrabold text-[#F3CB69]">5.000₫ / phút</span>
-            </div>
-          </div>
-          <p id="pf-minutes-calc-hint" class="text-[11px] text-emerald-300 font-semibold mt-1.5">Tự động nhân 5.000₫/phút</p>
-        </div>
-
-        <!-- Ô nhập tiền phạt quy đổi nhanh -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="pf-amount" class="text-xs font-bold text-[#F3CB69]">Số tiền phạt (VNĐ) *</label>
-            <span id="pf-amount-preview" class="text-xs font-extrabold text-emerald-300">0₫</span>
-          </div>
-          <input type="text" id="pf-amount" inputmode="decimal" oninput="updateAmountPreview()" placeholder="Gõ 100 tự hiểu 100.000₫..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/30 text-[#F7EFE1] text-sm font-bold focus:outline-none focus:border-[#F3CB69]">
-          <p class="text-[11px] text-[#F7EFE1]/60 mt-1">Mẹo nhập nhanh: gõ <strong class="text-[#F3CB69]">100</strong> → tự hiểu <strong class="text-[#F3CB69]">100.000₫</strong>; gõ <strong class="text-[#F3CB69]">50</strong> → <strong class="text-[#F3CB69]">50.000₫</strong>.</p>
-        </div>
-
-        <!-- Ngày & Giờ -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label for="pf-date" class="block text-xs font-bold text-[#F3CB69] mb-1">Ngày</label>
-            <input type="date" id="pf-date" required
-              class="w-full px-3 py-2 rounded-xl bg-black/50 border border-[#F3CB69]/30 text-[#F7EFE1] text-xs focus:outline-none focus:border-[#F3CB69]">
-          </div>
-          <div>
-            <label for="pf-time" class="block text-xs font-bold text-[#F3CB69] mb-1">Giờ</label>
-            <input type="time" id="pf-time" step="1" required
-              class="w-full px-3 py-2 rounded-xl bg-black/50 border border-[#F3CB69]/30 text-[#F7EFE1] text-xs focus:outline-none focus:border-[#F3CB69]">
-          </div>
-        </div>
-
-        <!-- Ghi chú chi tiết -->
-        <div>
-          <label for="pf-note" class="block text-xs font-bold text-[#F3CB69] mb-1.5">Ghi chú chi tiết</label>
-          <textarea id="pf-note" rows="2" placeholder="Nhập thêm lý do, ca làm việc, người xác nhận..."
-            class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-[#F3CB69]/30 text-[#F7EFE1] text-sm focus:outline-none focus:border-[#F3CB69]"></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5 pt-2">
-          <button type="button" onclick="closePenaltyFormModal()" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F7EFE1] text-xs font-bold">Hủy</button>
-          <button type="submit" id="pf-submit-btn" class="py-2.5 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] text-white text-xs font-extrabold border border-[#F3CB69]/45 shadow-lg">Lưu bản ghi</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL QUẢN LÝ NHÂN VIÊN -->
-  <div id="staff-modal" class="fixed inset-0 z-[76] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-sm rounded-2xl bg-[#2A0A0F] border border-[#F3CB69]/50 p-5 shadow-2xl relative">
-      <button type="button" onclick="closeStaffModal()" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center">✕</button>
-      <h3 class="font-serif font-bold text-lg text-[#F3CB69] mb-3">👤 Danh sách nhân viên</h3>
-      <form onsubmit="addNewStaff(event)" class="flex gap-2 mb-4">
-        <input type="text" id="new-staff-name" placeholder="Tên nhân viên mới..." required
-          class="flex-1 px-3 py-2 rounded-xl bg-black/50 border border-[#F3CB69]/30 text-[#F7EFE1] text-sm focus:outline-none focus:border-[#F3CB69]">
-        <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] text-white text-xs font-extrabold border border-[#F3CB69]/40">Thêm</button>
-      </form>
-      <div id="staff-manage-list" class="space-y-1.5 max-h-56 overflow-y-auto no-scrollbar"></div>
-    </div>
-  </div>
-
-  <!-- MODAL XUẤT GOOGLE TRANG TÍNH -->
-  <div id="export-sheets-modal" class="fixed inset-0 z-[78] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-sm rounded-2xl bg-[#2A0A0F] border border-[#F3CB69]/50 p-5 shadow-2xl relative text-center">
-      <button type="button" onclick="closeExportModal()" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center">✕</button>
-      <div class="text-3xl mb-2">📊</div>
-      <h3 class="font-serif font-bold text-lg text-[#F3CB69]">Đã xuất dữ liệu!</h3>
-      <p class="text-xs text-[#F7EFE1]/80 mt-1.5 leading-relaxed">
-        File <strong id="export-filename" class="text-[#F3CB69]"></strong> đã được tải về và bảng dữ liệu đã được sao chép vào bộ nhớ tạm.
-      </p>
-      <p class="text-[11px] text-[#F7EFE1]/65 mt-2">
-        Bấm nút bên dưới để mở Google Trang tính mới, sau đó nhấn <strong class="text-white">Ctrl + V</strong> (hoặc nhập file CSV vừa tải).
-      </p>
-      <div class="mt-4 flex flex-col gap-2">
-        <a href="https://docs.google.com/spreadsheets/create" target="_blank" rel="noopener noreferrer" onclick="closeExportModal()"
-          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition-all block">
-          Mở Google Trang tính ngay ↗
-        </a>
-        <button type="button" onclick="closeExportModal()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F7EFE1] text-xs font-bold">Đóng</button>
-      </div>
-    </div>
-  </div>
 
   <!-- =======================================================
        MODAL CHI TIẾT MODERN DARK GLASS + HIỆU ỨNG GIÁNG SINH
@@ -1553,16 +1296,45 @@
           </div>
           <div class="flex items-center gap-1.5">
             <h2 id="sheet-title" class="truncate">--</h2>
-            <span class="text-sm text-[#F3CB69]/80 shrink-0">❄</span>
           </div>
         </div>
 
         <div class="flex items-center gap-2.5 shrink-0">
-          <div class="xmas-stamp-glow w-12 h-12 rounded-full bg-gradient-to-br from-[#3A1117] to-[#1A0709] border-2 border-[#F3CB69]/85 flex items-center justify-center relative select-none">
-            <div class="w-[40px] h-[40px] rounded-full border border-[#F3CB69]/45 flex flex-col items-center justify-center">
-              <span class="text-[6.5px] font-extrabold uppercase tracking-[0.1em] text-[#F3CB69] leading-none">CHRISTMAS</span>
-              <span class="text-[6.5px] font-bold tracking-widest text-[#F3CB69]/90 mt-0.5 leading-none">🎄 1881</span>
-            </div>
+          <!-- Con dấu sáp vàng Gold-Foil THE TRAIN 1881 -->
+          <div class="xmas-stamp-glow w-14 h-14 flex items-center justify-center relative select-none shrink-0" aria-label="The Train 1881 Christmas Seal">
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="sealGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF5D6"/>
+                  <stop offset="45%" stop-color="#F3CB69"/>
+                  <stop offset="100%" stop-color="#B77E22"/>
+                </linearGradient>
+                <radialGradient id="sealWineGrad" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#6B101A"/>
+                  <stop offset="70%" stop-color="#33080D"/>
+                  <stop offset="100%" stop-color="#190407"/>
+                </radialGradient>
+                <path id="sealTopArc" d="M 18,50 A 32,32 0 1,1 82,50" />
+                <path id="sealBottomArc" d="M 18,54 A 32,32 0 0,0 82,54" />
+              </defs>
+              <!-- Viền răng cưa / sáp niêm phong -->
+              <circle cx="50" cy="50" r="46" fill="url(#sealWineGrad)" stroke="url(#sealGoldGrad)" stroke-width="2.6"/>
+              <circle cx="50" cy="50" r="41" fill="none" stroke="url(#sealGoldGrad)" stroke-width="0.9" opacity="0.75"/>
+              <circle cx="50" cy="50" r="23" fill="none" stroke="url(#sealGoldGrad)" stroke-width="0.8" opacity="0.55"/>
+              <!-- Chữ cong viền trên & dưới -->
+              <text fill="url(#sealGoldGrad)" font-size="8.2" font-weight="800" letter-spacing="2.2" font-family="Plus Jakarta Sans, sans-serif">
+                <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">THE TRAIN</textPath>
+              </text>
+              <text fill="url(#sealGoldGrad)" font-size="7.6" font-weight="700" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">
+                <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">CHRISTMAS</textPath>
+              </text>
+              <!-- Ngôi sao & cây thông vector tinh xảo ở tâm -->
+              <polygon points="50,31 51.6,34.8 55.6,35 52.5,37.6 53.5,41.5 50,39.3 46.5,41.5 47.5,37.6 44.4,35 48.4,34.8" fill="url(#sealGoldGrad)"/>
+              <text x="50" y="57.5" text-anchor="middle" fill="url(#sealGoldGrad)" font-size="16" font-weight="700" font-family="Playfair Display, serif" letter-spacing="1">1881</text>
+              <!-- Chấm sao 2 bên -->
+              <circle cx="17" cy="50" r="1.5" fill="url(#sealGoldGrad)"/>
+              <circle cx="83" cy="50" r="1.5" fill="url(#sealGoldGrad)"/>
+            </svg>
           </div>
 
           <button type="button" onclick="closeSheet()" class="w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white/90 flex items-center justify-center hover:bg-train-red transition-colors">
@@ -1594,7 +1366,7 @@
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">❄ Định lượng nguyên liệu</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">Định lượng nguyên liệu</h3>
             <span id="active-mult-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3CB69] text-[#1A0709]">Đang nhân x2</span>
           </div>
           <span class="text-[11px] text-white/60">Chạm ô để tick • Bấm <span class="text-[#F3CB69] font-semibold">Xem chai</span></span>
@@ -1603,7 +1375,7 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">❄ Các bước pha chế</h3>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">Các bước pha chế</h3>
         <div id="sheet-steps" class="space-y-2"></div>
       </div>
 
@@ -1767,7 +1539,7 @@
       'Rose Bloodsome': 'rose.jpg',
       'Sweet Glow': 'glow.jpg',
       'Monkey Brain': 'monkeybrain.jpg',
-      'B52': 'b52.jpg',
+      'B52': 'b52.png',
       'Beer Local Hanoi': 'localhanoi.jpg',
       'Beer Green Mountain': 'greenmountain.jpg',
       'Beer YellowRed': 'yellowred.jpg',
@@ -1891,33 +1663,9 @@
         car.classList.add('train-honk');
         setTimeout(() => car.classList.remove('train-honk'), 520);
       });
-
-      const loco = document.getElementById('train-locomotive');
-      if (loco) {
-        const rect = loco.getBoundingClientRect();
-        spawnSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 16, ['❄', '🔔', '✨', '🎄', '⭐']);
-      }
     }
 
-    function spawnSparks(x, y, count = 6, customIcons = null) {
-      const sparks = customIcons || ['❄', '✦', '•', '🎄'];
-      for (let i = 0; i < count; i++) {
-        const sp = document.createElement('span');
-        sp.className = 'tap-spark';
-        sp.innerText = sparks[i % sparks.length];
-        sp.style.left = x + 'px';
-        sp.style.top = y + 'px';
-        sp.style.fontSize = (9 + Math.random() * 8) + 'px';
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
-        const dist = 24 + Math.random() * (count > 8 ? 58 : 24);
-        sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-        sp.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 760);
-      }
-    }
-
-    /* Khởi tạo bokeh ánh nến Modal + shimmer thẻ + tia lấp lánh khi chạm */
+    /* Khởi tạo bokeh ánh nến Modal + shimmer thẻ */
     function initChristmasEffects() {
       const bokehLayer = document.getElementById('modal-bokeh-layer');
       if (bokehLayer) {
@@ -1941,10 +1689,6 @@
         shimmer.className = 'card-shimmer';
         shimmer.style.animationDelay = (idx * 0.35) + 's';
         card.appendChild(shimmer);
-      });
-
-      document.addEventListener('pointerdown', (e) => {
-        spawnSparks(e.clientX, e.clientY, 6);
       });
     }
 
@@ -2198,7 +1942,6 @@
     function completeDrink() {
       document.querySelectorAll('.ing-row').forEach(r => r.classList.add('checked'));
       document.querySelectorAll('.step-row').forEach(s => s.classList.add('done'));
-      spawnSparks(window.innerWidth / 2, window.innerHeight * 0.72, 22, ['✨', '🎄', '❄', '⭐', '🍸']);
       setTimeout(() => closeSheet(), 360);
     }
 
@@ -2279,726 +2022,6 @@
     });
   </script>
 
-  <script>
-    /* =======================================================
-       HỆ THỐNG QUẢN LÝ VI PHẠM & TIỀN PHẠT (BẢO MẬT 269700)
-       ======================================================= */
-    const PENALTY_PIN = '269700';
-    const STORAGE_STAFF_KEY = 'train1881_staff_list';
-    const STORAGE_RECORDS_KEY = 'train1881_penalty_records';
-    const DEFAULT_STAFF = ['Nguyên', 'Tuấn', 'Lợi'];
-    const MINUTE_RATE = 5000;
-
-    const VIOLATION_TYPES = [
-      { id: 'late', label: 'Đi làm muộn (5.000₫/phút)', name: 'Đi làm muộn', usesMinutes: true },
-      { id: 'over_break', label: 'Nghỉ ngơi quá thời gian cho phép (5.000₫/phút)', name: 'Nghỉ ngơi quá thời gian cho phép', usesMinutes: true },
-      { id: 'clock_in_out', label: 'Quên chấm công vào/ra ca', name: 'Quên chấm công vào/ra ca' },
-      { id: 'uniform', label: 'Không mặc đúng đồng phục / tác phong', name: 'Không mặc đúng đồng phục / tác phong' },
-      { id: 'phone', label: 'Sử dụng điện thoại riêng trong giờ làm việc', name: 'Sử dụng điện thoại riêng trong giờ làm việc' },
-      { id: 'breakage', label: 'Làm vỡ, hư hỏng dụng cụ / ly tách', name: 'Làm vỡ, hư hỏng dụng cụ / ly tách' },
-      { id: 'wrong_recipe', label: 'Pha chế sai công thức / định lượng', name: 'Pha chế sai công thức / định lượng' },
-      { id: 'hygiene', label: 'Không vệ sinh quầy bar cuối ca / giữa ca', name: 'Không vệ sinh quầy bar cuối ca / giữa ca' },
-      { id: 'inventory', label: 'Thiếu nguyên liệu / không báo tồn kho kịp thời', name: 'Thiếu nguyên liệu / không báo tồn kho kịp thời' },
-      { id: 'attitude', label: 'Thái độ chưa chuẩn mực với khách hàng / đồng nghiệp', name: 'Thái độ chưa chuẩn mực với khách hàng / đồng nghiệp' },
-      { id: 'absent', label: 'Nghỉ không phép / báo nghỉ muộn', name: 'Nghỉ không phép / báo nghỉ muộn' },
-      { id: 'leave_post', label: 'Bỏ vị trí quầy bar khi chưa có người thay', name: 'Bỏ vị trí quầy bar khi chưa có người thay' },
-      { id: 'equipment_off', label: 'Không tắt thiết bị / điện nước khi hết ca', name: 'Không tắt thiết bị / điện nước khi hết ca' },
-      { id: 'cashier_error', label: 'Thanh toán / thu ngân sai lệch, quên in bill', name: 'Thanh toán / thu ngân sai lệch, quên in bill' },
-      { id: 'other', label: 'Khác (tự nhập tên lỗi)', name: 'Khác', isCustom: true }
-    ];
-
-    let isPenaltyUnlocked = false;
-    let clockInterval = null;
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function formatVND(amount) {
-      const n = Number(amount) || 0;
-      return n.toLocaleString('vi-VN') + '₫';
-    }
-
-    function parseSmartAmount(raw) {
-      const cleaned = String(raw || '').trim().replace(/\s+/g, '');
-      if (!cleaned) return 0;
-
-      // Nếu người dùng nhập dạng 100.000 hoặc 100,000 (có dấu phân cách 3 chữ số)
-      if (/^\d{1,3}([.,]\d{3})+$/.test(cleaned)) {
-        return parseInt(cleaned.replace(/[.,]/g, ''), 10) || 0;
-      }
-
-      const normalized = cleaned.replace(',', '.');
-      const num = parseFloat(normalized);
-      if (!Number.isFinite(num) || num <= 0) return 0;
-
-      // Gõ 100 tự hiểu thành 100.000₫ (< 1000 nhân 1000)
-      if (num < 1000) {
-        return Math.round(num * 1000);
-      }
-      return Math.round(num);
-    }
-
-    function getTodayParts() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mi = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      return {
-        month: `${yyyy}-${mm}`,
-        date: `${yyyy}-${mm}-${dd}`,
-        time: `${hh}:${mi}:${ss}`
-      };
-    }
-
-    function getStaffList() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_STAFF_KEY) || 'null');
-        if (Array.isArray(saved) && saved.length > 0) {
-          return saved;
-        }
-      } catch (e) {}
-      localStorage.setItem(STORAGE_STAFF_KEY, JSON.stringify(DEFAULT_STAFF));
-      return [...DEFAULT_STAFF];
-    }
-
-    function saveStaffList(list) {
-      localStorage.setItem(STORAGE_STAFF_KEY, JSON.stringify(list));
-    }
-
-    function getPenaltyRecords() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || '[]');
-        return Array.isArray(saved) ? saved : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function savePenaltyRecords(records) {
-      localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
-    }
-
-    function startRealtimeClock() {
-      const updateClock = () => {
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mi = String(now.getMinutes()).padStart(2, '0');
-        const ss = String(now.getSeconds()).padStart(2, '0');
-        const clockEl = document.getElementById('realtime-clock');
-        if (clockEl) {
-          clockEl.textContent = `${hh}:${mi}:${ss}`;
-        }
-        const dateEl = document.getElementById('penalty-clock-date');
-        if (dateEl && isPenaltyUnlocked) {
-          const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-          const dd = String(now.getDate()).padStart(2, '0');
-          const mm = String(now.getMonth() + 1).padStart(2, '0');
-          const yyyy = now.getFullYear();
-          dateEl.textContent = `${days[now.getDay()]}, ${dd}/${mm}/${yyyy} • ${hh}:${mi}:${ss}`;
-        }
-      };
-      updateClock();
-      if (clockInterval) clearInterval(clockInterval);
-      clockInterval = setInterval(updateClock, 1000);
-    }
-
-    /* ----- XÁC THỰC & KHÓA / MỞ KHÓA ----- */
-    function handlePenaltyNavClick() {
-      if (isPenaltyUnlocked) {
-        lockPenaltyMode();
-      } else {
-        openAuthModal();
-      }
-    }
-
-    function openAuthModal() {
-      const modal = document.getElementById('penalty-auth-modal');
-      const input = document.getElementById('penalty-password-input');
-      const err = document.getElementById('penalty-auth-error');
-      input.value = '';
-      err.classList.add('hidden');
-      modal.classList.remove('hidden');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeAuthModal() {
-      document.getElementById('penalty-auth-modal').classList.add('hidden');
-      document.getElementById('penalty-password-input').value = '';
-      document.getElementById('penalty-auth-error').classList.add('hidden');
-    }
-
-    function submitPenaltyPassword(e) {
-      e.preventDefault();
-      const input = document.getElementById('penalty-password-input');
-      const err = document.getElementById('penalty-auth-error');
-      if (input.value.trim() === PENALTY_PIN) {
-        closeAuthModal();
-        unlockPenaltyMode();
-      } else {
-        err.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-      }
-    }
-
-    function unlockPenaltyMode() {
-      isPenaltyUnlocked = true;
-      document.getElementById('recipe-main').classList.add('hidden');
-      document.getElementById('recipe-search-wrap').classList.add('hidden');
-      document.getElementById('recipe-filter-wrap').classList.add('hidden');
-      document.getElementById('recipe-count').classList.add('hidden');
-
-      document.getElementById('realtime-clock').classList.remove('hidden');
-      document.getElementById('penalty-nav-label').textContent = 'Khóa / Công thức';
-      document.getElementById('penalty-main').classList.remove('hidden');
-
-      const monthInput = document.getElementById('filter-month');
-      if (!monthInput.value) {
-        monthInput.value = getTodayParts().month;
-      }
-
-      populateViolationSelect();
-      populateStaffFilter();
-      startRealtimeClock();
-      renderPenaltyDashboard();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function lockPenaltyMode() {
-      isPenaltyUnlocked = false;
-      closePenaltyFormModal();
-      closeStaffModal();
-      closeExportModal();
-
-      // Xóa sạch DOM dữ liệu phạt khi khóa lại
-      document.getElementById('penalty-summary-grid').innerHTML = '';
-      document.getElementById('penalty-records-list').innerHTML = '';
-      document.getElementById('penalty-main').classList.add('hidden');
-
-      document.getElementById('realtime-clock').classList.add('hidden');
-      document.getElementById('penalty-nav-label').textContent = 'Tiền phạt';
-
-      document.getElementById('recipe-count').classList.remove('hidden');
-      document.getElementById('recipe-search-wrap').classList.remove('hidden');
-      document.getElementById('recipe-filter-wrap').classList.remove('hidden');
-      document.getElementById('recipe-main').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* ----- BỘ LỌC & DASHBOARD ----- */
-    function populateStaffFilter() {
-      const select = document.getElementById('filter-staff');
-      const current = select.value || 'ALL';
-      const staff = getStaffList();
-      select.innerHTML = '<option value="ALL">Tất cả nhân viên</option>';
-      staff.forEach(name => {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        select.appendChild(opt);
-      });
-      select.value = staff.includes(current) ? current : 'ALL';
-    }
-
-    function onFilterMonthChange() {
-      // Nếu chọn tháng mới mà đang có lọc ngày thuộc tháng khác thì xóa lọc ngày
-      const m = document.getElementById('filter-month').value;
-      const d = document.getElementById('filter-date').value;
-      if (m && d && !d.startsWith(m)) {
-        document.getElementById('filter-date').value = '';
-      }
-      renderPenaltyDashboard();
-    }
-
-    function clearMonthFilter() {
-      document.getElementById('filter-month').value = '';
-      renderPenaltyDashboard();
-    }
-
-    function setTodayFilter() {
-      const today = getTodayParts();
-      document.getElementById('filter-month').value = today.month;
-      document.getElementById('filter-date').value = today.date;
-      renderPenaltyDashboard();
-    }
-
-    function clearDateFilter() {
-      document.getElementById('filter-date').value = '';
-      renderPenaltyDashboard();
-    }
-
-    function getFilteredRecords() {
-      const monthVal = document.getElementById('filter-month').value;
-      const dateVal = document.getElementById('filter-date').value;
-      const staffVal = document.getElementById('filter-staff').value;
-
-      return getPenaltyRecords()
-        .filter(r => {
-          if (monthVal && (!r.date || !r.date.startsWith(monthVal))) return false;
-          if (dateVal && r.date !== dateVal) return false;
-          if (staffVal && staffVal !== 'ALL' && r.staff !== staffVal) return false;
-          return true;
-        })
-        .sort((a, b) => {
-          const dtA = `${a.date || ''} ${a.time || ''}`;
-          const dtB = `${b.date || ''} ${b.time || ''}`;
-          return dtB.localeCompare(dtA);
-        });
-    }
-
-    function renderPenaltyDashboard() {
-      if (!isPenaltyUnlocked) return;
-
-      const staffList = getStaffList();
-      const filtered = getFilteredRecords();
-
-      // 1. Thống kê tổng tiền phạt từng nhân viên
-      const summaryGrid = document.getElementById('penalty-summary-grid');
-      summaryGrid.innerHTML = '';
-
-      let grandTotal = 0;
-      const totalsByStaff = {};
-      const countsByStaff = {};
-      staffList.forEach(s => { totalsByStaff[s] = 0; countsByStaff[s] = 0; });
-
-      filtered.forEach(r => {
-        const amt = Number(r.amount) || 0;
-        grandTotal += amt;
-        totalsByStaff[r.staff] = (totalsByStaff[r.staff] || 0) + amt;
-        countsByStaff[r.staff] = (countsByStaff[r.staff] || 0) + 1;
-      });
-
-      // Thẻ tổng cộng
-      const totalCard = document.createElement('div');
-      totalCard.className = 'rounded-xl bg-gradient-to-br from-[#8B1115]/90 to-[#4A090D]/90 border border-[#F3CB69]/50 p-3 shadow-lg';
-      totalCard.innerHTML = `
-        <div class="text-[11px] font-bold uppercase tracking-wider text-[#F3CB69]/90">Tổng cộng</div>
-        <div class="text-lg font-extrabold text-white mt-0.5 tabular-nums">${formatVND(grandTotal)}</div>
-        <div class="text-[11px] text-[#F7EFE1]/75 mt-0.5">${filtered.length} lượt vi phạm</div>
-      `;
-      summaryGrid.appendChild(totalCard);
-
-      // Thẻ từng nhân viên
-      Object.keys(totalsByStaff).forEach(name => {
-        const card = document.createElement('div');
-        card.className = 'rounded-xl bg-[#2E0C11]/85 border border-[#F3CB69]/25 p-3 shadow';
-        card.innerHTML = `
-          <div class="text-xs font-bold text-[#F3CB69] truncate">${escapeHtml(name)}</div>
-          <div class="text-base font-extrabold text-[#F7EFE1] mt-0.5 tabular-nums">${formatVND(totalsByStaff[name])}</div>
-          <div class="text-[11px] text-[#F7EFE1]/60 mt-0.5">${countsByStaff[name] || 0} lỗi</div>
-        `;
-        summaryGrid.appendChild(card);
-      });
-
-      // 2. Danh sách bản ghi vi phạm
-      const listEl = document.getElementById('penalty-records-list');
-      const countEl = document.getElementById('penalty-records-count');
-      countEl.textContent = `${filtered.length} bản ghi`;
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-8 text-[#F7EFE1]/55 text-xs">
-            Chưa có bản ghi vi phạm nào trong bộ lọc hiện tại.
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(r => {
-        const dateParts = (r.date || '').split('-');
-        const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : (r.date || '');
-        const minTag = r.minutes ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold">${r.minutes} phút</span>` : '';
-        const noteHtml = r.note ? `<p class="text-xs text-[#F7EFE1]/75 mt-1.5 bg-black/30 rounded-lg px-2.5 py-1.5 border border-white/10">📝 ${escapeHtml(r.note)}</p>` : '';
-
-        return `
-          <div class="rounded-xl bg-black/40 border border-[#F3CB69]/20 p-3.5 transition-all hover:border-[#F3CB69]/45">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#E52932]/25 border border-[#E52932]/50 text-[#F3CB69] text-xs font-extrabold">${escapeHtml(r.staff)}</span>
-                  <span class="text-[11px] text-[#F7EFE1]/60 font-mono">${escapeHtml(formattedDate)} • ${escapeHtml(r.time || '')}</span>
-                </div>
-                <div class="font-bold text-sm text-[#F7EFE1] mt-1.5 leading-snug">
-                  ${escapeHtml(r.violation)}${minTag}
-                </div>
-                ${noteHtml}
-              </div>
-              <div class="text-right shrink-0 flex flex-col items-end gap-2">
-                <span class="text-base font-extrabold text-[#F3CB69] tabular-nums">${formatVND(r.amount)}</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="editPenaltyRecord('${escapeHtml(r.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#F7EFE1] text-[11px] font-semibold">
-                    ✏️ Sửa
-                  </button>
-                  <button type="button" onclick="deletePenaltyRecord('${escapeHtml(r.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-red-900/50 hover:bg-red-700/70 text-red-200 text-[11px] font-semibold border border-red-500/30">
-                    🗑️ Xóa
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    /* ----- FORM GHI PHẠT NHANH & SỬA ----- */
-    function populateViolationSelect() {
-      const select = document.getElementById('pf-violation');
-      select.innerHTML = '';
-      VIOLATION_TYPES.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        opt.textContent = v.label;
-        select.appendChild(opt);
-      });
-    }
-
-    function renderStaffCheckboxes(selectedNames = []) {
-      const container = document.getElementById('pf-staff-checkboxes');
-      const staff = getStaffList();
-      container.innerHTML = staff.map(name => {
-        const checked = selectedNames.includes(name) ? 'checked' : '';
-        return `
-          <label class="cursor-pointer select-none">
-            <input type="checkbox" name="pf-staff-item" value="${escapeHtml(name)}" ${checked} class="peer sr-only">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-[#F3CB69]/30 bg-black/45 text-[#F7EFE1]/80 peer-checked:bg-[#E52932] peer-checked:text-white peer-checked:border-[#F3CB69] transition-all">
-              <span>✓</span>
-              <span>${escapeHtml(name)}</span>
-            </span>
-          </label>
-        `;
-      }).join('');
-    }
-
-    function toggleAllStaffCheckboxes(checked) {
-      document.querySelectorAll('input[name="pf-staff-item"]').forEach(cb => {
-        cb.checked = checked;
-      });
-      document.getElementById('pf-staff-error').classList.add('hidden');
-    }
-
-    function openPenaltyFormModal(editRecord = null) {
-      populateViolationSelect();
-      const today = getTodayParts();
-      const editIdInput = document.getElementById('pf-edit-id');
-      const titleEl = document.getElementById('penalty-form-title');
-      const submitBtn = document.getElementById('pf-submit-btn');
-      const staffQuickActions = document.getElementById('pf-staff-quick-actions');
-
-      document.getElementById('pf-staff-error').classList.add('hidden');
-
-      if (editRecord) {
-        editIdInput.value = editRecord.id;
-        titleEl.textContent = '✏️ Chỉnh sửa bản ghi vi phạm';
-        submitBtn.textContent = 'Cập nhật';
-        staffQuickActions.classList.add('hidden');
-        renderStaffCheckboxes([editRecord.staff]);
-
-        const matchedType = VIOLATION_TYPES.find(v => v.name === editRecord.violation);
-        if (matchedType) {
-          document.getElementById('pf-violation').value = matchedType.id;
-          document.getElementById('pf-custom-violation').value = '';
-        } else {
-          document.getElementById('pf-violation').value = 'other';
-          document.getElementById('pf-custom-violation').value = editRecord.violation || '';
-        }
-        onViolationTypeChange();
-
-        document.getElementById('pf-minutes').value = editRecord.minutes || '';
-        document.getElementById('pf-amount').value = editRecord.amount || '';
-        document.getElementById('pf-date').value = editRecord.date || today.date;
-        document.getElementById('pf-time').value = editRecord.time || today.time;
-        document.getElementById('pf-note').value = editRecord.note || '';
-        updateAmountPreview();
-      } else {
-        editIdInput.value = '';
-        titleEl.textContent = '＋ Ghi lỗi / Phạt nhanh';
-        submitBtn.textContent = 'Lưu bản ghi';
-        staffQuickActions.classList.remove('hidden');
-        renderStaffCheckboxes([]);
-
-        document.getElementById('pf-violation').value = VIOLATION_TYPES[0].id;
-        document.getElementById('pf-custom-violation').value = '';
-        document.getElementById('pf-minutes').value = '';
-        document.getElementById('pf-amount').value = '';
-        document.getElementById('pf-date').value = today.date;
-        document.getElementById('pf-time').value = today.time;
-        document.getElementById('pf-note').value = '';
-        onViolationTypeChange();
-        updateAmountPreview();
-      }
-
-      document.getElementById('penalty-form-modal').classList.remove('hidden');
-    }
-
-    function closePenaltyFormModal() {
-      document.getElementById('penalty-form-modal').classList.add('hidden');
-    }
-
-    function onViolationTypeChange() {
-      const selectedId = document.getElementById('pf-violation').value;
-      const typeObj = VIOLATION_TYPES.find(v => v.id === selectedId);
-      const customWrap = document.getElementById('pf-custom-violation-wrap');
-      const minutesWrap = document.getElementById('pf-minutes-wrap');
-
-      if (typeObj && typeObj.isCustom) {
-        customWrap.classList.remove('hidden');
-      } else {
-        customWrap.classList.add('hidden');
-      }
-
-      if (typeObj && typeObj.usesMinutes) {
-        minutesWrap.classList.remove('hidden');
-        onMinutesInput();
-      } else {
-        minutesWrap.classList.add('hidden');
-        document.getElementById('pf-minutes').value = '';
-      }
-    }
-
-    function onMinutesInput() {
-      const mins = parseInt(document.getElementById('pf-minutes').value, 10) || 0;
-      const calcAmount = mins * MINUTE_RATE;
-      const hint = document.getElementById('pf-minutes-calc-hint');
-      if (mins > 0) {
-        hint.textContent = `${mins} phút × 5.000₫ = ${formatVND(calcAmount)}`;
-        document.getElementById('pf-amount').value = String(calcAmount);
-      } else {
-        hint.textContent = 'Tự động nhân 5.000₫/phút';
-      }
-      updateAmountPreview();
-    }
-
-    function updateAmountPreview() {
-      const raw = document.getElementById('pf-amount').value;
-      const amount = parseSmartAmount(raw);
-      document.getElementById('pf-amount-preview').textContent = formatVND(amount);
-    }
-
-    function savePenaltyRecord(e) {
-      e.preventDefault();
-      const editId = document.getElementById('pf-edit-id').value;
-      const selectedStaff = Array.from(document.querySelectorAll('input[name="pf-staff-item"]:checked')).map(cb => cb.value);
-
-      if (selectedStaff.length === 0) {
-        document.getElementById('pf-staff-error').classList.remove('hidden');
-        return;
-      }
-
-      const violationId = document.getElementById('pf-violation').value;
-      const typeObj = VIOLATION_TYPES.find(v => v.id === violationId);
-      let violationName = typeObj ? typeObj.name : '';
-
-      if (typeObj && typeObj.isCustom) {
-        const customName = document.getElementById('pf-custom-violation').value.trim();
-        if (!customName) {
-          document.getElementById('pf-custom-violation').focus();
-          return;
-        }
-        violationName = customName;
-      }
-
-      let minutes = null;
-      if (typeObj && typeObj.usesMinutes) {
-        const m = parseInt(document.getElementById('pf-minutes').value, 10);
-        if (!m || m <= 0) {
-          document.getElementById('pf-minutes').focus();
-          return;
-        }
-        minutes = m;
-      }
-
-      const amount = parseSmartAmount(document.getElementById('pf-amount').value);
-      if (amount <= 0) {
-        document.getElementById('pf-amount').focus();
-        return;
-      }
-
-      const date = document.getElementById('pf-date').value || getTodayParts().date;
-      const time = document.getElementById('pf-time').value || getTodayParts().time;
-      const note = document.getElementById('pf-note').value.trim();
-
-      const records = getPenaltyRecords();
-
-      if (editId) {
-        const idx = records.findIndex(r => r.id === editId);
-        if (idx !== -1) {
-          records[idx] = {
-            ...records[idx],
-            staff: selectedStaff[0],
-            violation: violationName,
-            minutes,
-            amount,
-            date,
-            time,
-            note
-          };
-        }
-      } else {
-        const baseTs = Date.now();
-        selectedStaff.forEach((staffName, idx) => {
-          records.push({
-            id: `${baseTs}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
-            staff: staffName,
-            violation: violationName,
-            minutes,
-            amount,
-            date,
-            time,
-            note
-          });
-        });
-      }
-
-      savePenaltyRecords(records);
-      closePenaltyFormModal();
-      renderPenaltyDashboard();
-    }
-
-    function editPenaltyRecord(id) {
-      const records = getPenaltyRecords();
-      const found = records.find(r => r.id === id);
-      if (found) {
-        openPenaltyFormModal(found);
-      }
-    }
-
-    function deletePenaltyRecord(id) {
-      if (!confirm('Bạn có chắc muốn xóa bản ghi vi phạm này?')) return;
-      const records = getPenaltyRecords().filter(r => r.id !== id);
-      savePenaltyRecords(records);
-      renderPenaltyDashboard();
-    }
-
-    /* ----- QUẢN LÝ NHÂN VIÊN ----- */
-    function openStaffModal() {
-      document.getElementById('new-staff-name').value = '';
-      renderStaffManageList();
-      document.getElementById('staff-modal').classList.remove('hidden');
-    }
-
-    function closeStaffModal() {
-      document.getElementById('staff-modal').classList.add('hidden');
-    }
-
-    function renderStaffManageList() {
-      const list = getStaffList();
-      const box = document.getElementById('staff-manage-list');
-      box.innerHTML = list.map(name => {
-        const isCore = DEFAULT_STAFF.includes(name);
-        return `
-          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-black/40 border border-[#F3CB69]/20">
-            <span class="text-sm font-semibold text-[#F7EFE1]">${escapeHtml(name)}</span>
-            ${isCore
-              ? '<span class="text-[10px] text-[#F3CB69]/70 font-semibold">Mặc định</span>'
-              : `<button type="button" onclick="removeStaffMember('${escapeHtml(name)}')" class="text-xs text-red-400 hover:text-red-300 font-bold">Xóa</button>`
-            }
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addNewStaff(e) {
-      e.preventDefault();
-      const input = document.getElementById('new-staff-name');
-      const name = input.value.trim();
-      if (!name) return;
-      const list = getStaffList();
-      if (!list.some(s => s.toLowerCase() === name.toLowerCase())) {
-        list.push(name);
-        saveStaffList(list);
-      }
-      input.value = '';
-      renderStaffManageList();
-      populateStaffFilter();
-      renderPenaltyDashboard();
-    }
-
-    function removeStaffMember(name) {
-      const list = getStaffList().filter(s => s !== name);
-      saveStaffList(list);
-      renderStaffManageList();
-      populateStaffFilter();
-      renderPenaltyDashboard();
-    }
-
-    /* ----- XUẤT GOOGLE TRANG TÍNH ----- */
-    function csvCell(val) {
-      const s = String(val == null ? '' : val);
-      return `"${s.replace(/"/g, '""')}"`;
-    }
-
-    function exportPenaltyToGoogleSheets() {
-      const records = getFilteredRecords();
-      const header = ['STT', 'Nhân viên', 'Ngày', 'Giờ', 'Lỗi vi phạm', 'Số phút', 'Tiền phạt (VNĐ)', 'Ghi chú'];
-
-      const rows = records.map((r, idx) => [
-        idx + 1,
-        r.staff,
-        r.date,
-        r.time,
-        r.violation,
-        r.minutes || '',
-        r.amount,
-        r.note || ''
-      ]);
-
-      // Thêm dòng tổng hợp theo từng nhân viên
-      const staffTotals = {};
-      let grandTotal = 0;
-      records.forEach(r => {
-        const amt = Number(r.amount) || 0;
-        grandTotal += amt;
-        staffTotals[r.staff] = (staffTotals[r.staff] || 0) + amt;
-      });
-
-      const summaryRows = [
-        [],
-        ['TỔNG HỢP THEO NHÂN VIÊN'],
-        ...Object.entries(staffTotals).map(([name, total]) => [name, total]),
-        ['TỔNG CỘNG', grandTotal]
-      ];
-
-      const allCsvLines = [header, ...rows, ...summaryRows].map(row => row.map(csvCell).join(','));
-      const csvContent = '\uFEFF' + allCsvLines.join('\r\n');
-      const filename = `TheTrain1881_Phat_${getTodayParts().date}.csv`;
-
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      // Copy TSV vào clipboard để dán trực tiếp vào Google Sheets
-      const tsvContent = [header, ...rows, ...summaryRows]
-        .map(row => row.map(cell => String(cell == null ? '' : cell).replace(/\t|\r|\n/g, ' ')).join('\t'))
-        .join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(tsvContent).catch(() => {});
-      }
-
-      document.getElementById('export-filename').textContent = filename;
-      document.getElementById('export-sheets-modal').classList.remove('hidden');
-    }
-
-    function closeExportModal() {
-      document.getElementById('export-sheets-modal').classList.add('hidden');
-    }
-  </script>
 
   <script>
     const CHECK_INTERVAL = 12 * 60 * 60 * 1000;
