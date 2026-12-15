@@ -58,7 +58,22 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =======================================================
-       HIỆU ỨNG CHỮ MẠ VÀNG PHÁT SÁNG CHO TÊN CỐC RƯỢU
+       TIÊU ĐỀ HEADER "THE TRAIN 1881" MÀU ĐỎ RỰC CỠ LỚN
+       ======================================================= */
+    .red-hero-title {
+      background: linear-gradient(180deg, #FF8A8E 0%, #FF2630 45%, #B50B13 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #FF2630;
+      -webkit-text-stroke: 0.45px rgba(243, 203, 105, 0.6);
+      filter:
+        drop-shadow(0 0 11px rgba(255, 38, 48, 0.78))
+        drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95));
+    }
+
+    /* =======================================================
+       HIỆU ỨNG CHỮ MẠ VÀNG PHÁT SÁNG CHO POPUP XEM CỐC
        ======================================================= */
     .gold-foil-title {
       background: linear-gradient(180deg, #FFF9E6 0%, #F8D872 48%, #DBA132 100%);
@@ -67,6 +82,18 @@
       -webkit-text-fill-color: transparent;
       color: #F8D872;
       filter: drop-shadow(0 0 7px rgba(243, 203, 105, 0.6)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+    }
+
+    /* =======================================================
+       CHỮ VÀNG KIM ÁNH KIM NỔI KHỐI TRÊN NỀN GIẤY KEM NGÀ
+       ======================================================= */
+    .ticket-gold-name {
+      background: linear-gradient(180deg, #D99B16 0%, #B47808 55%, #825303 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #B47808;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.92)) drop-shadow(0 1px 1.5px rgba(31, 17, 19, 0.25));
     }
 
     /* =======================================================
@@ -81,7 +108,6 @@
       background: linear-gradient(180deg, #120709 0%, #16080B 86%, rgba(18, 7, 9, 0) 100%);
     }
 
-    /* Rừng cây thông Noel tuyết phủ nằm ngay trên viền trên của Header */
     .pine-forest-strip {
       position: absolute;
       left: 6px;
@@ -95,35 +121,48 @@
 
     .header-led-wrap {
       position: relative;
-      background-color: rgba(46, 12, 17, 0.94);
-      background-image:
-        radial-gradient(circle at 85% 15%, rgba(243, 203, 105, 0.14) 0%, transparent 45%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23F3CB69' stroke-width='1.1' opacity='0.1'%3E%3Cpath d='M15,38 C10,24 28,16 38,26 C48,16 66,24 61,38 C70,40 70,54 58,56 C46,58 24,58 15,54 C6,51 6,40 15,38 Z'/%3E%3Cpath d='M30,40 C30,34 39,34 39,40 C39,44 33,44 33,40'/%3E%3Cpath d='M85,18 C82,10 94,6 100,12 C106,6 116,10 113,18'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: no-repeat, repeat;
-      background-size: cover, 120px 60px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      border-radius: 20px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(229, 41, 50, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(243, 203, 105, 0.16) 0%, transparent 45%),
+        linear-gradient(160deg, rgba(68, 13, 19, 0.96) 0%, rgba(36, 7, 11, 0.97) 58%, rgba(54, 10, 16, 0.96) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(243, 203, 105, 0.62);
+      border-radius: 24px;
       margin: 0 12px;
       box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.72),
-        0 0 12px rgba(255, 255, 255, 0.45),
-        inset 0 0 14px rgba(255, 255, 255, 0.14);
+        0 14px 36px rgba(0, 0, 0, 0.78),
+        0 0 18px rgba(243, 203, 105, 0.18),
+        inset 0 1px 0 rgba(255, 245, 215, 0.25);
       overflow: visible;
     }
 
     .header-led-wrap::after {
       content: "";
       position: absolute;
-      inset: 4px;
-      border-radius: 15px;
-      border: 1px solid rgba(243, 203, 105, 0.22);
+      inset: 5px;
+      border-radius: 19px;
+      border: 1px solid rgba(243, 203, 105, 0.18);
       pointer-events: none;
+      z-index: 5;
+    }
+
+    .header-art-backdrop {
+      position: absolute;
+      inset: 0;
+      border-radius: 22.5px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header-train-stamp {
+      transform-origin: center;
+      transition: transform 0.25s ease;
     }
 
     /* =======================================================
-       LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER (KHÔNG NÉT ĐỨT)
+       LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER
        ======================================================= */
     #screen-track-layer {
       position: fixed;
@@ -133,7 +172,6 @@
       overflow: hidden;
     }
 
-    /* Vệt sáng vàng ấm đuổi theo bánh tàu */
     .rail-spark-trail {
       position: absolute;
       top: 0;
@@ -150,7 +188,6 @@
       animation: orbitScreenTrain 22s linear infinite;
     }
 
-    /* Từng toa tàu tách rời, chạy đúng chiều kim đồng hồ & bánh xe bám sát đường ray */
     .train-car-unit {
       position: absolute;
       top: 0;
@@ -165,12 +202,10 @@
       transition: filter 0.2s ease;
     }
 
-    /* Lật dọc SVG để bánh xe bám sát đường ray ngoài còn nóc tàu hướng vào trong */
     .train-car-unit svg {
       transform: scaleY(-1);
     }
 
-    /* Hiệu ứng rung & lóe đèn pha khi chạm vào tàu */
     .train-car-unit.train-honk {
       filter: drop-shadow(0 0 12px #FFFDF8) drop-shadow(0 0 18px #F3CB69) brightness(1.35) !important;
     }
@@ -187,7 +222,6 @@
       80% { transform: scaleY(-1) translateY(0) rotate(2deg); }
     }
 
-    /* Cây thông Noel mini và hộp quà lắc lư nhẹ theo quán tính trên tàu */
     .cargo-sway {
       transform-origin: bottom center;
       animation: cargoInertia 1.8s ease-in-out infinite;
@@ -198,7 +232,6 @@
       50% { transform: rotate(5deg); }
     }
 
-    /* Hạt khói tàu bốc ra từ ống khói đầu tàu và bay ngược về phía sau */
     .train-smoke-puff {
       position: fixed;
       border-radius: 9999px;
@@ -226,60 +259,30 @@
       100% { offset-distance: 100%; }
     }
 
-    /* =======================================================
-       TUYẾT ĐỌNG TỰ NHIÊN TRÊN KHUNG TÌM KIẾM & NÚT DANH MỤC
-       ======================================================= */
     .snow-cap-search {
       position: relative;
-    }
-    .snow-cap-search::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 14px;
-      right: 14px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.82) 18%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.78) 82%, transparent 100%);
-      border-radius: 0 0 6px 6px;
-      box-shadow: 0 2px 7px rgba(255, 255, 255, 0.55);
-      pointer-events: none;
-      z-index: 15;
     }
 
     .cat-pill {
       position: relative;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(247, 239, 225, 0.16);
-      color: rgba(247, 239, 225, 0.85);
-    }
-
-    .cat-pill::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 10px;
-      right: 10px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.85) 30%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.85) 70%, transparent 100%);
-      border-radius: 999px;
-      box-shadow: 0 1px 4px rgba(255, 255, 255, 0.55);
-      pointer-events: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(247, 239, 225, 0.78);
     }
 
     .cat-pill:hover {
-      background: rgba(229, 41, 50, 0.22);
-      border-color: rgba(229, 41, 50, 0.45);
+      background: rgba(243, 203, 105, 0.1);
+      color: #F3CB69;
     }
 
     .active-tab {
       background: linear-gradient(135deg, #E52932 0%, #9E1419 100%) !important;
       color: #FFF9F0 !important;
-      border-color: rgba(255, 255, 255, 0.4) !important;
-      box-shadow: 0 4px 14px rgba(229, 41, 50, 0.5);
+      border-color: rgba(243, 203, 105, 0.72) !important;
+      box-shadow: 0 4px 12px rgba(229, 41, 50, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       font-weight: 700;
     }
 
-    /* Dây đèn Giáng Sinh nhấp nháy */
     .xmas-lights-bar {
       position: absolute;
       bottom: 0;
@@ -326,55 +329,88 @@
       50% { opacity: 0.35; transform: scale(0.82); }
     }
 
-    .neon-led-red {
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #ff3b42;
-      text-shadow:
-        0 0 6px rgba(255, 40, 50, 0.9),
-        0 0 16px rgba(229, 41, 50, 0.65);
-    }
-
     /* =======================================================
-3. THẺ MÓN DANH SÁCH: TÔNG ĐỎ RƯỢU VANG ẤM SÁNG + BÔNG TUYẾT GIÁNG SINH
+3. VÉ TÀU HỎA 1881 - TONE 1: GIẤY KEM NGÀ CỔ ĐIỂN + TÊN MÓN VÀNG KIM + FULL BARCODE
        ======================================================= */
-    .glass-card {
-      background-color: rgba(66, 18, 24, 0.88);
-      background-image:
-        radial-gradient(circle at 0% 50%, rgba(243, 203, 105, 0.12) 0%, transparent 55%),
-        linear-gradient(135deg, rgba(94, 24, 33, 0.86) 0%, rgba(46, 12, 17, 0.92) 55%, rgba(34, 9, 13, 0.96) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96' viewBox='0 0 160 96'%3E%3Cg fill='none' stroke='%23F3CB69'%3E%3Cg opacity='0.14' stroke-width='1.1' transform='translate(108, 28)'%3E%3Cline x1='0' y1='-14' x2='0' y2='14'/%3E%3Cline x1='-14' y1='0' x2='14' y2='0'/%3E%3Cline x1='-10' y1='-10' x2='10' y2='10'/%3E%3Cline x1='-10' y1='10' x2='10' y2='-10'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3C/g%3E%3Cg opacity='0.12' stroke-width='1.15'%3E%3Cline x1='144' y1='0' x2='144' y2='96'/%3E%3Cline x1='152' y1='0' x2='152' y2='96'/%3E%3Cline x1='141' y1='12' x2='155' y2='12'/%3E%3Cline x1='141' y1='32' x2='155' y2='32'/%3E%3Cline x1='141' y1='52' x2='155' y2='52'/%3E%3Cline x1='141' y1='72' x2='155' y2='72'/%3E%3Cline x1='141' y1='90' x2='155' y2='90'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: no-repeat, no-repeat, no-repeat;
-      background-position: left center, center, right center;
-      background-size: cover, cover, 160px 96px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(243, 203, 105, 0.34);
-      border-radius: 18px;
-      box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 240, 210, 0.18),
-        inset 0 0 18px rgba(185, 38, 48, 0.22);
+    .railway-ticket-card {
       position: relative;
-      overflow: hidden;
+      border-radius: 6px;
+      background-color: #F5EAD6;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(155, 20, 30, 0.08) 0%, transparent 56%),
+        radial-gradient(circle at 12% 88%, rgba(31, 17, 19, 0.06) 0%, transparent 55%),
+        linear-gradient(155deg, #FAF2E3 0%, #F5EAD6 58%, #E7D5B5 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96' viewBox='0 0 160 96'%3E%3Cg fill='none' stroke='%239B141E'%3E%3Cg opacity='0.14' stroke-width='1.1' transform='translate(115, 26)'%3E%3Cline x1='0' y1='-12' x2='0' y2='12'/%3E%3Cline x1='-12' y1='0' x2='12' y2='0'/%3E%3Cline x1='-9' y1='-9' x2='9' y2='9'/%3E%3Cline x1='-9' y1='9' x2='9' y2='-9'/%3E%3Ccircle cx='0' cy='0' r='2.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+      background-position: left center, left center, center, right top;
+      background-size: cover, cover, cover, 160px 96px;
+      border: 1.5px solid #9B141E;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 3px #F5EAD6,
+        inset 0 0 0 4px rgba(155, 20, 30, 0.55);
+      padding: 10px 11px 9px 11px;
+      overflow: visible;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    .glass-card:hover {
-      border-color: rgba(243, 203, 105, 0.65);
-      filter: brightness(1.07);
+    .railway-ticket-card:hover {
+      border-color: #E52932;
+      filter: brightness(1.03);
       box-shadow:
-        0 12px 30px rgba(165, 22, 28, 0.4),
-        0 0 18px rgba(243, 203, 105, 0.18),
-        inset 0 1px 0 rgba(255, 245, 220, 0.25);
+        0 14px 28px rgba(0, 0, 0, 0.78),
+        0 0 18px rgba(245, 234, 214, 0.35),
+        inset 0 0 0 3px #FAF2E3,
+        inset 0 0 0 4px #9B141E;
     }
 
-    .glass-card:active {
+    .railway-ticket-card:active {
       transform: scale(0.985);
     }
 
+    /* Hai lỗ bấm vé bán nguyệt 2 bên hông khớp cuống vé full barcode */
+    .ticket-punch-l,
+    .ticket-punch-r {
+      position: absolute;
+      bottom: 31px;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #120709;
+      border: 1.5px solid #9B141E;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .ticket-punch-l { left: -8px; }
+    .ticket-punch-r { right: -8px; }
+
+    /* Đường xé cuống vé đục lỗ */
+    .ticket-stub-divider {
+      border-top: 1.5px dashed rgba(155, 20, 30, 0.55);
+      margin-top: 9px;
+      padding-top: 7px;
+    }
+
+    /* Mã vạch (Barcode) đen than in trên nền giấy kem trải full 100% chiều ngang */
+    .ticket-barcode-full {
+      height: 14px;
+      width: 100%;
+      opacity: 0.88;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1F1113 0px, #1F1113 1.6px,
+        transparent 1.6px, transparent 3.4px,
+        #1F1113 3.4px, #1F1113 4.2px,
+        transparent 4.2px, transparent 6.2px,
+        #1F1113 6.2px, #1F1113 8.6px,
+        transparent 8.6px, transparent 10.4px,
+        #1F1113 10.4px, #1F1113 11.2px,
+        transparent 11.2px, transparent 13.8px
+      );
+    }
+
     /* =======================================================
-4. MODAL CHI TIẾT MODERN DARK GLASS + ÁNH NẾN & BOKEH GIÁNG SINH
+4. MODAL CHI TIẾT ĐỒNG BỘ 100% GIẤY KEM NGÀ CỔ ĐIỂN (#F5EAD6 / #9B141E / #1F1113)
        ======================================================= */
     .sheet-open {
       transform: translateY(0%) !important;
@@ -385,116 +421,79 @@
       visibility: hidden !important;
     }
 
-    .modern-sheet {
+    .vintage-order-sheet {
+      background-color: #F5EAD6;
+      background-image:
+        radial-gradient(circle at 88% 35%, rgba(155, 20, 30, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #FAF2E3 0%, #F5EAD6 60%, #EAD9BC 100%);
+      color: #1F1113;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.88), 0 0 24px rgba(243, 203, 105, 0.25);
+      border-top: 2px solid #9B141E;
+    }
+
+    .sheet-ticket-header {
       background:
-        radial-gradient(circle at 85% 0%, rgba(229, 41, 50, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 15% 10%, rgba(243, 203, 105, 0.12) 0%, transparent 40%),
-        linear-gradient(180deg, rgba(44, 14, 19, 0.98) 0%, rgba(20, 9, 11, 0.99) 100%);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      color: #F7EFE1;
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
-      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.88), 0 0 22px rgba(243, 203, 105, 0.18);
-      border-top: 1.5px solid rgba(243, 203, 105, 0.55);
-    }
-
-    .modern-sheet::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 28px;
-      right: 28px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.8) 25%, rgba(255, 253, 248, 0.95) 50%, rgba(255, 253, 248, 0.8) 75%, transparent 100%);
-      border-radius: 0 0 8px 8px;
-      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.55);
-      pointer-events: none;
-      z-index: 25;
-    }
-
-    /* Bokeh ánh nến vàng ấm bay lơ lửng trong Modal */
-    #modal-bokeh-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .modal-ember {
-      position: absolute;
-      bottom: -10px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, #FFF9E6 0%, #F3CB69 45%, rgba(255, 122, 47, 0) 100%);
-      box-shadow: 0 0 8px rgba(243, 203, 105, 0.7);
-      animation: emberFloat linear infinite;
-    }
-
-    @keyframes emberFloat {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.7);
-        opacity: 0;
-      }
-      20% {
-        opacity: var(--ember-opacity, 0.65);
-      }
-      80% {
-        opacity: var(--ember-opacity, 0.65);
-      }
-      100% {
-        transform: translateY(-480px) translateX(var(--ember-drift, 24px)) scale(1.25);
-        opacity: 0;
-      }
+        radial-gradient(circle at 85% 15%, rgba(155, 20, 30, 0.08) 0%, transparent 55%),
+        linear-gradient(180deg, #FAF2E3 0%, #F5EAD6 100%);
+      color: #1F1113;
+      border-bottom: 1.5px dashed rgba(155, 20, 30, 0.55);
     }
 
     #sheet-title {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       font-weight: 700;
       line-height: 1.15;
-      background: linear-gradient(180deg, #FFF9E2 0%, #F5CE62 50%, #C88E20 100%);
+      background: linear-gradient(180deg, #D99B16 0%, #B47808 55%, #825303 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 10px rgba(243, 203, 105, 0.65)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+      color: #B47808;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 1.5px 2px rgba(31, 17, 19, 0.25));
     }
 
     .xmas-stamp-glow {
       animation: stampPulse 3.4s infinite ease-in-out;
     }
     @keyframes stampPulse {
-      0%, 100% { transform: rotate(-6deg) scale(1); filter: drop-shadow(0 0 6px rgba(243, 203, 105, 0.35)); }
-      50% { transform: rotate(-2deg) scale(1.04); filter: drop-shadow(0 0 12px rgba(243, 203, 105, 0.65)); }
+      0%, 100% { transform: rotate(-6deg) scale(1); filter: drop-shadow(0 2px 4px rgba(155, 20, 30, 0.25)); }
+      50% { transform: rotate(-2deg) scale(1.04); filter: drop-shadow(0 4px 8px rgba(155, 20, 30, 0.4)); }
     }
 
+    /* Nút chọn số ly x1 x2 x3 trên nền giấy kem ngà */
     .mult-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(247, 239, 225, 0.16);
-      color: rgba(247, 239, 225, 0.82);
+      background: #FAF2E3;
+      border: 1.5px solid rgba(155, 20, 30, 0.35);
+      color: #1F1113;
       transition: all 0.15s ease;
     }
 
     .mult-btn.active {
-      background: linear-gradient(135deg, #F3CB69 0%, #D49B2A 100%);
-      color: #1A0709;
-      border-color: #FFF3D1;
+      background: linear-gradient(135deg, #9B141E 0%, #780D15 100%);
+      color: #F5EAD6;
+      border-color: #9B141E;
       font-weight: 800;
-      box-shadow: 0 0 14px rgba(243, 203, 105, 0.45);
+      box-shadow: 0 3px 10px rgba(155, 20, 30, 0.35);
     }
 
+    /* Dòng nguyên liệu trên nền giấy kem ngà */
     .ing-row {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(247, 239, 225, 0.11);
+      background: rgba(255, 252, 245, 0.85);
+      border: 1.5px solid rgba(155, 20, 30, 0.25);
       position: relative;
       overflow: hidden;
       transition: all 0.16s ease;
     }
 
+    .ing-row:hover {
+      border-color: rgba(155, 20, 30, 0.55);
+    }
+
     .ing-row.checked {
-      background: rgba(34, 197, 94, 0.14);
-      border-color: rgba(74, 222, 94, 0.45);
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.15);
+      background: rgba(22, 163, 74, 0.14);
+      border-color: rgba(21, 128, 61, 0.55);
     }
 
     .ing-row.checked .ing-label {
@@ -502,34 +501,28 @@
       opacity: 0.55;
     }
 
+    /* Dòng các bước pha chế trên nền giấy kem ngà */
     .step-row {
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(247, 239, 225, 0.1);
+      background: rgba(255, 252, 245, 0.78);
+      border: 1.5px solid rgba(155, 20, 30, 0.22);
       position: relative;
       overflow: hidden;
       transition: all 0.16s ease;
     }
 
     .step-row.done {
-      background: rgba(243, 203, 105, 0.12);
-      border-color: rgba(243, 203, 105, 0.35);
-      opacity: 0.7;
+      background: rgba(155, 20, 30, 0.08);
+      border-color: rgba(155, 20, 30, 0.4);
+      opacity: 0.65;
     }
 
     .garnish-xmas-box {
       position: relative;
       overflow: hidden;
+      background: rgba(155, 20, 30, 0.09);
+      border: 1.5px dashed #9B141E;
     }
-    .garnish-xmas-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12px;
-      right: 12px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(255, 253, 248, 0.7), transparent);
-      pointer-events: none;
-    }
+
     .tree-wobble {
       display: inline-block;
       animation: treeSwing 2.6s infinite ease-in-out;
@@ -541,7 +534,7 @@
     }
 
     /* =======================================================
-5. BỔ SUNG HIỆU ỨNG GIÁNG SINH NÂNG CAO (ĐÃ BỎ NÉT ĐỨT VÀNG)
+5. BỔ SUNG HIỆU ỨNG GIÁNG SINH NÂNG CAO
        ======================================================= */
     .side-garland {
       position: fixed;
@@ -575,24 +568,10 @@
       50% { opacity: 0.2; transform: scale(0.75); }
     }
 
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 14px;
-      right: 14px;
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.75) 20%, rgba(255, 253, 248, 0.9) 50%, rgba(255, 253, 248, 0.75) 80%, transparent 100%);
-      border-radius: 0 0 6px 6px;
-      box-shadow: 0 2px 6px rgba(255, 255, 255, 0.45);
-      pointer-events: none;
-      z-index: 15;
-    }
-
     .card-shimmer {
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, transparent 30%, rgba(243, 203, 105, 0.14) 50%, transparent 70%);
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.42) 50%, transparent 70%);
       transform: translateX(-100%);
       animation: cardSweep 6s infinite ease-in-out;
       pointer-events: none;
@@ -606,26 +585,12 @@
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
 
-  <!-- 2 DÂY ĐÈN LED GIÁNG SINH CHẠY DỌC 2 MÉP MÀN HÌNH -->
-  <div class="side-garland left" aria-hidden="true">
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-  </div>
-  <div class="side-garland right" aria-hidden="true">
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-    <span class="side-bulb"></span><span class="side-bulb"></span><span class="side-bulb"></span>
-  </div>
+  
 
   <!-- LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER -->
   <div id="screen-track-layer">
-    <!-- Vệt sáng vàng ấm đuổi theo bánh tàu -->
     <div id="rail-spark-trail" class="rail-spark-trail" aria-hidden="true"></div>
 
-    <!-- Toa 1: Toa cuối chở hộp quà Giáng Sinh đỏ - vàng lắc lư -->
     <div id="train-car-1" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 19px; height: 18px;" title="Chạm vào đoàn tàu!">
       <svg width="19" height="18" viewBox="0 0 19 18" fill="none">
         <g class="cargo-sway">
@@ -643,7 +608,6 @@
       </svg>
     </div>
 
-    <!-- Toa 2: Toa giữa xanh Noel chở cây thông có ngôi sao phát sáng -->
     <div id="train-car-2" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 20px; height: 20px;" title="Chạm vào đoàn tàu!">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <g class="cargo-sway">
@@ -662,7 +626,6 @@
       </svg>
     </div>
 
-    <!-- Đầu tàu kéo dẫn đường tiến đúng chiều chạy + Đèn pha Spotlight hình nón quét sáng -->
     <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; offset-anchor: 24% 12%;" title="Chạm vào đoàn tàu!">
       <svg width="56" height="20" viewBox="0 0 56 20" fill="none">
         <defs>
@@ -686,11 +649,10 @@
     </div>
   </div>
 
-  <!-- LỚP CHE KÍN KHOẢNG HỞ ĐỈNH MÀN HÌNH + RỪNG CÂY THÔNG + HEADER VIỀN LED TRẮNG -->
+  <!-- LỚP CHE KÍN KHOẢNG HỞ ĐỈNH MÀN HÌNH + RỪNG CÂY THÔNG + HEADER VIỀN LED -->
   <div id="sticky-header-shield" class="sticky-top-shield">
     <header id="main-header-box" class="header-led-wrap p-4">
 
-      <!-- Rừng cây thông Noel phủ tuyết nằm ngay phía trên Header -->
       <div class="pine-forest-strip" aria-hidden="true">
         <svg class="w-full h-full overflow-visible" viewBox="0 0 360 58" preserveAspectRatio="none">
           <defs>
@@ -700,10 +662,8 @@
             </linearGradient>
           </defs>
 
-          <!-- Đồi tuyết nền mờ dưới chân rừng thông -->
           <path d="M0,56 Q48,47 96,54 Q152,46 210,55 Q275,45 360,56 L360,58 L0,58 Z" fill="url(#snowGroundGrad)" opacity="0.55"/>
 
-          <!-- Hàng thông lớp xa (xanh sẫm tạo chiều sâu rừng) -->
           <g fill="#0A3622" opacity="0.9">
             <polygon points="18,22 7,44 29,44"/><polygon points="18,32 5,56 31,56"/>
             <polygon points="68,18 55,42 81,42"/><polygon points="68,29 52,56 84,56"/>
@@ -714,8 +674,6 @@
             <polygon points="342,22 331,44 353,44"/><polygon points="342,32 329,56 355,56"/>
           </g>
 
-          <!-- Hàng thông chính phía trước có tuyết đọng & ngôi sao vàng -->
-          <!-- Cây 1 -->
           <g transform="translate(38, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,12 -11,30 11,30" fill="#15803D"/>
@@ -726,7 +684,6 @@
             <circle cx="5" cy="44" r="1.4" fill="#F3CB69"/>
           </g>
 
-          <!-- Cây 2 (cao có sao vàng) -->
           <g transform="translate(94, 0)">
             <rect x="-2.2" y="51" width="4.4" height="6" fill="#451A03"/>
             <polygon points="0,6 -12,26 12,26" fill="#16A34A"/>
@@ -738,7 +695,6 @@
             <circle cx="-6" cy="43" r="1.5" fill="#FFFDF8"/>
           </g>
 
-          <!-- Cây 3 -->
           <g transform="translate(152, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,14 -11,31 11,31" fill="#15803D"/>
@@ -748,7 +704,6 @@
             <circle cx="-3" cy="38" r="1.4" fill="#F3CB69"/>
           </g>
 
-          <!-- Cây 4 (trung tâm cao nổi bật) -->
           <g transform="translate(212, 0)">
             <rect x="-2.2" y="51" width="4.4" height="6" fill="#451A03"/>
             <polygon points="0,5 -13,26 13,26" fill="#22C55E"/>
@@ -761,7 +716,6 @@
             <circle cx="-3" cy="46" r="1.5" fill="#FF3B42"/>
           </g>
 
-          <!-- Cây 5 -->
           <g transform="translate(270, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,11 -11,29 11,29" fill="#16A34A"/>
@@ -772,7 +726,6 @@
             <circle cx="-5" cy="45" r="1.4" fill="#F3CB69"/>
           </g>
 
-          <!-- Cây 6 (góc phải) -->
           <g transform="translate(322, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,8 -11,27 11,27" fill="#15803D"/>
@@ -785,8 +738,99 @@
         </svg>
       </div>
 
-      <!-- Cành thông & Quả châu Giáng Sinh góc phải trên -->
-      <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-85 z-20" viewBox="0 0 110 70" fill="none">
+      <div class="header-art-backdrop" aria-hidden="true">
+        <svg class="w-full h-full object-cover" viewBox="0 0 420 230" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g fill="#8B151B" opacity="0.45">
+            <path d="M355,12 C388,5 418,28 415,58 C412,86 382,102 356,94 C334,87 324,64 334,45 C342,30 362,25 375,35 C385,43 386,58 377,67 C370,74 359,73 354,66 C350,60 353,52 359,50" />
+            <circle cx="88" cy="175" r="46" />
+            <circle cx="145" cy="188" r="38" />
+            <circle cx="32" cy="192" r="42" />
+          </g>
+
+          <g stroke="#B8252C" stroke-width="2.2" stroke-linecap="round" opacity="0.42">
+            <path d="M368,54 C368,48 375,46 379,51 C384,57 380,67 372,69 C361,72 351,62 352,50 C354,35 370,27 384,32 C400,38 407,58 399,74"/>
+            <path d="M136,178 C136,172 144,170 148,175 C153,181 148,191 140,193 C129,195 120,185 122,174"/>
+            <path d="M36,195 C36,189 44,187 48,192 C53,198 48,208 40,210 C29,212 20,202 22,191"/>
+          </g>
+
+          <g stroke="#D9383E" stroke-linecap="round" opacity="0.52">
+            <path d="M-5,26 Q180,46 425,18" stroke-width="1.6"/>
+            <path d="M145,0 L285,112" stroke-width="1.4"/>
+            <path d="M195,0 L425,92" stroke-width="1.5"/>
+            <path d="M168,78 Q290,92 425,84" stroke-width="1.6"/>
+            <path d="M175,92 Q305,108 425,118" stroke-width="1.4"/>
+          </g>
+
+          <g stroke="#D9383E" stroke-linejoin="round" stroke-linecap="round" opacity="0.48">
+            <polygon points="18,48 168,76 168,164 18,176" fill="#4A0B11" stroke-width="2"/>
+            <polygon points="0,34 18,48 18,176 0,182" fill="#3B080D" stroke-width="1.8"/>
+            <line x1="14" y1="45" x2="174" y2="75" stroke-width="2.6"/>
+            <line x1="18" y1="108" x2="168" y2="122" stroke-width="1.8"/>
+            <line x1="66" y1="58" x2="66" y2="171" stroke-width="2"/>
+            <line x1="72" y1="60" x2="72" y2="170" stroke-width="1.2"/>
+            <line x1="78" y1="61" x2="78" y2="170" stroke-width="1.2"/>
+            <line x1="84" y1="62" x2="84" y2="169" stroke-width="1.2"/>
+            <line x1="90" y1="63" x2="90" y2="169" stroke-width="1.2"/>
+
+            <rect x="30" y="64" width="11" height="22" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="48" y="67" width="11" height="22" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="104" y="75" width="10" height="20" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="126" y="79" width="10" height="20" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="148" y="83" width="9" height="19" rx="1" fill="#6E1219" stroke-width="1.5"/>
+
+            <rect x="30" y="122" width="11" height="26" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="48" y="124" width="11" height="26" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="104" y="128" width="10" height="24" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="126" y="130" width="10" height="23" rx="1" fill="#6E1219" stroke-width="1.5"/>
+            <rect x="148" y="132" width="9" height="22" rx="1" fill="#6E1219" stroke-width="1.5"/>
+
+            <line x1="194" y1="54" x2="194" y2="112" stroke-width="2.4"/>
+            <line x1="220" y1="74" x2="220" y2="115" stroke-width="2.2"/>
+            <polygon points="172,115 206,104 238,116 238,146 172,148" fill="#4A0B11" stroke-width="1.6"/>
+          </g>
+
+          <g stroke="#E5393F" stroke-linejoin="round" stroke-linecap="round" opacity="0.58">
+            <polyline points="295,104 316,80 326,82" fill="none" stroke-width="2"/>
+            <line x1="312" y1="79" x2="332" y2="83" stroke-width="2.2"/>
+            <rect x="266" y="104" width="44" height="38" rx="4" fill="#590D14" stroke-width="2"/>
+            <rect x="272" y="111" width="14" height="12" rx="1.5" fill="#8E1922" stroke-width="1.4"/>
+            <rect x="290" y="111" width="14" height="12" rx="1.5" fill="#8E1922" stroke-width="1.4"/>
+            <circle cx="288" cy="133" r="2.5" fill="#F3CB69" stroke="none"/>
+            <polygon points="310,106 346,112 346,138 310,141" fill="#4A0B11" stroke-width="1.8"/>
+            <rect x="316" y="114" width="8" height="10" fill="#8E1922" stroke-width="1.2"/>
+            <rect x="328" y="115" width="8" height="10" fill="#8E1922" stroke-width="1.2"/>
+          </g>
+
+          <g stroke="#E5393F" stroke-linecap="round" opacity="0.55">
+            <path d="M420,136 Q315,142 155,228" stroke-width="2.4"/>
+            <path d="M420,139 Q325,148 215,228" stroke-width="2.4"/>
+            <path d="M268,145 Q165,165 12,195" stroke-width="2"/>
+            <path d="M276,147 Q175,172 12,208" stroke-width="2"/>
+
+            <path d="M352,143 L370,147 M336,148 L356,153 M318,154 L341,160 M298,162 L324,169 M276,171 L306,179 M252,181 L286,190 M226,192 L264,202 M198,204 L240,216 M168,217 L214,229" stroke-width="2.2"/>
+            <path d="M225,154 L235,162 M195,160 L206,170 M162,167 L174,178 M126,174 L139,186 M88,181 L102,195 M48,189 L63,204" stroke-width="1.8"/>
+          </g>
+
+          <g class="header-train-stamp" transform="translate(362, 178)" opacity="0.88">
+            <rect x="0" y="0" width="44" height="36" rx="2" fill="#E52932" stroke="#F3CB69" stroke-width="1" stroke-dasharray="2.2 1.8"/>
+            <rect x="3.5" y="3.5" width="37" height="29" rx="1" fill="#F59E0B"/>
+            <path d="M3.5,14 Q15,9 26,14 Q34,17 40.5,13 L40.5,32.5 L3.5,32.5 Z" fill="#D97706"/>
+            <path d="M6,32.5 L18,22 M36,32.5 L24,22" stroke="#78350F" stroke-width="1.4"/>
+            <polygon points="13,11 25,11 28,24 11,24" fill="#1D4ED8" stroke="#FFFDF8" stroke-width="0.8"/>
+            <polygon points="25,12 37,15 37,23 28,24" fill="#2563EB" stroke="#FFFDF8" stroke-width="0.7"/>
+            <rect x="14" y="13" width="4.5" height="4" rx="0.6" fill="#BAE6FD"/>
+            <rect x="19.5" y="13" width="4.5" height="4" rx="0.6" fill="#BAE6FD"/>
+            <polygon points="12,19 27,19 28,22.5 11,22.5" fill="#E52932"/>
+            <line x1="11.5" y1="22.5" x2="28" y2="22.5" stroke="#F3CB69" stroke-width="1.3"/>
+            <circle cx="15" cy="21" r="1" fill="#FFFDF8"/>
+            <circle cx="24" cy="21" r="1" fill="#FFFDF8"/>
+          </g>
+        </svg>
+
+        <div class="absolute inset-0 bg-gradient-to-b from-[#2A0509]/55 via-[#1C0407]/45 to-[#160306]/70"></div>
+      </div>
+
+      <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-45 z-0" viewBox="0 0 110 70" fill="none">
         <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M102,6 L94,14 M92,8 L84,18 M82,12 L74,22 M72,16 L64,26 M98,16 L90,26 M88,20 L80,30 M78,25 L70,35" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round"/>
         <circle cx="88" cy="14" r="3.5" fill="#E52932"/>
@@ -794,7 +838,6 @@
         <circle cx="78" cy="18" r="2.8" fill="#E52932"/>
       </svg>
 
-      <!-- Cành thông nhỏ góc trái dưới -->
       <svg class="absolute bottom-1 left-1 w-14 h-10 pointer-events-none opacity-65 z-20" viewBox="0 0 60 40" fill="none">
         <path d="M2,38 Q22,34 40,22" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
         <path d="M10,36 L16,28 M20,33 L26,24 M30,28 L35,20" stroke="#22C55E" stroke-width="1.3" stroke-linecap="round"/>
@@ -802,304 +845,299 @@
         <circle cx="26" cy="30" r="2" fill="#F3CB69"/>
       </svg>
 
-      <!-- Dây đèn LED Giáng Sinh nhấp nháy dọc cạnh dưới Header -->
-      <div class="xmas-lights-bar" aria-hidden="true">
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-      </div>
-
-      <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
-        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
-          <div class="relative shrink-0">
-            <!-- Mũ Ông Già Noel mini trên góc logo -->
+      <div class="relative z-10 flex items-center justify-between gap-3 mb-3.5 pb-3 border-b border-[#F3CB69]/20">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="relative shrink-0 p-0.5 rounded-full bg-gradient-to-br from-[#F3CB69] via-[#C68928] to-[#7A1118] shadow-[0_0_16px_rgba(243,203,105,0.3)]">
             <svg class="w-8 h-8 -top-3.5 -left-2.5 absolute z-20 -rotate-12 drop-shadow" viewBox="0 0 40 40" fill="none">
               <path d="M8,26 C11,12 24,8 33,14 C28,17 25,22 26,27 Z" fill="#E52932"/>
               <rect x="6" y="25" width="22" height="5.5" rx="2.75" fill="#FFFDF9"/>
               <circle cx="34" cy="14" r="3.2" fill="#FFFDF9"/>
             </svg>
-            <img src="logo.png" alt="The Train 1881" loading="lazy" decoding="async" class="w-[46px] h-[46px] sm:w-[52px] sm:h-[52px] rounded-full object-cover ring-2 ring-[#F3CB69]/85 shadow-lg">
-            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#22090D]" title="Bar Online"></span>
+            <img src="logo.png" alt="The Train 1881" loading="lazy" decoding="async" class="w-[46px] h-[46px] sm:w-[52px] sm:h-[52px] rounded-full object-cover ring-2 ring-[#1E0609]">
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#1E0609]" title="Bar Online"></span>
           </div>
           <div class="flex flex-col justify-center min-w-0">
-            <h1 class="neon-led-red text-[18px] sm:text-[21px] leading-none whitespace-nowrap">
+            <h1 class="font-serif font-bold text-[23px] sm:text-[26px] red-hero-title tracking-wide leading-none whitespace-nowrap">
               THE TRAIN 1881
             </h1>
-            <div class="flex items-center mt-1.5 select-none">
-              <p class="text-[10px] sm:text-[11px] text-[#F3CB69] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] whitespace-nowrap" style="text-shadow: 0 0 8px rgba(243, 203, 105, 0.45);">
-                CHRISTMAS VERSION
+            <div class="flex items-center gap-1.5 mt-1.5 select-none">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#E52932] shadow-[0_0_6px_#E52932]"></span>
+              <p class="text-[10px] sm:text-[11px] text-[#F3CB69]/90 font-bold uppercase tracking-[0.18em] whitespace-nowrap">
+                BAR HANDBOOK • CHRISTMAS
               </p>
             </div>
           </div>
         </div>
 
-        <span id="recipe-count" class="shrink-0 z-10 text-xs font-bold bg-black/45 text-[#F3CB69] px-3 py-1.5 rounded-full border border-[#F3CB69]/40 backdrop-blur-md shadow whitespace-nowrap">
-          -- món
-        </span>
+        <div class="shrink-0 relative z-20 flex flex-col items-end">
+          <span class="text-[8.5px] font-bold uppercase tracking-[0.16em] text-[#F3CB69]/75 mb-0.5 mr-1">MENU</span>
+          <span id="recipe-count" class="text-xs font-extrabold bg-gradient-to-r from-[#5A0E17] to-[#2B060B] text-[#F3CB69] px-3.5 py-1 rounded-xl border border-[#F3CB69]/60 shadow-[0_2px_12px_rgba(243,203,105,0.2)] whitespace-nowrap">
+            -- món
+          </span>
+        </div>
       </div>
 
-      <!-- Thanh tìm kiếm Glass có viền tuyết đọng -->
+      <!-- Thanh tìm kiếm -->
       <div id="recipe-search-wrap" class="relative z-10 w-full snow-cap-search">
         <input type="text" id="search-input" onkeyup="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
-          class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-black/45 border border-[#F3CB69]/25 text-[#F7EFE1] placeholder-[#F7EFE1]/50 text-sm focus:outline-none focus:border-[#F3CB69]/80 focus:bg-black/60 transition-all">
-        <svg class="w-4 h-4 text-[#F3CB69]/85 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-        </svg>
-        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-xs text-white/60 hover:text-white px-1.5 py-0.5 rounded bg-white/15">✕</button>
+          class="w-full pl-11 pr-9 py-2.5 rounded-full bg-[#110306]/85 border border-[#F3CB69]/35 text-[#F7EFE1] placeholder-[#F7EFE1]/45 text-sm shadow-inner focus:outline-none focus:border-[#F3CB69] focus:ring-2 focus:ring-[#F3CB69]/20 transition-all">
+        <span class="w-6 h-6 rounded-full bg-[#F3CB69]/15 border border-[#F3CB69]/35 flex items-center justify-center absolute left-2.5 top-2 pointer-events-none">
+          <svg class="w-3.5 h-3.5 text-[#F3CB69]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </span>
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-2 text-xs text-white/60 hover:text-white px-2 py-0.5 rounded-full bg-white/15">✕</button>
       </div>
 
-      <!-- Bộ lọc danh mục có viền tuyết đọng -->
-      <div id="recipe-filter-wrap" class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-1 text-xs">
-        <button onclick="setTab('All', this)" class="cat-pill active-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🎄 Tất cả</button>
-        <button onclick="setTab('Cocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍸 Cocktail</button>
-        <button onclick="setTab('Mocktail', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍹 Mocktail</button>
-        <button onclick="setTab('Alcoholic', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🥃 Alcoholic</button>
-        <button onclick="setTab('Beer', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🍺 Beer Upside Down</button>
-        <button onclick="setTab('Shots', this)" class="cat-pill px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">🔥 Shots</button>
+      <!-- Khung Dock phân loại 2 hàng -->
+      <div id="recipe-filter-wrap" class="relative z-10 grid grid-cols-3 gap-1 p-1.5 mt-3 rounded-2xl bg-[#110306]/75 border border-[#F3CB69]/20 text-[11px] font-semibold">
+        <button onclick="setTab('All', this)" class="cat-pill active-tab px-2 py-1.5 rounded-xl text-center truncate transition-all">🎄 Tất cả</button>
+        <button onclick="setTab('Cocktail', this)" class="cat-pill px-2 py-1.5 rounded-xl text-center truncate transition-all">🍸 Cocktail</button>
+        <button onclick="setTab('Mocktail', this)" class="cat-pill px-2 py-1.5 rounded-xl text-center truncate transition-all">🍹 Mocktail</button>
+        <button onclick="setTab('Alcoholic', this)" class="cat-pill px-2 py-1.5 rounded-xl text-center truncate transition-all">🥃 Alcoholic</button>
+        <button onclick="setTab('Beer', this)" class="cat-pill px-1.5 py-1.5 rounded-xl text-center text-[10px] sm:text-[11px] truncate transition-all" title="Beer Upside Down">🍺 Beer Upside Down</button>
+        <button onclick="setTab('Shots', this)" class="cat-pill px-2 py-1.5 rounded-xl text-center truncate transition-all">🔥 Shots</button>
       </div>
     </header>
   </div>
 
-  <!-- DANH SÁCH MÓN: THẺ ĐỎ RƯỢU VANG ẤM SÁNG + HOA VĂN -->
+  <!-- DANH SÁCH MÓN: VÉ TÀU HỎA 1881 - GIẤY KEM NGÀ + TÊN MÓN VÀNG KIM + FULL BARCODE -->
   <main id="recipe-main" class="px-3.5 pt-3 max-w-4xl mx-auto">
-    <div id="recipe-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div id="recipe-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3">
 
       <!-- COCKTAIL CLASSIC & SIGNATURE -->
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="dragon fruit rose spritz vang no" onclick="showDetail('Dragon Fruit Rose Spritz', 'Cocktail', 'Build / Top up', ['50-60ml Nước ép thanh long đỏ', '15ml Siro hoa hồng', '15ml Nước chanh tươi', 'Top up Vang nổ'], 'Cho đá vào ly. Rót nước ép thanh long, siro và chanh khuấy nhẹ. Top up vang nổ.', 'Lát thanh long đỏ và hoa hồng bóp nát rắc lên')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="dragon fruit rose spritz vang no" onclick="showDetail('Dragon Fruit Rose Spritz', 'Cocktail', 'Build / Top up', ['50-60ml Nước ép thanh long đỏ', '15ml Siro hoa hồng', '15ml Nước chanh tươi', 'Top up Vang nổ'], 'Cho đá vào ly. Rót nước ép thanh long, siro và chanh khuấy nhẹ. Top up vang nổ.', 'Lát thanh long đỏ và hoa hồng bóp nát rắc lên')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Dragon Fruit Rose Spritz</h3>
         <p class="text-xs text-train-gold mb-2">Build / Top up</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Thanh long đỏ • Siro hoa hồng • Chanh • Vang nổ</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="singapore sling gin cherry cointreau dua" onclick="showDetail('Singapore Sling', 'Cocktail', 'Shake', ['50ml Bombay (Gin)', '15ml Rượu cherry', '15ml Cointreau', '60ml Nước ép dứa', '15ml Chanh tươi', '10ml Grenadine (dâu hoặc lựu)', '1 dash Angostura bitters'], 'Shake mạnh với đá. Rót ra ly cao.', 'Dứa cherry')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="singapore sling gin cherry cointreau dua" onclick="showDetail('Singapore Sling', 'Cocktail', 'Shake', ['50ml Bombay (Gin)', '15ml Rượu cherry', '15ml Cointreau', '60ml Nước ép dứa', '15ml Chanh tươi', '10ml Grenadine (dâu hoặc lựu)', '1 dash Angostura bitters'], 'Cho tất cả nguyên liệu trên vào Shaker. Shake mạnh với đá. Rót ra ly cao.', 'Dứa cherry')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Singapore Sling</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Gin • Rượu cherry • Cointreau • Nước dứa • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="aperol spritz vang no" onclick="showDetail('Aperol Spritz', 'Cocktail', 'Top up', ['50ml Vang nổ', '50ml Aperol', '15-20ml soda'], 'Rót theo thứ tự vào cốc vang size vừa cho nửa cốc đá.', 'Nửa lát cam vàng cho vào cốc')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="aperol spritz vang no" onclick="showDetail('Aperol Spritz', 'Cocktail', 'Top up', ['50ml Vang nổ', '50ml Aperol', '15-20ml soda'], 'Rót theo thứ tự vào cốc vang size vừa cho nửa cốc đá.', 'Nửa lát cam vàng cho vào cốc')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Aperol Spritz</h3>
         <p class="text-xs text-train-gold mb-2">Top up</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vang nổ • Aperol • Soda</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="jungle bird dark rum campari dua" onclick="showDetail('Jungle Bird', 'Cocktail', 'Shake', ['45ml Dark rum', '15ml Campari', '45ml Nước dứa tươi', '15ml Chanh tươi', '15ml Syrup đường'], 'Shake đều với đá. Lọc rót ra ly Rocks đá mới.', 'Lát dứa hoặc vỏ cam')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="jungle bird dark rum campari dua" onclick="showDetail('Jungle Bird', 'Cocktail', 'Shake', ['45ml Dark rum', '15ml Campari', '45ml Nước dứa tươi', '15ml Chanh tươi', '15ml Syrup đường'], 'Shake đều với đá. Lọc rót ra cốc cho đá mới.', 'Lát dứa hoặc vỏ cam')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Jungle Bird</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Dark rum • Campari • Nước dứa • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="god father scotch whisky amaretto" onclick="showDetail('God Father', 'Cocktail', 'Stir', ['50ml Jimbean', '25ml Amaretto'], 'Cho đá vào ly Rock, rót Whisky và Amaretto. Khuấy 15-20s.', 'Vỏ cam')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="god father scotch whisky amaretto" onclick="showDetail('God Father', 'Cocktail', 'Stir', ['50ml Jimbean', '25ml Amaretto'], 'Cho đá vào ly Rock, rót Whisky và Amaretto. Khuấy 15-20s.', 'Vỏ cam')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">God Father</h3>
         <p class="text-xs text-train-gold mb-2">Stir ( Ngoáy )</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Scotch whisky • Amaretto</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="hurricane dark rum rum trang cam grenadine" onclick="showDetail('Hurricane', 'Cocktail', 'Shake', ['40ml Dark rum', '40ml Bacardi', '20ml Chanh tươi', '60ml Nước cam', '20ml Grenadine (dâu hoặc lựu)', '10ml Syrup đường'], 'Shake mạnh tất cả nguyên liệu với đá. Rót ra ly Hurricane.', 'Lát cam, cherry')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="hurricane dark rum rum trang cam grenadine" onclick="showDetail('Hurricane', 'Cocktail', 'Shake', ['40ml Dark rum', '40ml Bacardi', '20ml Chanh tươi', '60ml Nước cam', '20ml Grenadine (dâu hoặc lựu)', '10ml Syrup đường'], 'Shake mạnh tất cả nguyên liệu với đá. Rót ra ly Hurricane.', 'Lát cam, cherry')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Hurricane</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Dark rum • Rum trắng • Nước cam • Grenadine</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="blood and sand scotch whisky cherry heering vermouth" onclick="showDetail('Blood and Sand', 'Cocktail', 'Shake', ['40ml Jimbean', '30ml Nước cam tươi', '30ml Cherry Heering', '30ml Vermouth đỏ'], 'Shake đều với đá. Lọc rót ra ly Coupe hoặc Martini đã làm lạnh.', 'Vỏ cam hoặc cherry')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="blood and sand scotch whisky cherry heering vermouth" onclick="showDetail('Blood and Sand', 'Cocktail', 'Shake', ['40ml Jimbean', '30ml Nước cam tươi', '30ml Cherry Heering', '30ml Vermouth đỏ'], 'Shake đều với đá. Lọc rót ra ly Coupe hoặc Martini đã làm lạnh.', 'Vỏ cam hoặc cherry')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Blood and Sand</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Scotch whisky • Nước cam • Cherry Heering • Vermouth</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="tequila sunrise cam grenadine" onclick="showDetail('Tequila Sunrise', 'Cocktail', 'Build / Layer', ['45ml Tequila', '90ml Nước cam tươi', '15ml Grenadine (dâu hoặc lựu)'], 'Rót Tequila và nước cam vào ly đầy đá. Rót từ từ Grenadine xuống đáy ly tạo hiệu ứng chuyển màu.', 'Lát cam, cherry')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="tequila sunrise cam grenadine" onclick="showDetail('Tequila Sunrise', 'Cocktail', 'Build / Layer', ['45ml Tequila', '90ml Nước cam tươi', '15ml Grenadine (dâu hoặc lựu)'], 'Rót Tequila và nước cam vào ly đầy đá. Rót từ từ Grenadine xuống đáy ly tạo hiệu ứng chuyển màu.', 'Lát cam, cherry')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Tequila Sunrise</h3>
         <p class="text-xs text-train-gold mb-2">Build / Layer</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Tequila • Nước cam tươi • Grenadine</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="com cocktail dua pandan bacardi cointreau malibu" onclick="showDetail('Cốm Cocktail', 'Cocktail', 'Shake', ['50ml Nước dứa', '30ml Siro pandan', '40ml Bacardi', '15ml Cointreau', '15ml Malibu'], 'Cho tất cả nguyên liệu vào shaker lắc đều. Shake xong đổ cả đá và nước vào cốc.', 'Lá dứa và dứa')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="com cocktail dua pandan bacardi cointreau malibu" onclick="showDetail('Cốm Cocktail', 'Cocktail', 'Shake', ['50ml Nước dứa', '30ml Siro pandan', '40ml Bacardi', '15ml Cointreau', '15ml Malibu'], 'Cho tất cả nguyên liệu vào shaker lắc đều. Shake xong đổ cả đá và nước vào cốc.', 'Lá dứa và dứa')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Cốm Cocktail</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước dứa • Siro cốm • Bacardi • Cointreau • Malibu</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="mango lac xoai vodka soda" onclick="showDetail('Mango Lắc', 'Cocktail', 'Shake', ['30-50ml Sinh tố xoài dầm', '20ml Siro xoài', '1 quả Chanh', '50ml Vodka', 'Top up Soda'], 'Lăn cốc qua muối ớt. Shake nguyên liệu trừ soda với đá. Rót ra cốc, top up soda.', 'Viền muối ớt, lát xoài')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="mango lac xoai vodka soda" onclick="showDetail('Mango Lắc', 'Cocktail', 'Shake', ['30-50ml Sinh tố xoài dầm', '20ml Siro xoài', '1 quả Chanh', '50ml Vodka', 'Top up Soda'], 'Lăn cốc qua muối ớt. Shake nguyên liệu trừ soda với đá. Rót ra cốc, top up soda.', 'Viền muối ớt, lát xoài')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Mango Lắc</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Sinh tố xoài • Vodka • Chanh • Soda • Muối ớt</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="penicillin gung bourbon jim beam mat ong" onclick="showDetail('Penicillin', 'Cocktail', 'Muddle & Shake', ['4-5 lát Gừng tươi', '50ml Jimbean', '20ml Nước chanh', '15ml Mật ong'], 'Cắt 4-5 lát gừng vào shaker dầm nát. Thêm Bourbon, chanh, mật ong, đá. Shake mạnh, lọc 2 lần ra ly.', 'Twist vỏ chanh vàng')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="penicillin gung bourbon jim beam mat ong" onclick="showDetail('Penicillin', 'Cocktail', 'Muddle & Shake', ['4-5 lát Gừng tươi', '50ml Jimbean', '20ml Nước chanh', '15ml Mật ong'], 'Cắt 4-5 lát gừng vào shaker dầm nát. Thêm Jimbean, chanh, mật ong, đá. Shake mạnh, lọc 2 lần ra ly.', 'Twist vỏ chanh vàng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Penicillin</h3>
         <p class="text-xs text-train-gold mb-2">Muddle & Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Gừng • Bourbon Jim Bean • Chanh • Mật ong</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="watermelon cucumber dua chuot dua hau gin" onclick="showDetail('Watermelon Cucumber', 'Cocktail', 'Muddle & Shake', ['4-5 lát Dưa chuột', '20ml Chanh', '15ml Đường', '50ml Nước dưa hấu', '50ml Bombay (Gin)'], 'Áp 2 lát dưa chuột mỏng vào ly. Dầm 4-5 lát dưa chuột trong shaker, thêm các nguyên liệu còn lại và đá, shake đều lọc 2 lần.', 'Xiên dưa hấu + dưa chuột đặt ở trên cốc')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="watermelon cucumber dua chuot dua hau gin" onclick="showDetail('Watermelon Cucumber', 'Cocktail', 'Muddle & Shake', ['4-5 lát Dưa chuột', '20ml Chanh', '15ml Đường', '50ml Nước dưa hấu', '50ml Bombay (Gin)'], 'Áp 2 lát dưa chuột mỏng vào ly. Dầm 4-5 lát dưa chuột trong shaker, thêm các nguyên liệu còn lại và đá, shake đều lọc 2 lần.', 'Xiên dưa hấu + dưa chuột đặt ở trên cốc')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Watermelon Cucumber</h3>
         <p class="text-xs text-train-gold mb-2">Muddle & Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Dưa chuột • Nước dưa hấu • Gin • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="mojito chanh bac ha bacardi soda" onclick="showDetail('Mojito', 'Cocktail', 'Muddle & Build', ['1 quả Chanh', '2 thìa Đường', '50ml Bacardi', 'Vài nhánh Bạc hà', 'Top up Soda'], 'Dầm nhẹ chanh, đường và lá bạc hà trong ly. Thêm Bacardi, đá, khuấy nhẹ và top up soda.', 'Đọt lá bạc hà, lát chanh')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="mojito chanh bac ha bacardi soda" onclick="showDetail('Mojito', 'Cocktail', 'Muddle & Build', ['1 quả Chanh', '2 thìa Đường', '50ml Bacardi', 'Vài nhánh Bạc hà', 'Top up Soda'], 'Dầm nhẹ chanh, đường và lá bạc hà trong ly. Thêm Bacardi, đá, khuấy nhẹ và top up soda.', 'Đọt lá bạc hà, lát chanh')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Mojito</h3>
         <p class="text-xs text-train-gold mb-2">Muddle & Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Chanh • Bạc hà • Bacardi • Soda</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="margarita tequila cointreau chanh" onclick="showDetail('Margarita', 'Cocktail', 'Shake', ['50ml Tequila', '30ml Cointreau', '30ml Nước chanh', '5-10ml Đường'], 'Viền muối quanh miệng ly. Shake các nguyên liệu với đá. Lọc bỏ đá khi rót ra ly.', 'Viền muối, cài lát chanh')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="margarita tequila cointreau chanh" onclick="showDetail('Margarita', 'Cocktail', 'Shake', ['50ml Tequila', '30ml Cointreau', '30ml Nước chanh', '5-10ml Đường'], 'Viền muối quanh miệng ly. Shake các nguyên liệu với đá. Lọc bỏ đá khi rót ra ly.', 'Viền muối, cài lát chanh')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Margarita</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Tequila • Cointreau • Chanh • Viền muối</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="coffee martini vodka kahlua espresso" onclick="showDetail('Coffee Martini', 'Cocktail', 'Shake', ['30ml Vodka', '30ml Kahlua', '30ml Cà phê', '7-8ml Đường'], 'Shake thật mạnh với nhiều đá để tạo lớp bọt foam đẹp. Lọc bỏ đá rót ra ly Coupe.', '3 hạt cà phê')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="coffee martini vodka kahlua espresso" onclick="showDetail('Coffee Martini', 'Cocktail', 'Shake', ['30ml Vodka', '30ml Kahlua', '30ml Cà phê', '7-8ml Đường'], 'Shake thật mạnh với nhiều đá để tạo lớp bọt foam đẹp. Lọc bỏ đá rót ra ly Coupe.', '3 hạt cà phê')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Coffee Martini</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vodka • Kahlua • Espresso</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="daiquiri" onclick="showDetail('Daiquiri', 'Cocktail', 'Shake', ['50ml Bacardi', '1 quả Chanh', '15ml Đường'], 'Shake mạnh với đá. Lọc bỏ đá khi rót ra ly lạnh.', 'Lát chanh vàng')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="daiquiri" onclick="showDetail('Daiquiri', 'Cocktail', 'Shake', ['50ml Bacardi', '1 quả Chanh', '15ml Đường'], 'Shake mạnh với đá. Lọc bỏ đá khi rót ra ly lạnh.', 'Lát chanh vàng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Daiquiri</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Rum • Nước chanh tươi • Đường</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="mai tai rum cointreau chanh" onclick="showDetail('Mai Tai', 'Cocktail', 'Shake', ['35ml Dark rum', '15ml Bacardi', '15ml Cointreau', '15ml Syrup đường', '20ml Nước chanh'], 'Shake tất cả nguyên liệu với đá. Rót lọc đá ra ly chứa đá.', 'Decor cam khô')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="mai tai rum cointreau chanh" onclick="showDetail('Mai Tai', 'Cocktail', 'Shake', ['35ml Dark rum', '15ml Bacardi', '15ml Cointreau', '15ml Syrup đường', '20ml Nước chanh'], 'Shake tất cả nguyên liệu với đá. Rót lọc đá ra ly chứa đá.', 'Decor cam khô')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Mai Tai</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Rum vàng • Rum trắng • Cointreau • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="sex on the beach vodka dua cam dau" onclick="showDetail('Sex on the Beach', 'Cocktail', 'Shake & Layer', ['50ml Vodka', '50ml Nước dứa', '30ml Nước cam', '15ml Siro dứa', '15ml Sinh tố dâu', '7ml Siro dâu'], 'Rót sinh tố dâu, siro dâu ở đáy ly. Shake riêng Vodka, dứa, cam, siro dứa với đá rồi rót nhẹ lên trên.', 'Lát cam, cherry')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="sex on the beach vodka dua cam dau" onclick="showDetail('Sex on the Beach', 'Cocktail', 'Shake & Layer', ['50ml Vodka', '50ml Nước dứa', '30ml Nước cam', '15ml Siro dứa', '15ml Sinh tố dâu', '7ml Siro dâu'], 'Rót sinh tố dâu, siro dâu ở đáy ly. Shake riêng Vodka, dứa, cam, siro dứa với đá rồi rót nhẹ lên trên.', 'Lát cam, cherry')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Sex on the Beach</h3>
         <p class="text-xs text-train-gold mb-2">Shake & Layer</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vodka • Nước dứa • Nước cam • Sinh tố dâu • Siro dâu</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="long island iced tea rum tequila vodka gin cointreau coca" onclick="showDetail('Long Island Iced Tea', 'Cocktail', 'Build / Shake', ['15ml Bacardi', '15ml Tequila', '15ml Vodka', '15ml Bombay (Gin)', '10ml Cointreau', 'Nửa quả Chanh', '15-20ml Coca-Cola rót ở trên'], 'Shake nhẹ các loại rượu với chanh và đá. Rót ra ly, top up Coca-Cola.', 'Lát chanh VÀNG tươi')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="long island iced tea rum tequila vodka gin cointreau coca" onclick="showDetail('Long Island Iced Tea', 'Cocktail', 'Build / Shake', ['15ml Bacardi', '15ml Tequila', '15ml Vodka', '15ml Bombay (Gin)', '10ml Cointreau', 'Nửa quả Chanh', '15-20ml Coca-Cola rót ở trên'], 'Shake nhẹ các loại rượu với chanh và đá. Rót ra ly, top up Coca-Cola.', 'Lát chanh VÀNG tươi')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Long Island Iced Tea</h3>
         <p class="text-xs text-train-gold mb-2">Build / Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Rum • Tequila • Vodka • Gin • Cointreau • Coke</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="sangria vang do cointreau coca tao cam" onclick="showDetail('Sangria', 'Cocktail', 'Shake', ['50ml Vang đỏ', '15ml Cointreau', '40ml Coca-Cola', '5-10ml Syrup', 'Cam vàng', 'Táo cắt nhỏ'], 'Cho hoa quả, các loại rượu và đá vào shaker. Shake đều, rót ra ly cao.', 'Lát cam, miếng táo')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="sangria vang do cointreau coca tao cam" onclick="showDetail('Sangria', 'Cocktail', 'Shake', ['50ml Vang đỏ', '15ml Cointreau', '40ml Coca-Cola', '5-10ml Syrup', 'Cam vàng', 'Táo cắt nhỏ'], 'Cho hoa quả, các loại rượu và đá vào shaker. Shake đều, rót ra ly cao.', 'Lát cam, miếng táo')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Sangria</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vang đỏ • Cointreau • Coca-Cola • Hoa quả tươi</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="pink lady gin dau trung" onclick="showDetail('Pink Lady', 'Cocktail', 'Double Shake', ['50ml Bombay (Gin)', '15ml Siro dâu', '10ml Sinh tố dâu', '1 Lòng trắng trứng', '1 ấn Đường', '1 quả Chanh'], 'Shake lần 1 không đá với lò xo. Shake lần 2 có đá. Lọc bỏ đá rót ra ly.', 'Quả cherry')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="pink lady gin dau trung" onclick="showDetail('Pink Lady', 'Cocktail', 'Double Shake', ['50ml Bombay (Gin)', '15ml Siro dâu', '10ml Sinh tố dâu', '1 Lòng trắng trứng', '1 ấn Đường', '1 quả Chanh'], 'Shake lần 1 không đá với lò xo. Shake lần 2 có đá. Lọc bỏ đá rót ra ly.', 'Quả cherry')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Pink Lady</h3>
         <p class="text-xs text-train-gold mb-2">Double Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Gin • Siro dâu • Lòng trắng trứng • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="pina colada dua cot dua malibu bacardi" onclick="showDetail('Pina Colada', 'Cocktail', 'Shake / Blend', ['50ml Nước dứa', '25ml Cốt dừa', '30ml Malibu', '50ml Bacardi', '1 ấn Đường'], 'Shake đều với đá viên hoặc xay nhuyễn (blend) với đá.', 'Lát dứa, nửa miếng dứa')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="pina colada dua cot dua malibu bacardi" onclick="showDetail('Pina Colada', 'Cocktail', 'Shake / Blend', ['50ml Nước dứa', '15ml Cốt dừa', '25ml Malibu', '50ml Bacardi', '1 ấn Đường'], 'Shake đều với đá viên .', 'Lát dứa, nửa miếng dứa')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Pina Colada</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước dứa • Cốt dừa • Malibu • Bacardi</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="pornstar martini dua chanh leo vodka" onclick="showDetail('Pornstar Martini', 'Cocktail', 'Shake', ['50ml Nước dứa', '20ml Siro chanh leo', '2/3 quả Chanh leo tươi', '50ml Vodka', 'Nửa quả Chanh'], 'Shake mạnh đóng đá tất cả nguyên liệu. Lọc 2 lần ra ly Martini.', '1/3 quả chanh leo thả nổi')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="pornstar martini dua chanh leo vodka" onclick="showDetail('Pornstar Martini', 'Cocktail', 'Shake', ['50ml Nước dứa', '20ml Siro chanh leo', '2/3 quả Chanh leo tươi', '50ml Vodka', 'Nửa quả Chanh'], 'Shake mạnh đóng đá tất cả nguyên liệu. Lọc 2 lần ra ly Martini.', '1/3 quả chanh leo thả nổi')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Pornstar Martini</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước dứa • Chanh leo • Vodka</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="paloma cam tequila blueberry" onclick="showDetail('Paloma', 'Cocktail', 'Build / Shake', ['50ml Nước cam', '50ml Tequila', '25ml Sinh tố việt quất', 'Nửa quả Chanh', '15ml Đường'], 'Shake các nguyên liệu với đá. Rót ra ly viền muối.', 'Viền muối, lát cam')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="paloma cam tequila blueberry" onclick="showDetail('Paloma', 'Cocktail', 'Build / Shake', ['50ml Nước cam', '50ml Tequila', '25ml Sinh tố việt quất', 'Nửa quả Chanh', '15ml Đường'], 'Shake các nguyên liệu với đá. Rót ra ly viền muối.', 'Viền muối, lát cam')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Paloma</h3>
         <p class="text-xs text-train-gold mb-2">Build / Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Tequila • Nước cam • Siro blueberry • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="old fashioned whisky bitters cam" onclick="showDetail('Old Fashioned', 'Cocktail', 'Stir', ['1 thìa Đường cát', '6 dash Angostura bitters', '60ml Jimbean'], 'Khuấy đường + bitters + whisky không đá 15s. Thêm đá khối khuấy lần 2. Yểm tinh dầu vỏ cam.', 'Vỏ cam yểm tinh dầu')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="old fashioned whisky bitters cam" onclick="showDetail('Old Fashioned', 'Cocktail', 'Stir', ['1 thìa Đường cát', '6 dash Angostura bitters', '60ml Jimbean'], 'Khuấy đường + bitters + whisky không đá 15s. Thêm đá khối khuấy lần 2. Yểm tinh dầu vỏ cam.', 'Vỏ cam yểm tinh dầu')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Old Fashioned</h3>
         <p class="text-xs text-train-gold mb-2">Stir ( Ngoáy )</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">60ml Whisky • Angostura Bitters • Đường</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="negroni campari vermouth gin" onclick="showDetail('Negroni', 'Cocktail', 'Stir', ['30ml Campari', '30ml Sweet Vermouth', '30ml Bombay (Gin)'], 'Cho đá vào ly, rót 3 loại rượu tỉ lệ 1:1:1. Khuấy đều 20s.', 'Vỏ cam')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="negroni campari vermouth gin" onclick="showDetail('Negroni', 'Cocktail', 'Stir', ['30ml Campari', '30ml Sweet Vermouth', '30ml Bombay (Gin)'], 'Cho đá vào ly, rót 3 loại rượu tỉ lệ 1:1:1. Khuấy đều 20s.', 'Vỏ cam')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Negroni</h3>
         <p class="text-xs text-train-gold mb-2">Stir ( Ngoáy )</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Campari • Sweet Vermouth • Gin</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="dry martini gin vermouth" onclick="showDetail('Dry Martini', 'Cocktail', 'Stir', ['60ml Bombay (Gin)', '15ml Extra Dry'], 'Khuấy đều Gin và Vermouth với đá trong mixing glass. Lọc rót ra ly Martini.', 'Quả olive')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="dry martini gin vermouth" onclick="showDetail('Dry Martini', 'Cocktail', 'Stir', ['60ml Bombay (Gin)', '15ml Extra Dry'], 'Khuấy đều Gin và Vermouth với đá trong mixing glass. Lọc rót ra ly Martini.', 'Quả olive')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Dry Martini</h3>
         <p class="text-xs text-train-gold mb-2">Stir ( Ngoáy )</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">60ml Gin • 15ml Dry Vermouth</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="vodka sour bitters chanh trung" onclick="showDetail('Vodka Sour', 'Cocktail', 'Double Shake', ['60ml Vodka', '7-8 dash Angostura bitters', '1.5 quả Chanh', '15ml Đường', '1 Lòng trắng trứng'], 'Shake lò xo không đá 15s. Thêm đá shake tiếp 10s. Lọc rót ra ly.', 'Giọt bitters decor')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="vodka sour bitters chanh trung" onclick="showDetail('Vodka Sour', 'Cocktail', 'Double Shake', ['60ml Vodka', '7-8 dash Angostura bitters', '1.5 quả Chanh', '15ml Đường', '1 Lòng trắng trứng'], 'Shake lò xo không đá 15s. Thêm đá shake tiếp 10s. Lọc rót ra ly.', 'Giọt bitters decor')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Vodka Sour</h3>
         <p class="text-xs text-train-gold mb-2">Double Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vodka • Chanh • Lòng trắng trứng • Bitters</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="whiskey sour jack daniels bitters chanh trung" onclick="showDetail('Whiskey Sour', 'Cocktail', 'Double Shake', ['60ml Jimbean', '6-8 dash Angostura bitters', '1.5 quả Chanh', '15ml Đường', '1 Lòng trắng trứng'], 'Shake lò xo không đá 15s. Thêm đá shake tiếp 10s. Lọc rót ra ly.', 'Vỏ cam decor')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="whiskey sour jack daniels bitters chanh trung" onclick="showDetail('Whiskey Sour', 'Cocktail', 'Double Shake', ['60ml Jimbean', '6-8 dash Angostura bitters', '1.5 quả Chanh', '15ml Đường', '1 Lòng trắng trứng'], 'Shake lò xo không đá 15s. Thêm đá shake tiếp 10s. Lọc rót ra ly.', 'Vỏ cam decor')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Whiskey Sour</h3>
         <p class="text-xs text-train-gold mb-2">Double Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Jimbean • Chanh • Lòng trắng trứng • Bitters</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="frozen citrus vodka" onclick="showDetail('Frozen Citrus Cocktail', 'Cocktail', 'Blend / Shake', ['50ml Vodka', '20ml Chanh xanh', '20ml Chanh vàng', '20ml Mật ong', '10ml Đường', '2 miếng Vỏ chanh'], 'Cho tất cả nguyên liệu cùng đá vào bình shake kỹ hoặc xay mịn (frozen), rót ra ly.', '1 miếng chanh vàng, 1 miếng chanh xanh')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="frozen citrus vodka" onclick="showDetail('Frozen Citrus Cocktail', 'Cocktail', 'Blend / Shake', ['50ml Vodka', '20ml Chanh xanh', '20ml Chanh vàng', '20ml Mật ong', '10ml Đường', '2 miếng Vỏ chanh'], 'Cho tất cả nguyên liệu cùng đá vào bình shake kỹ hoặc xay mịn (frozen), rót ra ly.', '1 miếng chanh vàng, 1 miếng chanh xanh')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Frozen Citrus Cocktail</h3>
         <p class="text-xs text-train-gold mb-2">Puree (xay mịn)</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vodka • Chanh xanh • Chanh vàng • Mật ong</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="seoul peach cloud gin" onclick="showDetail('Seoul Peach Cloud', 'Cocktail', 'Shake', ['45ml Bombay (Gin)', '25ml Nước cốt chanh (bắt buộc)', '15ml Giffard Đào', '15ml Monin Bưởi hồng', '1 lòng trắng trứng'], 'Cho tất cả các nguyên liệu vào shaker cùng đá, shake đều và rót ra ly.', 'Bóp hoa hồng rắc lên hoặc lấy hoa tươi decor')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="seoul peach cloud gin" onclick="showDetail('Seoul Peach Cloud', 'Cocktail', 'Shake', ['45ml Bombay (Gin)', '25ml Nước cốt chanh (bắt buộc)', '15ml Giffard Đào', '15ml Monin Bưởi hồng', '1 lòng trắng trứng'], 'Cho tất cả các nguyên liệu vào shaker. Shake đều không đá (lần 1). Thêm đá vào shaker, shake lần 2. Sau đó rót ra ly.', 'Bóp hoa hồng rắc lên hoặc lấy hoa tươi decor')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Seoul Peach Cloud</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Gin • Giffard Đào • Monin Bưởi hồng • Chanh • Lòng trắng trứng</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="blooming kiss gin" onclick="showDetail('Blooming Kiss', 'Cocktail', 'Stir & Build', ['45ml Bombay (Gin)', '15ml Monin Rose', '15ml Monin Elderflower', '3-4ml gin pha hoa đậu biếc', '15ml nước chanh (để ngoài)', 'Top up Soda (gần đầy cốc)'], 'Khuấy đều Gin cùng siro Rose và Elderflower với đá trong ly. Chanh để riêng bên ngoài. Top up Soda lên trên cách miệng cốc 1 đốt ngón tay.', 'rắc hoa hồng lên trên hoặc decor hoa tươi')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="blooming kiss gin" onclick="showDetail('Blooming Kiss', 'Cocktail', 'Stir & Build', ['45ml Bombay (Gin)', '15ml Monin Rose', '15ml Monin Elderflower', '3-4ml gin pha hoa đậu biếc', '15ml nước chanh (để ngoài)', 'Top up Soda (gần đầy cốc)'], 'Khuấy đều Gin cùng siro Rose và Elderflower với đá trong ly. Chanh để riêng bên ngoài. Top up Soda lên trên cách miệng cốc 1 đốt ngón tay.', 'rắc hoa hồng lên trên hoặc decor hoa tươi')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Blooming Kiss</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Gin • Monin Rose • Elderflower • Soda</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="redrum margarita tequila" onclick="showDetail('Redrum Margarita', 'Cocktail', 'Shake & Top up', ['45ml Tequila', '15ml nước nho hộp', '15ml Nước cốt chanh', '10-15ml Đường', 'Top up Rượu vang đỏ'], 'Viền miệng ly bằng muối ớt. Cho Tequila, cốt mơ, chanh và đường vào bình shake đều với đá rồi rót ra ly. Nhẹ nhàng rót rượu vang đỏ lên trên mặt (float/top up).', 'Viền bột ớt quanh miệng ly')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="redrum margarita tequila" onclick="showDetail('Redrum Margarita', 'Cocktail', 'Shake & Top up', ['45ml Tequila', '15ml nước nho hộp', '15ml Nước cốt chanh', '10-15ml Đường', 'Top up Rượu vang đỏ'], 'Viền miệng ly bằng muối ớt. Cho Tequila, nước nho, chanh và đường vào bình shake đều với đá rồi rót ra ly. Nhẹ nhàng rót rượu vang đỏ lên trên mặt (float/top up).', 'Viền bột ớt quanh miệng ly')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Redrum Margarita</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Tequila • Nước nho • Vang đỏ • Muối ớt</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Cocktail" data-search="cry on sofa gin" onclick="showDetail('Cry On Sofa', 'Cocktail', 'Shake / Build', ['45ml Bombay (Gin)', '5ml siro vỏ cam monin','3ml gin pha hoa đậu biếc', '10ml Siro chanh leo', '10ml Monin Bưởi hồng', '15ml Nước cốt chanh','1 bóp kim tuyến'], 'Shake đều Vodka, chanh leo, bưởi hồng và nước cốt chanh với đá rồi rót ra ly. Đổ nhẹ 5ml Gin ngâm hoa đậu biếc lên trên để tạo tầng màu tím bắt mắt.', 'Hoa đậu biếc hoặc cỏ ở hộp hoa decor')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="cry on sofa gin" onclick="showDetail('Cry On Sofa', 'Cocktail', 'Shake / Build', ['45ml Bombay (Gin)', '5ml siro vỏ cam monin','3ml gin pha hoa đậu biếc', '10ml Siro chanh leo', '10ml Monin Bưởi hồng', '15ml Nước cốt chanh','1 bóp kim tuyến','Top up soda'], 'Shake đều Gin, chanh leo, bưởi hồng và nước cốt chanh với đá rồi rót ra ly. Top up soda', 'Hoa đậu biếc hoặc cỏ ở hộp hoa decor')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Cry On Sofa</h3>
         <p class="text-xs text-train-gold mb-2">Shake & Build ( Ngoáy phân tầng )</p>
@@ -1107,63 +1145,63 @@
       </div>
 
       <!-- MOCKTAIL -->
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="com ha noi dua pandan cot dua" onclick="showDetail('Cốm Hà Nội', 'Mocktail', 'Shake', ['75ml Nước dứa', '30ml Siro pandan', '25ml Sữa tươi', '25ml Cốt dừa'], 'Shake tất cả nguyên liệu với đá viên. Rót ra ly.', 'Dứa và lá dứa')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="com ha noi dua pandan cot dua" onclick="showDetail('Cốm Hà Nội', 'Mocktail', 'Shake', ['75ml Nước dứa', '30ml Siro pandan', '25ml Sữa tươi', '25ml Cốt dừa'], 'Shake tất cả nguyên liệu với đá viên. Rót ra ly.', 'Dứa và lá dứa')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Cốm Hà Nội</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước dứa • Siro cốm • Sữa tươi • Cốt dừa</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="mango shake mule xoai chanh soda" onclick="showDetail('Mango Shake Mule', 'Mocktail', 'Build / Top up', ['40ml Sinh tố xoài', '15ml Siro xoài', '1 quả Chanh', 'Top up Soda'], 'Lăn miệng cốc qua muối ớt. Cho sinh tố xoài, siro, chanh vào cốc đầy đá, top up soda.', 'Viền muối ớt, 3 miếng xoài xiên que')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="mango shake mule xoai chanh soda" onclick="showDetail('Mango Shake Mule', 'Mocktail', 'Build / Top up', ['40ml Sinh tố xoài', '15ml Siro xoài', '1 quả Chanh', 'Top up Soda'], 'Lăn miệng cốc qua muối ớt. Cho sinh tố xoài, siro, chanh vào cốc đầy đá, top up soda.', 'Viền muối ớt, 3 miếng xoài xiên que')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Mango Shake Mule</h3>
         <p class="text-xs text-train-gold mb-2">Build / Top up</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Sinh tố xoài • Siro xoài • Chanh • Soda</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="frozen citrus chanh mat ong" onclick="showDetail('Frozen Citrus', 'Mocktail', 'Blend', ['20ml Chanh xanh', '20ml Chanh vàng', '20ml Mật ong', '10ml Đường', '2 miếng Vỏ chanh'], 'Cho tất cả nguyên liệu cùng đá vào máy xay nhuyễn.', 'Chanh xanh chanh vàng')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="frozen citrus chanh mat ong" onclick="showDetail('Frozen Citrus', 'Mocktail', 'Blend', ['20ml Chanh xanh', '20ml Chanh vàng', '20ml Mật ong', '10ml Đường', '2 miếng Vỏ chanh'], 'Cho tất cả nguyên liệu cùng đá vào máy xay nhuyễn.', 'Chanh xanh chanh vàng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Frozen Citrus</h3>
         <p class="text-xs text-train-gold mb-2">Blend</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Chanh xanh/vàng • Mật ong • Đá xay</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="watermelon spritz dua hau cam soda" onclick="showDetail('Watermelon Spritz', 'Mocktail', 'Shake & Top up', ['100ml Nước dưa hấu', '30ml Siro cam', '1/2 quả Chanh', 'Top up Soda'], 'Shake nước dưa hấu và siro cam với đá. Rót ra ly, top up soda.', 'Miếng dưa hấu và nửa lát cam')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="watermelon spritz dua hau cam soda" onclick="showDetail('Watermelon Spritz', 'Mocktail', 'Shake & Top up', ['100ml Nước dưa hấu', '30ml Siro cam', '1/2 quả Chanh', 'Top up Soda'], 'Shake nước dưa hấu và siro cam với đá. Rót ra ly, top up soda.', 'Miếng dưa hấu và nửa lát cam')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Watermelon Spritz</h3>
         <p class="text-xs text-train-gold mb-2">Shake & Top up</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước dưa hấu • Siro cam • Soda • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="blue lagoon dua vo cam blue curacao chanh" onclick="showDetail('Blue Lagoon', 'Mocktail', 'Shake & Top up', ['60ml Nước dứa', '15-20ml Siro vỏ cam', '1/2 quả Chanh tươi'], 'Shake với đá 20s. Rót ra cốc lọc đá, thêm đá mới và top up Soda.', 'Lát dứa và lá dứa')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="blue lagoon dua vo cam blue curacao chanh" onclick="showDetail('Blue Lagoon', 'Mocktail', 'Shake & Top up', ['60ml Nước dứa', '15-20ml Siro vỏ cam', '1/2 quả Chanh tươi'], 'Shake với đá 20s. Rót ra cốc lọc đá, thêm đá mới và top up Soda.', 'Lát dứa và lá dứa')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Blue Lagoon</h3>
         <p class="text-xs text-train-gold mb-2">Shake & Top up</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước dứa • Siro vỏ cam xanh • Chanh • Soda</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="jack frost dua cam cot dua kem muoi" onclick="showDetail('Jack Frost', 'Mocktail', 'Blend & Topping', ['50ml Nước dứa', '50ml Nước cam', '25ml Cốt dừa', '20ml Siro vỏ cam', 'Kem muối dừa'], 'Xay nhuyễn các nguyên liệu với đá. Rót ra ly và phủ lớp kem dừa đánh bông lên trên.', 'Lá dứa, cam khô, dứa 1/4 miếng')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="jack frost dua cam cot dua kem muoi" onclick="showDetail('Jack Frost', 'Mocktail', 'Blend & Topping', ['50ml Nước dứa', '50ml Nước cam', '25ml Cốt dừa', '20ml Siro vỏ cam', 'Kem muối dừa'], 'Xay nhuyễn các nguyên liệu với đá. Rót ra ly và phủ lớp kem dừa đánh bông lên trên.', 'Lá dứa, cam khô, dứa 1/4 miếng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Jack Frost</h3>
         <p class="text-xs text-train-gold mb-2">Blend & Topping</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Nước dứa/cam • Cốt dừa • Kem muối dừa</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="1881 spackling 1881 sparkling vitajus atiso soda" onclick="showDetail('1881 Sparkling', 'Mocktail', 'Build', ['50ml Nước ép Vitajus', '50ml Trà Atiso', '15ml Nước đường', '15ml Nước cốt chanh', 'Top up Soda'], 'Rót lần lượt Vitajus, atiso, nước đường và chanh vào ly có sẵn đá. Top up soda lên trên cùng. Không shake, không khuấy.', '1 bông hoa decor')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="1881 spackling 1881 sparkling vitajus atiso soda" onclick="showDetail('1881 Sparkling', 'Mocktail', 'Build', ['50ml Nước ép Vitajus', '50ml Trà Atiso', '15ml Nước đường', '15ml Nước cốt chanh', 'Top up Soda'], 'Rót lần lượt Vitajus, atiso, nước đường và chanh vào ly có sẵn đá. Top up soda lên trên cùng. Không shake, không khuấy.', '1 bông hoa decor')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">1881 Sparkling</h3>
         <p class="text-xs text-train-gold mb-2">Build (Không khuấy)</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Vitajus • Atiso • Chanh • Đường • Soda</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="rose bloodsome tao luu chanh syrup rose hoa hong" onclick="showDetail('Rose Bloodsome', 'Mocktail', 'Shake', ['80ml Nước ép táo lựu', '15ml Nước cốt chanh', '20ml Syrup hoa hồng (Rose)'], 'Bôi đường lên cốc để dính hoa hồng bóp vụn lên. Cho toàn bộ nguyên liệu vào shaker cùng đá viên. Lắc đều và kỹ (shake đều), sau đó rót ra ly có sẵn đá.', 'Cánh hoa hồng hoặc hoa decor')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="rose bloodsome tao luu chanh syrup rose hoa hong" onclick="showDetail('Rose Bloodsome', 'Mocktail', 'Shake', ['80ml Nước ép táo lựu', '15ml Nước cốt chanh', '20ml Syrup hoa hồng (Rose)'], 'Bôi đường lên cốc để dính hoa hồng bóp vụn lên. Cho toàn bộ nguyên liệu vào shaker cùng đá viên. Lắc đều và kỹ (shake đều), sau đó rót ra ly có sẵn đá.', 'Cánh hoa hồng hoặc hoa decor')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Rose Bloodsome</h3>
         <p class="text-xs text-train-gold mb-2">Shake</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Táo lựu • Chanh • Syrup Rose</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Mocktail" data-search="sweet glow cam tao syrup monin phan tang" onclick="showDetail('Sweet Glow', 'Mocktail', 'Layering (Phân tầng)', ['80ml Nước cam hộp', '80ml Nước táo hộp', '10ml Syrup Monin Dâu'], 'Rót 10ml syrup Monin dâu xuống đáy cốc trước. Cho đá viên đầy ly rồi nhẹ nhàng rót nước cam và nước táo lên trên để tạo tầng màu đẹp mắt.', 'Hoa tươi')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Mocktail" data-search="sweet glow cam tao syrup monin phan tang" onclick="showDetail('Sweet Glow', 'Mocktail', 'Layering (Phân tầng)', ['80ml Nước cam hộp', '80ml Nước táo hộp', '10ml Syrup Monin Dâu'], 'Rót 10ml syrup Monin dâu xuống đáy cốc trước. Cho đá viên đầy ly rồi nhẹ nhàng rót nước cam và nước táo lên trên để tạo tầng màu đẹp mắt.', 'Hoa tươi')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-gold/20 text-train-gold border border-train-gold/30">Mocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Sweet Glow</h3>
         <p class="text-xs text-train-gold mb-2">Layering (Phân tầng)</p>
@@ -1171,14 +1209,14 @@
       </div>
 
       <!-- SHOTS -->
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="monkey brain vodka baileys siro dau vo cam chanh shot" onclick="showDetail('Monkey Brain', 'Shots', 'Layer', ['5ml Nước chanh', '15ml Smirnoff Vodka', '10ml Baileys', 'Siro dâu', 'Siro vỏ cam'], 'Rót chanh và Vodka vào ly shot. Rót từ từ Baileys vào để kết tủa thành hình não. Nhỏ thêm siro dâu.', 'Tạo hình vệt máu')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Shots" data-search="monkey brain vodka baileys siro dau vo cam chanh shot" onclick="showDetail('Monkey Brain', 'Shots', 'Layer', ['5ml Nước chanh', '15ml Smirnoff Vodka', '10ml Baileys', 'Siro dâu', 'Siro vỏ cam'], 'Rót chanh và Vodka vào ly shot. Rót từ từ Baileys vào để kết tủa thành hình não. Nhỏ thêm siro dâu.', 'Tạo hình vệt máu')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Shots</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Monkey Brain</h3>
         <p class="text-xs text-train-gold mb-2">Layer</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Chanh • Vodka • Baileys • Siro dâu • Siro vỏ cam</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Shots" data-search="b52 kahlua baileys cointreau shot" onclick="showDetail('B52', 'Shots', 'Layer', ['1/3 ly Kahlua', '1/3 ly Baileys', '1/3 ly Cointreau'], 'Rót lần lượt theo thứ tự Kahlua ở đáy, Baileys tầng giữa và Cointreau tầng trên cùng.', 'Đốt lửa tầng trên')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Shots" data-search="b52 kahlua baileys cointreau shot" onclick="showDetail('B52', 'Shots', 'Layer', ['1/3 ly Kahlua', '1/3 ly Baileys', '1/3 ly Cointreau'], 'Rót lần lượt theo thứ tự Kahlua ở đáy, Baileys tầng giữa và Cointreau tầng trên cùng.', 'Đốt lửa tầng trên')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Shots</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">B52</h3>
         <p class="text-xs text-train-gold mb-2">Layer</p>
@@ -1186,28 +1224,28 @@
       </div>
 
       <!-- Beer Upside Down -->
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer local hanoi quat chanh mat ong bia ha noi" onclick="showDetail('Beer Local Hanoi', 'Beer Upside Down', 'Build', ['3-4 quả Quất', '1/2 Chanh', '40ml Mật ong', 'Bia Hà Nội'], 'Lăn cốc qua muối ớt. Dầm quất, chanh với mật ong. Cho đá, nhét thêm lát chanh và úp ngược lon bia.', 'Viền muối ớt')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Beer" data-search="beer local hanoi quat chanh mat ong bia ha noi" onclick="showDetail('Beer Local Hanoi', 'Beer Upside Down', 'Build', ['3-4 quả Quất', '1/2 Chanh', '40ml Mật ong', 'Bia Hà Nội'], 'Lăn cốc qua muối ớt. Dầm quất, chanh với mật ong. Cho đá, nhét thêm lát chanh và úp ngược lon bia.', 'Viền muối ớt')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer Local Hanoi</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Quất • Chanh • Mật ong • Bia Hà Nội</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer green mountain siro tao chanh bia truc bach" onclick="showDetail('Beer Green Mountain', 'Beer Upside Down', 'Build', ['35ml Siro táo xanh', '1/2 quả Chanh', 'Bia Trúc Bạch'], 'Cho siro táo xanh và nước cốt chanh vào cốc đá. Thả vài lát táo mỏng và lá bạc hà, úp lon bia.', 'Lát táo mỏng')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Beer" data-search="beer green mountain siro tao chanh bia truc bach" onclick="showDetail('Beer Green Mountain', 'Beer Upside Down', 'Build', ['35ml Siro táo xanh', '1/2 quả Chanh', 'Bia Trúc Bạch'], 'Cho siro táo xanh và nước cốt chanh vào cốc đá. Thả vài lát táo mỏng và lá bạc hà, úp lon bia.', 'Lát táo mỏng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer Green Mountain</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Siro táo xanh • Chanh • Bia Trúc Bạch</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer yellowred sinh to dau siro dau bia corona" onclick="showDetail('Beer YellowRed', 'Beer Upside Down', 'Build', ['30ml Sinh tố dâu', '25ml Siro dâu', 'Bia Corona'], 'Cho sinh tố dâu và siro dâu vào cốc. Thêm đá, lát chanh vàng và úp chai Corona.', 'Lát cam vàng')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Beer" data-search="beer yellowred sinh to dau siro dau bia corona" onclick="showDetail('Beer YellowRed', 'Beer Upside Down', 'Build', ['30ml Sinh tố dâu', '25ml Siro dâu', 'Bia Corona'], 'Cho sinh tố dâu và siro dâu vào cốc. Thêm đá, lát chanh vàng và úp chai Corona.', 'Lát cam vàng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer YellowRed</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">Sinh tố dâu • Siro dâu • Bia Corona</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Beer" data-search="beer oceania siro vo cam chanh tequila bia strongbow" onclick="showDetail('Beer Oceania', 'Beer Upside Down', 'Build', ['35ml Siro vỏ cam', '1 quả Chanh', '40ml Tequila', 'Bia Strongbow'], 'Lăn cốc qua muối trắng. Cho siro vỏ cam, chanh và Tequila vào cốc đầy đá. Úp ngược lon Strongbow.', 'Viền muối trắng')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Beer" data-search="beer oceania siro vo cam chanh tequila bia strongbow" onclick="showDetail('Beer Oceania', 'Beer Upside Down', 'Build', ['35ml Siro vỏ cam', '1 quả Chanh', '40ml Tequila', 'Bia Strongbow'], 'Lăn cốc qua muối trắng. Cho siro vỏ cam, chanh và Tequila vào cốc đầy đá. Úp ngược lon Strongbow.', 'Viền muối trắng')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Beer Upside Down</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Beer Oceania</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
@@ -1215,35 +1253,35 @@
       </div>
 
       <!-- ALCOHOLIC -->
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Alcoholic" data-search="whiskey coke cola alcoholic" onclick="showDetail('Whiskey Coke', 'Alcoholic', 'Build', ['50ml Jimbean', 'Top up Coca-Cola'], 'Cho đá đầy ly Highball, rót 50ml Whiskey, top up Coca-Cola. Khuấy nhẹ 2-3 vòng bằng thìa bar.', 'Lát chanh vàng hoặc chanh xanh')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Alcoholic" data-search="whiskey coke cola alcoholic" onclick="showDetail('Whiskey Coke', 'Alcoholic', 'Build', ['50ml Jimbean', 'Top up Coca-Cola'], 'Cho đá đầy ly Highball, rót 50ml Whiskey, top up Coca-Cola. Khuấy nhẹ 2-3 vòng bằng thìa bar.', 'Lát chanh vàng hoặc chanh xanh')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-600/30 text-amber-300 border border-amber-500/40">Alcoholic</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Whiskey Coke</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">50ml Jimbean • Coca-Cola</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Alcoholic" data-search="rum coke cuba libre alcoholic" onclick="showDetail('Rum Coke', 'Alcoholic', 'Build', ['50ml Bacardi', 'Top up Coca-Cola', '15ml Nước chanh'], 'Cho đá đầy ly, vắt 15ml chanh tươi thả vỏ vào, rót 50ml Rum, top up Coca-Cola và khuấy nhẹ.', 'Lát chanh tươi')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Alcoholic" data-search="rum coke cuba libre alcoholic" onclick="showDetail('Rum Coke', 'Alcoholic', 'Build', ['50ml Bacardi', 'Top up Coca-Cola', '15ml Nước chanh'], 'Cho đá đầy ly, vắt 15ml chanh tươi thả vỏ vào, rót 50ml Rum, top up Coca-Cola và khuấy nhẹ.', 'Lát chanh tươi')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-600/30 text-amber-300 border border-amber-500/40">Alcoholic</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Rum Coke</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">50ml Bacardi • Coca-Cola • Chanh</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Alcoholic" data-search="jager bomb redbull alcoholic" onclick="showDetail('Jäger Bomb', 'Alcoholic', 'Drop Shot', ['40ml Jagermeister (ướp lạnh)', '1/2 lon Red Bull'], 'Rót Red Bull vào nửa ly cao. Rót 40ml Jäger vào ly shot riêng. Thả ly shot vào ly Red Bull để uống ngay.', 'Không')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Alcoholic" data-search="jager bomb redbull alcoholic" onclick="showDetail('Jäger Bomb', 'Alcoholic', 'Drop Shot', ['40ml Jagermeister (ướp lạnh)', '1/2 lon Red Bull'], 'Rót Red Bull vào nửa ly cao. Rót 40ml Jäger vào ly shot riêng. Thả ly shot vào ly Red Bull để uống ngay.', 'Không')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-600/30 text-amber-300 border border-amber-500/40">Alcoholic</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Jäger Bomb</h3>
         <p class="text-xs text-train-gold mb-2">Drop Shot</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">40ml Jägermeister • 1/2 lon Red Bull</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Alcoholic" data-search="gin tonic alcoholic" onclick="showDetail('Gin & Tonic', 'Alcoholic', 'Build', ['50ml Bombay (Gin)', 'Top up Nước Tonic'], 'Cho đá đầy ly, rót 50ml Gin, vắt nhẹ chanh. Rót Tonic nghiêng thành ly để giữ sủi bọt, khuấy nhẹ.', 'Lát chanh tươi / Hương thảo')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Alcoholic" data-search="gin tonic alcoholic" onclick="showDetail('Gin & Tonic', 'Alcoholic', 'Build', ['50ml Bombay (Gin)', 'Top up Nước Tonic'], 'Cho đá đầy ly, rót 50ml Gin, vắt nhẹ chanh. Rót Tonic nghiêng thành ly để giữ sủi bọt, khuấy nhẹ.', 'Lát chanh tươi / Hương thảo')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-600/30 text-amber-300 border border-amber-500/40">Alcoholic</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Gin & Tonic</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">50ml Bombay (Gin) • Nước Tonic</p>
       </div>
 
-      <div class="drink-card glass-card p-3.5 cursor-pointer" data-cat="Alcoholic" data-search="vodka redbull alcoholic" onclick="showDetail('Vodka Redbull', 'Alcoholic', 'Build', ['50ml Vodka', 'Top up Red Bull'], 'Cho đá đầy ly Highball, rót 50ml Vodka, top up Red Bull đến gần miệng ly. Khuấy nhẹ.', 'Lát chanh tươi')">
+      <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Alcoholic" data-search="vodka redbull alcoholic" onclick="showDetail('Vodka Redbull', 'Alcoholic', 'Build', ['50ml Vodka', 'Top up Red Bull'], 'Cho đá đầy ly Highball, rót 50ml Vodka, top up Red Bull đến gần miệng ly. Khuấy nhẹ.', 'Lát chanh tươi')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-600/30 text-amber-300 border border-amber-500/40">Alcoholic</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Vodka Redbull</h3>
         <p class="text-xs text-train-gold mb-2">Build</p>
@@ -1253,167 +1291,187 @@
     </div>
   </main>
 
-
   <!-- =======================================================
-       MODAL CHI TIẾT MODERN DARK GLASS + HIỆU ỨNG GIÁNG SINH
+       MODAL CHI TIẾT ĐỒNG BỘ 100% GIẤY KEM NGÀ CỔ ĐIỂN (#F5EAD6 / #9B141E / #1F1113)
        ======================================================= -->
   <div id="sheet-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSheet()"></div>
-  <div id="recipe-sheet" class="modern-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[92vh] overflow-y-auto no-scrollbar">
-    
-    <!-- Lớp Bokeh ánh nến vàng ấm bay lơ lửng trong Modal -->
-    <div id="modal-bokeh-layer" aria-hidden="true"></div>
+  <div id="recipe-sheet" class="vintage-order-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[92vh] overflow-y-auto no-scrollbar">
 
-    <!-- Header bảng công thức có trang trí Giáng Sinh & dây đèn LED -->
-    <div class="relative pt-3 px-5 pb-4 border-b border-[#F3CB69]/25 bg-gradient-to-b from-[#3A1117]/85 to-transparent rounded-t-[28px] overflow-hidden z-10">
-      <svg class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-80 z-10" viewBox="0 0 110 70" fill="none">
-        <path d="M110,4 Q80,6 56,22 M110,12 Q84,18 66,34 M96,0 Q86,20 82,42" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M102,6 L94,14 M92,8 L84,18 M82,12 L74,22 M72,16 L64,26 M98,16 L90,26 M88,20 L80,30 M78,25 L70,35" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="88" cy="14" r="3.5" fill="#E52932"/>
-        <circle cx="96" cy="22" r="3" fill="#F3CB69"/>
-        <circle cx="78" cy="18" r="2.8" fill="#E52932"/>
-      </svg>
-
-      <div class="xmas-lights-bar" aria-hidden="true">
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-      </div>
+    <!-- Header giấy kem ngà cổ điển đồng bộ hoàn toàn với thân phiếu -->
+    <div class="sheet-ticket-header relative pt-3 px-5 pb-4 rounded-t-[24px] overflow-hidden z-10">
 
       <div class="flex justify-center mb-3 relative z-20">
-        <div class="w-12 h-1.5 bg-white/35 rounded-full"></div>
+        <div class="w-12 h-1.5 bg-[#9B141E]/30 rounded-full"></div>
       </div>
 
-      <div class="flex items-start justify-between gap-3 relative z-20">
+      <div class="flex items-center justify-between gap-3 relative z-20">
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 mb-1.5">
-            <span id="sheet-category" class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-train-red text-white shadow">Cocktail</span>
-            <span class="text-[11px] font-semibold text-[#F3CB69] bg-black/45 px-2.5 py-0.5 rounded-full border border-[#F3CB69]/30">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="sheet-category" class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#9B141E] text-[#F5EAD6] shadow-sm">Cocktail</span>
+            <span class="text-[11px] font-extrabold text-[#9B141E] bg-[#EAD8B8]/85 px-2.5 py-0.5 rounded border border-[#9B141E]/35">
               ⚡ <span id="sheet-method">Shake</span>
             </span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <h2 id="sheet-title" class="truncate">--</h2>
-          </div>
+          <h2 id="sheet-title" class="truncate">--</h2>
         </div>
 
         <div class="flex items-center gap-2.5 shrink-0">
-          <!-- Con dấu sáp vàng Gold-Foil THE TRAIN 1881 -->
-          <div class="xmas-stamp-glow w-14 h-14 flex items-center justify-center relative select-none shrink-0" aria-label="The Train 1881 Christmas Seal">
-            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+          <!-- Tem thư đoàn tàu răng cưa đỏ - vàng -->
+          <div class="w-14 h-12 flex items-center justify-center relative select-none shrink-0 -rotate-3 drop-shadow-[0_2px_4px_rgba(31,17,19,0.28)]" aria-label="The Train 1881 Postage Stamp">
+            <svg viewBox="0 0 88 74" class="w-full h-full overflow-visible">
               <defs>
-                <linearGradient id="sealGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFF5D6"/>
-                  <stop offset="45%" stop-color="#F3CB69"/>
-                  <stop offset="100%" stop-color="#B77E22"/>
-                </linearGradient>
-                <radialGradient id="sealWineGrad" cx="40%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#6B101A"/>
-                  <stop offset="70%" stop-color="#33080D"/>
-                  <stop offset="100%" stop-color="#190407"/>
-                </radialGradient>
-                <path id="sealTopArc" d="M 18,50 A 32,32 0 1,1 82,50" />
-                <path id="sealBottomArc" d="M 18,54 A 32,32 0 0,0 82,54" />
+                <!-- Răng cưa tem thư 4 cạnh -->
+                <mask id="postageStampMask">
+                  <rect x="2" y="2" width="84" height="70" rx="2" fill="white"/>
+                  <!-- Cạnh trên -->
+                  <circle cx="10" cy="2" r="2.6" fill="black"/><circle cx="20" cy="2" r="2.6" fill="black"/>
+                  <circle cx="30" cy="2" r="2.6" fill="black"/><circle cx="40" cy="2" r="2.6" fill="black"/>
+                  <circle cx="50" cy="2" r="2.6" fill="black"/><circle cx="60" cy="2" r="2.6" fill="black"/>
+                  <circle cx="70" cy="2" r="2.6" fill="black"/><circle cx="78" cy="2" r="2.6" fill="black"/>
+                  <!-- Cạnh dưới -->
+                  <circle cx="10" cy="72" r="2.6" fill="black"/><circle cx="20" cy="72" r="2.6" fill="black"/>
+                  <circle cx="30" cy="72" r="2.6" fill="black"/><circle cx="40" cy="72" r="2.6" fill="black"/>
+                  <circle cx="50" cy="72" r="2.6" fill="black"/><circle cx="60" cy="72" r="2.6" fill="black"/>
+                  <circle cx="70" cy="72" r="2.6" fill="black"/><circle cx="78" cy="72" r="2.6" fill="black"/>
+                  <!-- Cạnh trái -->
+                  <circle cx="2" cy="12" r="2.6" fill="black"/><circle cx="2" cy="22" r="2.6" fill="black"/>
+                  <circle cx="2" cy="32" r="2.6" fill="black"/><circle cx="2" cy="42" r="2.6" fill="black"/>
+                  <circle cx="2" cy="52" r="2.6" fill="black"/><circle cx="2" cy="62" r="2.6" fill="black"/>
+                  <!-- Cạnh phải -->
+                  <circle cx="86" cy="12" r="2.6" fill="black"/><circle cx="86" cy="22" r="2.6" fill="black"/>
+                  <circle cx="86" cy="32" r="2.6" fill="black"/><circle cx="86" cy="42" r="2.6" fill="black"/>
+                  <circle cx="86" cy="52" r="2.6" fill="black"/><circle cx="86" cy="62" r="2.6" fill="black"/>
+                </mask>
+                <clipPath id="stampInnerClip">
+                  <rect x="9" y="9" width="70" height="56" rx="1"/>
+                </clipPath>
               </defs>
-              <!-- Viền răng cưa / sáp niêm phong -->
-              <circle cx="50" cy="50" r="46" fill="url(#sealWineGrad)" stroke="url(#sealGoldGrad)" stroke-width="2.6"/>
-              <circle cx="50" cy="50" r="41" fill="none" stroke="url(#sealGoldGrad)" stroke-width="0.9" opacity="0.75"/>
-              <circle cx="50" cy="50" r="23" fill="none" stroke="url(#sealGoldGrad)" stroke-width="0.8" opacity="0.55"/>
-              <!-- Chữ cong viền trên & dưới -->
-              <text fill="url(#sealGoldGrad)" font-size="8.2" font-weight="800" letter-spacing="2.2" font-family="Plus Jakarta Sans, sans-serif">
-                <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">THE TRAIN</textPath>
-              </text>
-              <text fill="url(#sealGoldGrad)" font-size="7.6" font-weight="700" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">
-                <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">CHRISTMAS</textPath>
-              </text>
-              <!-- Ngôi sao & cây thông vector tinh xảo ở tâm -->
-              <polygon points="50,31 51.6,34.8 55.6,35 52.5,37.6 53.5,41.5 50,39.3 46.5,41.5 47.5,37.6 44.4,35 48.4,34.8" fill="url(#sealGoldGrad)"/>
-              <text x="50" y="57.5" text-anchor="middle" fill="url(#sealGoldGrad)" font-size="16" font-weight="700" font-family="Playfair Display, serif" letter-spacing="1">1881</text>
-              <!-- Chấm sao 2 bên -->
-              <circle cx="17" cy="50" r="1.5" fill="url(#sealGoldGrad)"/>
-              <circle cx="83" cy="50" r="1.5" fill="url(#sealGoldGrad)"/>
+
+              <!-- Viền tem đỏ răng cưa -->
+              <rect x="2" y="2" width="84" height="70" fill="#D93025" mask="url(#postageStampMask)"/>
+
+              <!-- Khung nền vàng bên trong tem -->
+              <g clip-path="url(#stampInnerClip)">
+                <rect x="9" y="9" width="70" height="56" fill="#F6B91E"/>
+                <!-- Đám mây cam nhạt trang trí nền -->
+                <circle cx="22" cy="16" r="10" fill="#E89A17" opacity="0.55"/>
+                <circle cx="34" cy="14" r="8" fill="#E89A17" opacity="0.55"/>
+                <circle cx="64" cy="28" r="9" fill="#E89A17" opacity="0.6"/>
+                <circle cx="72" cy="32" r="7" fill="#E89A17" opacity="0.6"/>
+
+                <!-- Đường ray & bóng đổ dưới chân tàu -->
+                <polygon points="9,58 46,56 79,50 79,65 9,65" fill="#1F242D"/>
+                <polygon points="44,57 79,50 79,65 42,65" fill="#E09419"/>
+
+                <!-- Thân tàu kéo dài sang phải -->
+                <polygon points="43,23 79,34 79,52 43,58" fill="#E5E9F0" stroke="#1E293B" stroke-width="1.4" stroke-linejoin="round"/>
+                <!-- Sọc cam + xanh dọc thân toa -->
+                <polygon points="43,43 79,45 79,48 43,47" fill="#F59E0B"/>
+                <polygon points="43,47 79,48 79,52 43,53" fill="#1D4ED8"/>
+                <!-- Cửa sổ xanh dương dọc thân tàu -->
+                <polygon points="50,31 61,34 61,42 50,40" fill="#22A7F0" stroke="#1E293B" stroke-width="1.1"/>
+                <polygon points="66,35 76,38 76,44 66,42" fill="#22A7F0" stroke="#1E293B" stroke-width="1.1"/>
+                <!-- Cửa lên xuống màu xám -->
+                <polygon points="62,34 65,35 65,51 62,51" fill="#475569" stroke="#1E293B" stroke-width="1"/>
+                <!-- Bánh xe bên hông -->
+                <circle cx="48" cy="56" r="2.2" fill="#CBD5E1" stroke="#1E293B" stroke-width="1"/>
+                <circle cx="53" cy="55" r="2.2" fill="#CBD5E1" stroke="#1E293B" stroke-width="1"/>
+                <circle cx="58" cy="54" r="2" fill="#CBD5E1" stroke="#1E293B" stroke-width="1"/>
+
+                <!-- Đầu tàu chính diện -->
+                <path d="M 18,22 Q 31,18 43,22 L 45,54 L 16,54 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Đèn pha trên nóc đầu tàu -->
+                <rect x="27.5" y="17.5" width="6" height="5.5" rx="1" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.2"/>
+                <circle cx="30.5" cy="20.2" r="1.7" fill="#F59E0B"/>
+                <circle cx="23" cy="21" r="1.4" fill="#F59E0B" stroke="#1E293B" stroke-width="0.9"/>
+                <circle cx="38" cy="21" r="1.4" fill="#F59E0B" stroke="#1E293B" stroke-width="0.9"/>
+
+                <!-- 2 kính lái phía trước màu xanh dương -->
+                <rect x="20" y="25" width="9" height="7.5" rx="1.5" fill="#22A7F0" stroke="#1E293B" stroke-width="1.3"/>
+                <rect x="32" y="25" width="9" height="7.5" rx="1.5" fill="#22A7F0" stroke="#1E293B" stroke-width="1.3"/>
+
+                <!-- Dải đỏ mũi đầu tàu -->
+                <polygon points="17.2,36 43.8,36 44.5,45 16.5,45" fill="#B91C1C" stroke="#1E293B" stroke-width="1.3"/>
+                <!-- Đèn vàng 2 bên + biển số giữa -->
+                <circle cx="21" cy="40.5" r="1.5" fill="#FBBF24" stroke="#1E293B" stroke-width="0.9"/>
+                <circle cx="40" cy="40.5" r="1.5" fill="#FBBF24" stroke="#1E293B" stroke-width="0.9"/>
+                <rect x="27" y="39.5" width="7" height="2.6" rx="0.6" fill="#F59E0B" stroke="#1E293B" stroke-width="0.9"/>
+
+                <!-- Dải vàng ngăn cách -->
+                <polygon points="16.5,45 44.5,45 44.8,47.8 16.2,47.8" fill="#F59E0B" stroke="#1E293B" stroke-width="1"/>
+
+                <!-- Cản trước màu xanh đậm -->
+                <polygon points="16.2,47.8 44.8,47.8 43.5,58.5 17.5,58.5" fill="#1E40AF" stroke="#1E293B" stroke-width="1.4" stroke-linejoin="round"/>
+                <rect x="27" y="51" width="7" height="3.8" rx="0.7" fill="#F59E0B" stroke="#1E293B" stroke-width="1"/>
+
+                <!-- Viền khung đen mảnh bao quanh ruột tem -->
+                <rect x="9" y="9" width="70" height="56" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+              </g>
             </svg>
           </div>
-
-          <button type="button" onclick="closeSheet()" class="w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white/90 flex items-center justify-center hover:bg-train-red transition-colors">
+          <button type="button" onclick="closeSheet()" class="w-9 h-9 rounded-full bg-[#EAD8B8] border border-[#9B141E]/40 text-[#9B141E] font-extrabold flex items-center justify-center hover:bg-[#9B141E] hover:text-[#F5EAD6] transition-colors">
             ✕
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Nội dung chính trong Sheet -->
-    <div class="p-5 pt-3.5 space-y-5 relative z-10">
+    <!-- Thân phiếu nền giấy kem ngà ấm (#F5EAD6) đồng bộ thẻ vé -->
+    <div class="p-5 pt-4 space-y-5 relative z-10">
 
-      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/[0.06] border border-[#F3CB69]/20">
+      <!-- Thanh công cụ: Chọn số ly (x1 x2 x3) + Ảnh thu nhỏ ly thành phẩm -->
+      <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#EAD8B8]/75 border border-[#9B141E]/35 shadow-inner">
         <div class="flex items-center gap-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-white/60 mr-0.5">Ly:</span>
-          <button onclick="requestMultiplier(1)" data-mult="1" class="mult-btn active px-2.5 py-1 rounded-lg text-xs font-bold">x1</button>
-          <button onclick="requestMultiplier(2)" data-mult="2" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-bold">x2</button>
-          <button onclick="requestMultiplier(3)" data-mult="3" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-bold">x3</button>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9B141E] mr-1">Số ly:</span>
+          <button type="button" onclick="applyMultiplier(1)" data-mult="1" class="mult-btn active px-3.5 py-1.5 rounded-lg text-xs font-extrabold">x1</button>
+          <button type="button" onclick="applyMultiplier(2)" data-mult="2" class="mult-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold">x2</button>
+          <button type="button" onclick="applyMultiplier(3)" data-mult="3" class="mult-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold">x3</button>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <button onclick="openDrinkPhotoModal()" class="px-2.5 py-1 rounded-lg bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 border border-[#F3CB69]/45 text-[11px] font-bold text-[#F3CB69] transition-all">📷 Xem cốc</button>
-          <button onclick="startBarTimer(15)" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white/85 transition-all">⏱ 15s</button>
-          <button onclick="startBarTimer(20)" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white/85 transition-all">⏱ 20s</button>
-          <span id="timer-display" class="hidden px-2 py-1 rounded-lg bg-train-red/30 border border-train-red text-xs font-mono font-bold text-white animate-pulse">00:15</span>
-        </div>
+        <!-- Thumbnail cốc thành phẩm trực quan (chạm để phóng to) -->
+        <button type="button" onclick="openDrinkPhotoModal()" class="flex items-center gap-2 pl-2 pr-1.5 py-1 rounded-lg bg-[#FAF2E3] hover:bg-white border border-[#9B141E]/45 shadow-sm transition-all active:scale-95">
+          <div class="text-right">
+            <span class="block text-[9px] font-extrabold uppercase tracking-wider text-[#9B141E]">Ly mẫu</span>
+            <span class="block text-[10px] font-bold text-[#1F1113]/75">Phóng to ↗</span>
+          </div>
+          <img id="sheet-thumb-img" src="bird.jpg" alt="Ly mẫu" class="w-10 h-10 rounded object-cover border border-[#9B141E]/40 bg-black/10 shrink-0">
+        </button>
       </div>
 
+      <!-- Định lượng nguyên liệu -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">Định lượng nguyên liệu</h3>
-            <span id="active-mult-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3CB69] text-[#1A0709]">Đang nhân x2</span>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#9B141E]">Định lượng nguyên liệu</h3>
+            <span id="active-mult-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#9B141E] text-[#F5EAD6]">Đang nhân x2</span>
           </div>
-          <span class="text-[11px] text-white/60">Chạm ô để tick • Bấm <span class="text-[#F3CB69] font-semibold">Xem chai</span></span>
+          <span class="text-[11px] font-semibold text-[#1F1113]/70">Chạm ô để tick • <span class="text-[#9B141E] font-bold">Xem chai</span></span>
         </div>
         <div id="sheet-ingredients" class="grid grid-cols-1 gap-2"></div>
       </div>
 
+      <!-- Các bước pha chế -->
       <div>
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">Các bước pha chế</h3>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#9B141E] mb-2.5">Các bước pha chế</h3>
         <div id="sheet-steps" class="space-y-2"></div>
       </div>
 
-      <div id="sheet-garnish-box" class="garnish-xmas-box flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#8B1115]/45 to-transparent border border-[#E52932]/45">
+      <!-- Trang trí (Garnish) -->
+      <div id="sheet-garnish-box" class="garnish-xmas-box flex items-center justify-between p-3 rounded-xl">
         <div>
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-white/60">Trang trí (Garnish)</span>
-          <p id="sheet-garnish" class="text-sm text-[#F3CB69] font-bold mt-0.5"></p>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#9B141E]">Trang trí (Garnish)</span>
+          <p id="sheet-garnish" class="text-sm text-[#1F1113] font-extrabold mt-0.5"></p>
         </div>
         <span class="tree-wobble text-2xl">🎄</span>
       </div>
 
+      <!-- Nút thao tác dưới cùng -->
       <div class="grid grid-cols-3 gap-2.5 pt-1 pb-2">
-        <button onclick="closeSheet()" class="col-span-1 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-bold text-white/90 transition-all">
+        <button type="button" onclick="closeSheet()" class="col-span-1 py-3 rounded-xl bg-[#EAD8B8] hover:bg-[#DFC9A3] border border-[#9B141E]/40 text-sm font-extrabold text-[#1F1113] transition-all">
           Quay lại
         </button>
-        <button onclick="completeDrink()" class="col-span-2 py-3 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-train-red/30 active:scale-[0.98] transition-all">
+        <button type="button" onclick="completeDrink()" class="col-span-2 py-3 rounded-xl bg-gradient-to-r from-[#9B141E] to-[#740C14] text-sm font-extrabold uppercase tracking-wider text-[#F5EAD6] shadow-lg shadow-[#9B141E]/30 active:scale-[0.98] transition-all">
           ✓ Hoàn thành món
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- POPUP XÁC NHẬN NHÂN ĐỊNH LƯỢNG (x2 / x3) -->
-  <div id="mult-confirm-modal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden" onclick="closeMultConfirm()">
-    <div class="bg-[#280D11] border border-[#F3CB69]/50 rounded-2xl p-5 w-full max-w-xs shadow-2xl text-center" onclick="event.stopPropagation()">
-      <div class="w-12 h-12 rounded-full bg-[#F3CB69]/15 border border-[#F3CB69]/40 text-[#F3CB69] text-xl font-extrabold flex items-center justify-center mx-auto mb-3">
-        ⚠️
-      </div>
-      <h4 class="font-bold text-base text-[#F7EFE1]">Xác nhận nhân định lượng?</h4>
-      <p id="mult-confirm-text" class="text-xs text-[#F7EFE1]/80 leading-relaxed mt-2">
-        Toàn bộ định lượng nguyên liệu sẽ được nhân lên <strong class="text-[#F3CB69]">x2 lần</strong> để pha cùng lúc 2 ly.
-      </p>
-      <div class="grid grid-cols-2 gap-2.5 mt-5">
-        <button type="button" onclick="closeMultConfirm()" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white/90 transition-all">
-          Hủy bỏ
-        </button>
-        <button type="button" onclick="confirmMultiplier()" class="py-2.5 rounded-xl bg-gradient-to-r from-[#F3CB69] to-[#D49B2A] text-xs font-extrabold text-[#1A0709] shadow-lg shadow-[#F3CB69]/25 active:scale-95 transition-all">
-          Xác nhận nhân
         </button>
       </div>
     </div>
@@ -1421,36 +1479,34 @@
 
   <!-- POPUP XEM ẢNH CHAI RƯỢU/NGUYÊN LIỆU KHI CLICK -->
   <div id="ingredient-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden" onclick="closeIngredientModal()">
-    <div class="bg-[#280D11] border border-[#F3CB69]/45 rounded-2xl p-4 w-full max-w-xs shadow-2xl relative text-center" onclick="event.stopPropagation()">
-      <button onclick="closeIngredientModal()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/10 text-white/80 hover:bg-train-red text-sm font-bold flex items-center justify-center">&times;</button>
-      <span class="text-[10px] font-bold uppercase tracking-widest text-[#F3CB69]">Nhận diện chai rượu</span>
-      <h4 id="ing-modal-title" class="font-bold text-base text-[#F7EFE1] mt-0.5 mb-3 pr-4 truncate">Tên nguyên liệu</h4>
-      <div class="w-full h-72 bg-white rounded-xl overflow-hidden flex items-center justify-center p-2 shadow-inner">
+    <div class="bg-[#F5EAD6] border-2 border-[#9B141E] rounded-2xl p-4 w-full max-w-xs shadow-2xl relative text-center" onclick="event.stopPropagation()">
+      <button onclick="closeIngredientModal()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#9B141E] text-[#F5EAD6] text-sm font-bold flex items-center justify-center">&times;</button>
+      <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#9B141E]">Nhận diện chai rượu</span>
+      <h4 id="ing-modal-title" class="font-bold text-base text-[#1F1113] mt-0.5 mb-3 pr-4 truncate">Tên nguyên liệu</h4>
+      <div class="w-full h-72 bg-white rounded-xl overflow-hidden flex items-center justify-center p-2 border border-[#9B141E]/25 shadow-inner">
         <img id="ing-modal-img" src="" alt="Ảnh chai rượu" loading="lazy" decoding="async" class="w-full h-full object-contain">
       </div>
-      <p class="text-[11px] text-white/60 mt-2.5">Chạm ra ngoài để quay lại công thức</p>
+      <p class="text-[11px] font-semibold text-[#1F1113]/70 mt-2.5">Chạm ra ngoài để quay lại phiếu</p>
     </div>
   </div>
 
   <!-- POPUP XEM TRỌN VẸN ẢNH CỐC RƯỢU THÀNH PHẨM -->
   <div id="drink-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden" onclick="closeDrinkPhotoModal()">
-    <div class="bg-[#280D11] border border-[#F3CB69]/45 rounded-2xl p-4 w-full max-w-sm shadow-2xl relative text-center" onclick="event.stopPropagation()">
-      <button onclick="closeDrinkPhotoModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 text-white/80 hover:bg-train-red text-sm font-bold flex items-center justify-center">&times;</button>
-      <span class="text-[10px] font-bold uppercase tracking-widest text-[#F3CB69]">Ly thành phẩm chuẩn</span>
-      <h4 id="drink-modal-title" class="font-script text-2xl gold-foil-title mt-0.5 mb-3 pr-4 truncate">Tên món</h4>
-      <div class="w-full aspect-[4/5] bg-black/40 rounded-xl overflow-hidden flex items-center justify-center border border-white/15 p-1.5">
+    <div class="bg-[#F5EAD6] border-2 border-[#9B141E] rounded-2xl p-4 w-full max-w-sm shadow-2xl relative text-center" onclick="event.stopPropagation()">
+      <button onclick="closeDrinkPhotoModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#9B141E] text-[#F5EAD6] text-sm font-bold flex items-center justify-center">&times;</button>
+      <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#9B141E]">Ly thành phẩm chuẩn</span>
+      <h4 id="drink-modal-title" class="font-script text-2xl ticket-gold-name mt-0.5 mb-3 pr-4 truncate">Tên món</h4>
+      <div class="w-full aspect-[4/5] bg-black/90 rounded-xl overflow-hidden flex items-center justify-center border border-[#9B141E]/35 p-1.5">
         <img id="drink-modal-img" src="" alt="Ảnh cốc rượu thành phẩm" class="w-full h-full object-contain rounded-lg">
       </div>
-      <p class="text-[11px] text-white/60 mt-2.5">Chạm ra ngoài để quay lại công thức</p>
+      <p class="text-[11px] font-semibold text-[#1F1113]/70 mt-2.5">Chạm ra ngoài để quay lại phiếu</p>
     </div>
   </div>
 
   <script>
     let activeCategory = 'All';
     let currentMultiplier = 1;
-    let pendingMultiplier = 1;
     let currentRecipeData = null;
-    let timerInterval = null;
 
     const ingredientImages = {
       'vang nổ': 'vangno1881.jpg',
@@ -1551,7 +1607,6 @@
       'Vodka Redbull': 'vodka redbull.jpg'
     };
 
-    /* Cập nhật quỹ đạo chạy của đoàn tàu ngay trên viền Header & chia đều khoảng cách các toa */
     function updateScreenTrainPath() {
       const loco = document.getElementById('train-locomotive');
       const car2 = document.getElementById('train-car-2');
@@ -1597,7 +1652,6 @@
       }
     }
 
-    /* Tự động thả hạt khói bốc ra trực tiếp từ ống khói đầu tàu và bay ngược về phía sau */
     function startTrainSmokeEmitter() {
       let prevX = null;
       let prevY = null;
@@ -1653,7 +1707,6 @@
       }, 160);
     }
 
-    /* Tương tác khi chạm vào đoàn tàu: lóe sáng đèn pha, rung nhẹ và bung pháo hoa Giáng Sinh */
     function triggerTrainInteraction(e) {
       if (e) e.stopPropagation();
       const cars = document.querySelectorAll('.train-car-unit');
@@ -1665,26 +1718,8 @@
       });
     }
 
-    /* Khởi tạo bokeh ánh nến Modal + shimmer thẻ */
     function initChristmasEffects() {
-      const bokehLayer = document.getElementById('modal-bokeh-layer');
-      if (bokehLayer) {
-        for (let i = 0; i < 18; i++) {
-          const ember = document.createElement('span');
-          ember.className = 'modal-ember';
-          const size = (4 + Math.random() * 7).toFixed(1);
-          ember.style.width = size + 'px';
-          ember.style.height = size + 'px';
-          ember.style.left = (Math.random() * 100) + '%';
-          ember.style.setProperty('--ember-opacity', (0.3 + Math.random() * 0.45).toFixed(2));
-          ember.style.setProperty('--ember-drift', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
-          ember.style.animationDuration = (5 + Math.random() * 6).toFixed(1) + 's';
-          ember.style.animationDelay = (-Math.random() * 10).toFixed(1) + 's';
-          bokehLayer.appendChild(ember);
-        }
-      }
-
-      document.querySelectorAll('.glass-card').forEach((card, idx) => {
+      document.querySelectorAll('.railway-ticket-card').forEach((card, idx) => {
         const shimmer = document.createElement('div');
         shimmer.className = 'card-shimmer';
         shimmer.style.animationDelay = (idx * 0.35) + 's';
@@ -1692,45 +1727,60 @@
       });
     }
 
+    /* NÂNG CẤP TOÀN BỘ THẺ THÀNH VÉ TÀU HỎA 1881 - GIẤY KEM NGÀ + TÊN MÓN VÀNG KIM + FULL BARCODE */
     function upgradeCardsUI() {
       const cards = document.querySelectorAll('.drink-card');
-      cards.forEach(card => {
+      cards.forEach((card, index) => {
         const titleEl = card.querySelector('h3');
         const methodEl = card.querySelector('p.text-xs');
-        const descEl = card.querySelector('p.text-\\[11px\\]');
         const badgeEl = card.querySelector('span.uppercase');
         if (!titleEl) return;
 
         const name = titleEl.innerText.trim();
         const method = methodEl ? methodEl.innerText.trim() : '';
-        const desc = descEl ? descEl.innerText.trim() : '';
         const badgeText = badgeEl ? badgeEl.innerText.trim() : 'Drink';
-        const imgSrc = drinkImages[name] || 'bird.jpg';
+        const ticketNo = String(index + 1).padStart(2, '0');
 
-        let badgeClass = 'bg-[#FF3B42]/20 text-[#FF8589] border-[#FF5259]/45';
+        let badgeClass = 'bg-[#9B141E] text-[#F5EAD6] border-[#9B141E]';
+        let classLabel = 'CLASS A';
         if (badgeText.toLowerCase().includes('mocktail')) {
-          badgeClass = 'bg-[#F3CB69]/20 text-[#FBE094] border-[#F3CB69]/45';
-        } else if (badgeText.toLowerCase().includes('shot') || badgeText.toLowerCase().includes('beer')) {
-          badgeClass = 'bg-purple-500/25 text-purple-200 border-purple-400/45';
+          badgeClass = 'bg-[#14532D] text-[#F5EAD6] border-[#14532D]';
+          classLabel = 'NOEL EXP';
+        } else if (badgeText.toLowerCase().includes('shot')) {
+          badgeClass = 'bg-[#581C87] text-[#F5EAD6] border-[#581C87]';
+          classLabel = 'EXPRESS';
+        } else if (badgeText.toLowerCase().includes('beer')) {
+          badgeClass = 'bg-[#92400E] text-[#F5EAD6] border-[#92400E]';
+          classLabel = 'UPSIDE';
         } else if (badgeText.toLowerCase().includes('alcoholic')) {
-          badgeClass = 'bg-amber-500/25 text-amber-200 border-amber-400/45';
+          badgeClass = 'bg-[#1F1113] text-[#F5EAD6] border-[#1F1113]';
+          classLabel = 'SPIRIT';
         }
 
+        const shortBadge = badgeText.toLowerCase().includes('beer') ? 'BEER' : badgeText;
+
         card.innerHTML = `
-          <div class="flex items-center gap-3.5 relative z-10">
-            <div class="w-16 h-20 rounded-xl overflow-hidden bg-black/40 border border-[#F3CB69]/40 shadow-md shrink-0 relative">
-              <img src="${imgSrc}" alt="${name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='bird.jpg';" class="w-full h-full object-cover">
+          <span class="ticket-punch-l" aria-hidden="true"></span>
+          <span class="ticket-punch-r" aria-hidden="true"></span>
+
+          <div class="flex flex-col justify-between h-full relative z-10">
+            <div>
+              <div class="flex items-center justify-between gap-1 border-b border-[#9B141E]/35 pb-1 mb-1.5">
+                <span class="text-[7.5px] font-extrabold tracking-[0.12em] text-[#9B141E] uppercase truncate">1881 RAILWAY</span>
+                <span class="text-[7.5px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-[3px] border shrink-0 ${badgeClass}">${shortBadge}</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-1">
+                <span class="font-['Oswald'] text-[9px] font-bold tracking-widest text-[#9B141E]">NO.${ticketNo}</span>
+                <span class="text-[7.5px] font-bold tracking-wider text-[#1F1113]/65 uppercase">${classLabel}</span>
+              </div>
+
+              <h3 class="font-serif font-bold text-[15px] sm:text-[16px] ticket-gold-name leading-tight mt-0.5">${name}</h3>
+              <p class="text-[10px] font-bold text-[#9B141E] mt-1 truncate">⚡ ${method}</p>
             </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2 mb-1 pr-3">
-                <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${badgeClass}">${badgeText}</span>
-                <span class="text-[11px] font-semibold text-[#F8D872] truncate">${method}</span>
-              </div>
-              <h3 class="font-serif font-bold text-[17.5px] gold-foil-title leading-snug truncate">${name}</h3>
-              <div class="flex items-center justify-between gap-2 border-t border-[#F3CB69]/25 pt-1.5 mt-1.5">
-                <p class="text-[11px] text-[#F7EFE1]/80 truncate">${desc}</p>
-                <span class="shrink-0 text-[10px] font-bold text-[#F3CB69]">Công thức ›</span>
-              </div>
+
+            <div class="ticket-stub-divider">
+              <div class="ticket-barcode-full" aria-hidden="true"></div>
             </div>
           </div>
         `;
@@ -1747,29 +1797,6 @@
         }
         return `${v1}${unit}`;
       });
-    }
-
-    function requestMultiplier(mult) {
-      if (mult === currentMultiplier) return;
-      if (mult === 1) {
-        applyMultiplier(1);
-        return;
-      }
-      pendingMultiplier = mult;
-      const drinkName = currentRecipeData ? currentRecipeData.name : 'món này';
-      document.getElementById('mult-confirm-text').innerHTML = `
-        Toàn bộ định lượng nguyên liệu của <strong class="text-[#F7EFE1]">${drinkName}</strong> sẽ được nhân lên <strong class="text-[#F3CB69]">x${mult} lần</strong> để pha cùng lúc ${mult} ly.
-      `;
-      document.getElementById('mult-confirm-modal').classList.remove('hidden');
-    }
-
-    function closeMultConfirm() {
-      document.getElementById('mult-confirm-modal').classList.add('hidden');
-    }
-
-    function confirmMultiplier() {
-      applyMultiplier(pendingMultiplier);
-      closeMultConfirm();
     }
 
     function applyMultiplier(mult) {
@@ -1858,25 +1885,21 @@
         const row = document.createElement('div');
         row.className = 'ing-row flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer select-none';
 
-        const shimmer = document.createElement('div');
-        shimmer.className = 'card-shimmer';
-        row.appendChild(shimmer);
-
         const left = document.createElement('div');
         left.className = 'flex items-center gap-3 min-w-0 flex-1 relative z-10';
         left.innerHTML = `
-          <span class="check-box w-5 h-5 rounded-md border border-white/25 bg-black/30 flex items-center justify-center text-xs text-transparent transition-all shrink-0">✓</span>
-          <span class="ing-label text-[13.5px] font-semibold ${currentMultiplier > 1 ? 'text-[#F3CB69]' : 'text-[#F7EFE1]'} leading-snug">${scaledText}</span>
+          <span class="check-box w-5 h-5 rounded-md border-2 border-[#9B141E]/45 bg-[#FAF2E3] flex items-center justify-center text-xs font-extrabold text-transparent transition-all shrink-0">✓</span>
+          <span class="ing-label text-[13.5px] font-bold ${currentMultiplier > 1 ? 'text-[#9B141E]' : 'text-[#1F1113]'} leading-snug">${scaledText}</span>
         `;
 
         row.onclick = () => {
           row.classList.toggle('checked');
           const cb = row.querySelector('.check-box');
           if (row.classList.contains('checked')) {
-            cb.classList.add('bg-emerald-500', 'border-emerald-400', 'text-black');
+            cb.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
             cb.classList.remove('text-transparent');
           } else {
-            cb.classList.remove('bg-emerald-500', 'border-emerald-400', 'text-black');
+            cb.classList.remove('bg-emerald-600', 'border-emerald-600', 'text-white');
             cb.classList.add('text-transparent');
           }
         };
@@ -1886,7 +1909,7 @@
         if (imgUrl) {
           const bottleBtn = document.createElement('button');
           bottleBtn.type = 'button';
-          bottleBtn.className = 'relative z-10 shrink-0 px-2.5 py-1 rounded-lg bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 border border-[#F3CB69]/45 text-[#F3CB69] text-[11px] font-bold transition-all';
+          bottleBtn.className = 'relative z-10 shrink-0 px-2.5 py-1 rounded-lg bg-[#9B141E]/10 hover:bg-[#9B141E] text-[#9B141E] hover:text-[#F5EAD6] border border-[#9B141E]/40 text-[11px] font-extrabold transition-all';
           bottleBtn.innerHTML = '📷 Xem chai';
           bottleBtn.onclick = (e) => {
             e.stopPropagation();
@@ -1912,8 +1935,8 @@
         const stepEl = document.createElement('div');
         stepEl.className = 'step-row flex items-start gap-3 p-3 rounded-xl cursor-pointer select-none';
         stepEl.innerHTML = `
-          <span class="w-6 h-6 rounded-full bg-train-red/30 border border-train-red/60 text-[#F3CB69] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-          <p class="text-[13.5px] text-[#F7EFE1]/95 leading-relaxed flex-1">${stepText}.</p>
+          <span class="w-6 h-6 rounded-full bg-[#9B141E] text-[#F5EAD6] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <p class="text-[13.5px] font-semibold text-[#1F1113] leading-relaxed flex-1">${stepText}.</p>
         `;
         stepEl.onclick = () => stepEl.classList.toggle('done');
         stepsContainer.appendChild(stepEl);
@@ -1927,6 +1950,16 @@
       document.getElementById('sheet-title').innerText = name;
       document.getElementById('sheet-category').innerText = cat;
       document.getElementById('sheet-method').innerText = method;
+
+      // Cập nhật ảnh thumbnail ly mẫu ngay trên phiếu
+      const thumbEl = document.getElementById('sheet-thumb-img');
+      if (thumbEl) {
+        thumbEl.onerror = function() {
+          this.onerror = null;
+          this.src = 'bird.jpg';
+        };
+        thumbEl.src = drinkImages[name] || 'bird.jpg';
+      }
 
       renderIngredients(ingredients);
       renderSteps(instructions);
@@ -1946,38 +1979,11 @@
     }
 
     function closeSheet() {
-      stopBarTimer();
-      closeMultConfirm();
       document.getElementById('recipe-sheet').classList.remove('sheet-open');
       document.getElementById('recipe-sheet').classList.add('sheet-closed');
       setTimeout(() => {
         document.getElementById('sheet-overlay').classList.add('hidden');
       }, 300);
-    }
-
-    function startBarTimer(seconds) {
-      stopBarTimer();
-      const display = document.getElementById('timer-display');
-      let remaining = seconds;
-      display.classList.remove('hidden');
-      display.innerText = `00:${remaining < 10 ? '0' + remaining : remaining}`;
-
-      timerInterval = setInterval(() => {
-        remaining--;
-        if (remaining <= 0) {
-          display.innerText = 'XONG!';
-          setTimeout(() => stopBarTimer(), 1500);
-        } else {
-          display.innerText = `00:${remaining < 10 ? '0' + remaining : remaining}`;
-        }
-      }, 1000);
-    }
-
-    function stopBarTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = null;
-      const display = document.getElementById('timer-display');
-      if (display) display.classList.add('hidden');
     }
 
     function openIngredientModal(name, imgSrc) {
@@ -2021,7 +2027,6 @@
       window.addEventListener('resize', updateScreenTrainPath);
     });
   </script>
-
 
   <script>
     const CHECK_INTERVAL = 12 * 60 * 60 * 1000;
