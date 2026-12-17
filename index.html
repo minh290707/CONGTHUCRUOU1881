@@ -1223,15 +1223,20 @@
 
     <!-- Nội dung cuộn được -->
     <div class="p-5 pt-4 space-y-4 overflow-y-auto no-scrollbar flex-1 relative z-10">
-      <!-- Badge + Tên món vàng kim -->
+      <!-- Badge + Tên món vàng kim + Dòng thông tin Ly / Đá / Thời gian -->
       <div>
         <div class="flex items-center flex-wrap gap-2 mb-2">
-          <span id="sheet-category" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F3CB69] text-[#2D070B]">Cocktail</span>
-          <span class="text-[11px] font-semibold text-[#F3CB69] bg-white/10 px-2.5 py-1 rounded-full border border-[#F3CB69]/30">
+          <span id="sheet-category" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-b from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] shadow-[0_0_12px_rgba(243,203,105,0.35)]">NO.01 • CLASS A • COCKTAIL</span>
+          <span class="text-[11px] font-semibold text-[#F3CB69] bg-[#3B1510]/85 px-2.5 py-1 rounded-full border border-[#F3CB69]/35">
             ⚡ <span id="sheet-method">Shake</span>
           </span>
         </div>
         <h2 id="sheet-title">--</h2>
+        <div class="flex items-center flex-wrap gap-x-4 gap-y-1.5 mt-2.5 text-[12px] text-[#F7EFE1]/85 font-medium">
+          <span class="inline-flex items-center gap-1.5"><span>🍷</span> <span>Ly: <strong id="sheet-glass" class="font-semibold text-[#F7EFE1]">--</strong></span></span>
+          <span class="inline-flex items-center gap-1.5"><span>🧊</span> <span>Đá: <strong id="sheet-ice" class="font-semibold text-[#F7EFE1]">--</strong></span></span>
+          <span class="inline-flex items-center gap-1.5"><span>⏱</span> <span id="sheet-time">45 giây</span></span>
+        </div>
       </div>
 
       <!-- Khung chọn SỐ LY + LY MẪU -->
@@ -1563,14 +1568,12 @@
 
         card.innerHTML = `
           <div class="flex flex-col h-full relative z-10">
-            <!-- Ảnh ly mẫu căn giữa phía trên -->
             <div class="flex justify-center mb-3">
               <img src="${imgSrc}" alt="${name}" loading="lazy" decoding="async"
                 onerror="this.onerror=null;this.src='bird.jpg';"
                 class="w-16 h-16 rounded-lg object-cover border border-[#F3CB69]/30 shadow-md bg-black/30">
             </div>
 
-            <!-- Dòng NO.01 + phân loại -->
             <div class="flex items-center gap-1.5 mb-1.5">
               <span class="px-2 py-0.5 rounded-full bg-[#F3CB69] text-[#2D070B] text-[9px] font-extrabold tracking-wide leading-none shrink-0">
                 NO.${ticketNo}
@@ -1580,12 +1583,10 @@
               </span>
             </div>
 
-            <!-- Tên món serif nghiêng màu vàng phát sáng -->
             <h3 class="font-serif italic font-bold text-[15px] gold-glow-name leading-snug line-clamp-2 mb-2">
               ${name}
             </h3>
 
-            <!-- Tag phương pháp pha -->
             <div class="mt-auto">
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 border border-white/10 text-[10px] font-medium text-[#F7EFE1]/85 max-w-full truncate">
                 <span class="text-[#F3CB69]">⚡</span>
@@ -1753,13 +1754,70 @@
       });
     }
 
+    function getDrinkMeta(name, cat, method) {
+      const lowerName = name.toLowerCase();
+      const lowerCat = cat.toLowerCase();
+      const lowerMethod = method.toLowerCase();
+
+      let glass = 'Highball / Collins';
+      let ice = 'Đá viên (Cubed)';
+      let time = '45 giây';
+
+      if (lowerName.includes('spritz')) {
+        glass = 'Wine / Spritz';
+      } else if (lowerName.includes('martini') || lowerName.includes('daiquiri') || lowerName.includes('pink lady') || lowerName.includes('margarita') || lowerName.includes('blood and sand')) {
+        glass = 'Coupe / Martini';
+        ice = 'Không đá (Lọc lạnh)';
+        time = '60 giây';
+      } else if (lowerName.includes('old fashioned') || lowerName.includes('negroni') || lowerName.includes('god father') || lowerName.includes('whiskey sour') || lowerName.includes('vodka sour')) {
+        glass = 'Rocks (Old Fashioned)';
+        ice = 'Đá viên / Đá khối';
+        time = '60 giây';
+      } else if (lowerName.includes('hurricane')) {
+        glass = 'Hurricane';
+      } else if (lowerCat.includes('shot')) {
+        glass = 'Shot Glass';
+        ice = 'Không đá';
+        time = '30 giây';
+      } else if (lowerCat.includes('beer')) {
+        glass = 'Beer Mug / Highball';
+        time = '30 giây';
+      } else if (lowerMethod.includes('blend') || lowerMethod.includes('puree')) {
+        ice = 'Đá xay (Blended)';
+        time = '60 giây';
+      } else if (lowerMethod.includes('double shake')) {
+        time = '75 giây';
+      }
+
+      return { glass, ice, time };
+    }
+
     function showDetail(name, cat, method, ingredients, instructions, garnish) {
       currentRecipeData = { name, cat, method, ingredients, instructions, garnish };
       applyMultiplier(1);
 
+      const cards = Array.from(document.querySelectorAll('.drink-card'));
+      const idx = cards.findIndex(c => {
+        const h3 = c.querySelector('h3');
+        return h3 && h3.innerText.trim() === name;
+      });
+      const ticketNo = idx >= 0 ? String(idx + 1).padStart(2, '0') : '01';
+      const upperCat = cat.toUpperCase();
+      let classLabel = 'CLASS A';
+      if (upperCat.includes('MOCKTAIL')) classLabel = 'NOEL EXP';
+      else if (upperCat.includes('SHOT')) classLabel = 'EXPRESS';
+      else if (upperCat.includes('BEER')) classLabel = 'UPSIDE';
+      else if (upperCat.includes('ALCOHOLIC')) classLabel = 'SPIRIT';
+      const shortCat = upperCat.includes('BEER') ? 'BEER' : upperCat;
+
       document.getElementById('sheet-title').innerText = name;
-      document.getElementById('sheet-category').innerText = cat;
+      document.getElementById('sheet-category').innerText = `NO.${ticketNo} • ${classLabel} • ${shortCat}`;
       document.getElementById('sheet-method').innerText = method;
+
+      const meta = getDrinkMeta(name, cat, method);
+      document.getElementById('sheet-glass').innerText = meta.glass;
+      document.getElementById('sheet-ice').innerText = meta.ice;
+      document.getElementById('sheet-time').innerText = meta.time;
 
       const thumbEl = document.getElementById('sheet-thumb-img');
       if (thumbEl) {
@@ -1890,4 +1948,3 @@
   </script>
 </body>
 </html>
-  
