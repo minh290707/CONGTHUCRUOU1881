@@ -1225,22 +1225,24 @@
     <!-- OVERLAY MINI-GAME QUIZ TỔNG HỢP (3 DẠNG • KHÔNG TRÙNG LẶP) -->
   <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-md max-h-[92vh] flex flex-col rounded-3xl bg-gradient-to-b from-[#3A0C12] via-[#22070B] to-[#140406] border border-[#F3CB69]/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden">
-      <!-- Header -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#F3CB69]/20 shrink-0">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#F3CB69]/80">Đào tạo Bar • The Train 1881</span>
-          <h3 class="font-serif font-bold text-xl text-[#F8D872] leading-tight">Quiz Kiểm Tra Toàn Bộ</h3>
+            <!-- Header -->
+      <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#F3CB69]/20 shrink-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#F3CB69]/80 whitespace-nowrap">Đào tạo Bar • The Train 1881</span>
+          <h3 class="font-serif font-bold text-lg text-[#F8D872] leading-tight">Quiz Kiểm Tra Toàn Bộ</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <div id="quiz-live-time"
-               class="text-right text-[11px] leading-tight font-mono text-[#F3CB69]/90 tabular-nums whitespace-nowrap">
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex flex-col items-end gap-1">
+            <button id="quiz-finish-btn" type="button" onclick="finishQuizGame()"
+              class="px-3 py-1 rounded-full bg-red-600/25 hover:bg-red-600/45 border border-red-400/50 text-red-200 text-[11px] font-extrabold whitespace-nowrap active:scale-95 transition-all">
+              Kết thúc
+            </button>
+            <div id="quiz-live-time"
+                 class="text-right text-[10px] leading-tight font-mono text-[#F3CB69]/90 tabular-nums whitespace-nowrap">
+            </div>
           </div>
-          <button id="quiz-finish-btn" type="button" onclick="finishQuizGame()"
-            class="px-3 py-1.5 rounded-full bg-red-600/25 hover:bg-red-600/45 border border-red-400/50 text-red-200 text-[11px] font-extrabold active:scale-95 transition-all">
-            Kết thúc
-          </button>
           <button type="button" onclick="closeQuizGame()"
-            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-[#F3CB69]/40 text-[#F3CB69] text-lg font-bold flex items-center justify-center active:scale-95">
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-[#F3CB69]/40 text-[#F3CB69] text-lg font-bold flex items-center justify-center shrink-0 active:scale-95">
             &times;
           </button>
         </div>
