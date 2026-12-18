@@ -37,9 +37,6 @@
     }
   </script>
   <style>
-    /* =======================================================
-       1. NỀN DARK OBSIDIAN + ÁNH ĐỎ RƯỢU VANG + PHỐ ĐƯỜNG TÀU
-       ======================================================= */
     body {
       color: #F7EFE1;
       -webkit-tap-highlight-color: transparent;
@@ -57,9 +54,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* =======================================================
-       TIÊU ĐỀ HEADER "THE TRAIN 1881" MÀU ĐỎ RỰC CỠ LỚN
-       ======================================================= */
     .red-hero-title {
       background: linear-gradient(180deg, #FF8A8E 0%, #FF2630 45%, #B50B13 100%);
       -webkit-background-clip: text;
@@ -81,7 +75,6 @@
       filter: drop-shadow(0 0 7px rgba(243, 203, 105, 0.6)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
     }
 
-    /* CHỮ TÊN RƯỢU Ở NGOÀI MÀU VÀNG PHÁT SÁNG */
     .gold-glow-name {
       color: #F8D872 !important;
       text-shadow:
@@ -98,9 +91,6 @@
       filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.92)) drop-shadow(0 1px 1.5px rgba(31, 17, 19, 0.25));
     }
 
-    /* =======================================================
-       2. HEADER GLASSMORPHISM + RỪNG CÂY THÔNG PHÍA TRÊN
-       ======================================================= */
     .sticky-top-shield {
       position: sticky;
       top: 0;
@@ -163,9 +153,6 @@
       transition: transform 0.25s ease;
     }
 
-    /* =======================================================
-       LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER
-       ======================================================= */
     #screen-track-layer {
       position: fixed;
       inset: 0;
@@ -204,9 +191,7 @@
       transition: filter 0.2s ease;
     }
 
-    .train-car-unit svg {
-      transform: scaleY(-1);
-    }
+    .train-car-unit svg { transform: scaleY(-1); }
 
     .train-car-unit.train-honk {
       filter: drop-shadow(0 0 12px #FFFDF8) drop-shadow(0 0 18px #F3CB69) brightness(1.35) !important;
@@ -246,14 +231,8 @@
     }
 
     @keyframes smokeTrailFade {
-      0% {
-        transform: translate(-50%, -50%) scale(0.45);
-        opacity: 0.95;
-      }
-      100% {
-        transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px))) scale(2.4);
-        opacity: 0;
-      }
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.95; }
+      100% { transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px))) scale(2.4); opacity: 0; }
     }
 
     @keyframes orbitScreenTrain {
@@ -261,9 +240,7 @@
       100% { offset-distance: 100%; }
     }
 
-    .snow-cap-search {
-      position: relative;
-    }
+    .snow-cap-search { position: relative; }
 
     .cat-pill {
       position: relative;
@@ -285,46 +262,111 @@
       font-weight: 700;
     }
 
-    /* =======================================================
-       3. THẺ MÓN KÍNH ĐỎ RƯỢU VANG TỐI MÀU (DARK WINE)
-       ======================================================= */
+    /* THẺ VÉ TÀU HOẢ HOẠ TIẾT CỔ ĐIỂN - THE TRAIN 1881 */
     .railway-ticket-card {
       position: relative;
-      border-radius: 14px;
-      background: linear-gradient(165deg, rgba(66, 20, 26, 0.9) 0%, rgba(39, 11, 15, 0.94) 100%);
+      border-radius: 16px;
+      background: 
+        radial-gradient(circle at 50% 0%, rgba(139, 17, 21, 0.95) 0%, rgba(36, 7, 9, 0.98) 75%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 0 C45 15, 35 25, 40 40 C45 55, 35 65, 40 80 M0 40 C15 45, 25 35, 40 40 C55 45, 65 35, 80 40' stroke='%23F3CB69' stroke-width='0.4' fill='none' opacity='0.08'/%3E%3Ccircle cx='40' cy='40' r='12' stroke='%23F3CB69' stroke-width='0.4' fill='none' opacity='0.06'/%3E%3C/svg%3E");
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(243, 203, 105, 0.22);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      padding: 12px 11px 11px 11px;
+      border: 1.5px solid rgba(243, 203, 105, 0.45);
+      box-shadow: 
+        0 10px 24px rgba(0, 0, 0, 0.65), 
+        inset 0 0 16px rgba(243, 203, 105, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      padding: 14px 12px;
       overflow: hidden;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Viền hoa văn chỉ vàng lồng bên trong */
+    .railway-ticket-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(243, 203, 105, 0.32);
+      border-radius: 11px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Khía khuyết vé (Ticket Notches) ở 2 bên sườn */
+    .railway-ticket-card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #120709;
+      box-shadow: inset -1.5px 0 0 rgba(243, 203, 105, 0.45);
+      z-index: 5;
+    }
+    .railway-ticket-card .notch-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #120709;
+      box-shadow: inset 1.5px 0 0 rgba(243, 203, 105, 0.45);
+      z-index: 5;
+    }
+
+    /* Hoa văn góc vintage và lá thông Giáng Sinh */
+    .card-corner-decor {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3CB69' stroke-width='1.2'%3E%3Cpath d='M2 2 H14 M2 2 V14 M2 6 C6 6, 6 2, 2 2 M2 10 C10 10, 10 2, 2 2 M6 2 Q10 10 2 10'/%3E%3Ccircle cx='14' cy='2' r='1' fill='%23F3CB69'/%3E%3Ccircle cx='2' cy='14' r='1' fill='%23F3CB69'/%3E%3C/svg%3E");
+    }
+    .corner-tl { top: 6px; left: 6px; }
+    .corner-tr { top: 6px; right: 6px; transform: rotate(90deg); }
+    .corner-bl { bottom: 6px; left: 6px; transform: rotate(-90deg); }
+    .corner-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
+
+    /* Khung ảnh ly nước dạng Baroque cổ điển */
+    .card-img-frame {
+      position: relative;
+      padding: 3px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F3CB69 0%, #B47808 50%, #F3CB69 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .card-img-frame::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border: 1px dashed rgba(243, 203, 105, 0.7);
+      border-radius: 14px;
+      pointer-events: none;
     }
 
     .railway-ticket-card:hover {
-      border-color: rgba(243, 203, 105, 0.55);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 14px rgba(243, 203, 105, 0.15);
+      border-color: #F3CB69;
+      box-shadow: 
+        0 14px 32px rgba(0, 0, 0, 0.75), 
+        0 0 16px rgba(243, 203, 105, 0.25),
+        inset 0 0 20px rgba(243, 203, 105, 0.2);
+      transform: translateY(-3px);
     }
 
-    .railway-ticket-card:active {
-      transform: scale(0.98);
-    }
+    .railway-ticket-card:active { transform: scale(0.98); }
 
-    /* =======================================================
-       4. MODAL CHI TIẾT ĐỎ RƯỢU VANG TỐI (ĐỒNG BỘ MẪU ẢNH)
-       ======================================================= */
-    .sheet-open {
-      transform: translateY(0%) !important;
-      visibility: visible !important;
-    }
-    .sheet-closed {
-      transform: translateY(100%) !important;
-      visibility: hidden !important;
-    }
+    .sheet-open { transform: translateY(0%) !important; visibility: visible !important; }
+    .sheet-closed { transform: translateY(100%) !important; visibility: hidden !important; }
 
     .vintage-order-sheet {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(115, 22, 30, 0.55) 0%, rgba(36, 9, 13, 0.96) 55%, #160507 100%);
+      background: radial-gradient(circle at 50% 0%, rgba(115, 22, 30, 0.55) 0%, rgba(36, 9, 13, 0.96) 55%, #160507 100%);
       color: #F7EFE1;
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
@@ -343,9 +385,7 @@
       font-weight: 700;
       line-height: 1.2;
       color: #F8D872;
-      text-shadow:
-        0 0 10px rgba(243, 203, 105, 0.55),
-        0 2px 4px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 0 10px rgba(243, 203, 105, 0.55), 0 2px 4px rgba(0, 0, 0, 0.6);
     }
 
     .mult-btn {
@@ -371,19 +411,14 @@
       transition: all 0.16s ease;
     }
 
-    .ing-row:hover {
-      border-color: rgba(243, 203, 105, 0.55);
-    }
+    .ing-row:hover { border-color: rgba(243, 203, 105, 0.55); }
 
     .ing-row.checked {
       background: rgba(22, 163, 74, 0.18);
       border-color: rgba(74, 222, 128, 0.55);
     }
 
-    .ing-row.checked .ing-label {
-      text-decoration: line-through;
-      opacity: 0.55;
-    }
+    .ing-row.checked .ing-label { text-decoration: line-through; opacity: 0.55; }
 
     .step-row {
       background: rgba(45, 11, 16, 0.65);
@@ -508,9 +543,7 @@
               <stop offset="100%" stop-color="#F3CB69" stop-opacity="0.25"/>
             </linearGradient>
           </defs>
-
           <path d="M0,56 Q48,47 96,54 Q152,46 210,55 Q275,45 360,56 L360,58 L0,58 Z" fill="url(#snowGroundGrad)" opacity="0.55"/>
-
           <g fill="#0A3622" opacity="0.9">
             <polygon points="18,22 7,44 29,44"/><polygon points="18,32 5,56 31,56"/>
             <polygon points="68,18 55,42 81,42"/><polygon points="68,29 52,56 84,56"/>
@@ -520,7 +553,6 @@
             <polygon points="298,17 285,41 311,41"/><polygon points="298,28 282,56 314,56"/>
             <polygon points="342,22 331,44 353,44"/><polygon points="342,32 329,56 355,56"/>
           </g>
-
           <g transform="translate(38, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,12 -11,30 11,30" fill="#15803D"/>
@@ -530,7 +562,6 @@
             <circle cx="-4" cy="36" r="1.4" fill="#FF3B42"/>
             <circle cx="5" cy="44" r="1.4" fill="#F3CB69"/>
           </g>
-
           <g transform="translate(94, 0)">
             <rect x="-2.2" y="51" width="4.4" height="6" fill="#451A03"/>
             <polygon points="0,6 -12,26 12,26" fill="#16A34A"/>
@@ -541,7 +572,6 @@
             <circle cx="4" cy="28" r="1.5" fill="#FF3B42"/>
             <circle cx="-6" cy="43" r="1.5" fill="#FFFDF8"/>
           </g>
-
           <g transform="translate(152, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,14 -11,31 11,31" fill="#15803D"/>
@@ -550,7 +580,6 @@
             <polygon points="0,14 -5,21 5,21" fill="#FFFDF8" opacity="0.85"/>
             <circle cx="-3" cy="38" r="1.4" fill="#F3CB69"/>
           </g>
-
           <g transform="translate(212, 0)">
             <rect x="-2.2" y="51" width="4.4" height="6" fill="#451A03"/>
             <polygon points="0,5 -13,26 13,26" fill="#22C55E"/>
@@ -562,7 +591,6 @@
             <circle cx="6" cy="35" r="1.5" fill="#F3CB69"/>
             <circle cx="-3" cy="46" r="1.5" fill="#FF3B42"/>
           </g>
-
           <g transform="translate(270, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,11 -11,29 11,29" fill="#16A34A"/>
@@ -572,7 +600,6 @@
             <circle cx="4" cy="34" r="1.4" fill="#FF3B42"/>
             <circle cx="-5" cy="45" r="1.4" fill="#F3CB69"/>
           </g>
-
           <g transform="translate(322, 0)">
             <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
             <polygon points="0,8 -11,27 11,27" fill="#15803D"/>
@@ -593,13 +620,11 @@
             <circle cx="145" cy="188" r="38" />
             <circle cx="32" cy="192" r="42" />
           </g>
-
           <g stroke="#B8252C" stroke-width="2.2" stroke-linecap="round" opacity="0.42">
             <path d="M368,54 C368,48 375,46 379,51 C384,57 380,67 372,69 C361,72 351,62 352,50 C354,35 370,27 384,32 C400,38 407,58 399,74"/>
             <path d="M136,178 C136,172 144,170 148,175 C153,181 148,191 140,193 C129,195 120,185 122,174"/>
             <path d="M36,195 C36,189 44,187 48,192 C53,198 48,208 40,210 C29,212 20,202 22,191"/>
           </g>
-
           <g stroke="#D9383E" stroke-linecap="round" opacity="0.52">
             <path d="M-5,26 Q180,46 425,18" stroke-width="1.6"/>
             <path d="M145,0 L285,112" stroke-width="1.4"/>
@@ -607,7 +632,6 @@
             <path d="M168,78 Q290,92 425,84" stroke-width="1.6"/>
             <path d="M175,92 Q305,108 425,118" stroke-width="1.4"/>
           </g>
-
           <g stroke="#D9383E" stroke-linejoin="round" stroke-linecap="round" opacity="0.48">
             <polygon points="18,48 168,76 168,164 18,176" fill="#4A0B11" stroke-width="2"/>
             <polygon points="0,34 18,48 18,176 0,182" fill="#3B080D" stroke-width="1.8"/>
@@ -618,24 +642,20 @@
             <line x1="78" y1="61" x2="78" y2="170" stroke-width="1.2"/>
             <line x1="84" y1="62" x2="84" y2="169" stroke-width="1.2"/>
             <line x1="90" y1="63" x2="90" y2="169" stroke-width="1.2"/>
-
             <rect x="30" y="64" width="11" height="22" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="48" y="67" width="11" height="22" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="104" y="75" width="10" height="20" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="126" y="79" width="10" height="20" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="148" y="83" width="9" height="19" rx="1" fill="#6E1219" stroke-width="1.5"/>
-
             <rect x="30" y="122" width="11" height="26" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="48" y="124" width="11" height="26" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="104" y="128" width="10" height="24" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="126" y="130" width="10" height="23" rx="1" fill="#6E1219" stroke-width="1.5"/>
             <rect x="148" y="132" width="9" height="22" rx="1" fill="#6E1219" stroke-width="1.5"/>
-
             <line x1="194" y1="54" x2="194" y2="112" stroke-width="2.4"/>
             <line x1="220" y1="74" x2="220" y2="115" stroke-width="2.2"/>
             <polygon points="172,115 206,104 238,116 238,146 172,148" fill="#4A0B11" stroke-width="1.6"/>
           </g>
-
           <g stroke="#E5393F" stroke-linejoin="round" stroke-linecap="round" opacity="0.58">
             <polyline points="295,104 316,80 326,82" fill="none" stroke-width="2"/>
             <line x1="312" y1="79" x2="332" y2="83" stroke-width="2.2"/>
@@ -647,17 +667,14 @@
             <rect x="316" y="114" width="8" height="10" fill="#8E1922" stroke-width="1.2"/>
             <rect x="328" y="115" width="8" height="10" fill="#8E1922" stroke-width="1.2"/>
           </g>
-
           <g stroke="#E5393F" stroke-linecap="round" opacity="0.55">
             <path d="M420,136 Q315,142 155,228" stroke-width="2.4"/>
             <path d="M420,139 Q325,148 215,228" stroke-width="2.4"/>
             <path d="M268,145 Q165,165 12,195" stroke-width="2"/>
             <path d="M276,147 Q175,172 12,208" stroke-width="2"/>
-
             <path d="M352,143 L370,147 M336,148 L356,153 M318,154 L341,160 M298,162 L324,169 M276,171 L306,179 M252,181 L286,190 M226,192 L264,202 M198,204 L240,216 M168,217 L214,229" stroke-width="2.2"/>
             <path d="M225,154 L235,162 M195,160 L206,170 M162,167 L174,178 M126,174 L139,186 M88,181 L102,195 M48,189 L63,204" stroke-width="1.8"/>
           </g>
-
           <g class="header-train-stamp" transform="translate(362, 178)" opacity="0.88">
             <rect x="0" y="0" width="44" height="36" rx="2" fill="#E52932" stroke="#F3CB69" stroke-width="1" stroke-dasharray="2.2 1.8"/>
             <rect x="3.5" y="3.5" width="37" height="29" rx="1" fill="#F59E0B"/>
@@ -673,7 +690,6 @@
             <circle cx="24" cy="21" r="1" fill="#FFFDF8"/>
           </g>
         </svg>
-
         <div class="absolute inset-0 bg-gradient-to-b from-[#2A0509]/55 via-[#1C0407]/45 to-[#160306]/70"></div>
       </div>
 
@@ -724,7 +740,6 @@
         </div>
       </div>
 
-      <!-- Thanh tìm kiếm -->
       <div id="recipe-search-wrap" class="relative z-10 w-full snow-cap-search">
         <input type="text" id="search-input" onkeyup="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
           class="w-full pl-11 pr-9 py-2.5 rounded-full bg-[#110306]/85 border border-[#F3CB69]/35 text-[#F7EFE1] placeholder-[#F7EFE1]/45 text-sm shadow-inner focus:outline-none focus:border-[#F3CB69] focus:ring-2 focus:ring-[#F3CB69]/20 transition-all">
@@ -736,7 +751,6 @@
         <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-2 text-xs text-white/60 hover:text-white px-2 py-0.5 rounded-full bg-white/15">✕</button>
       </div>
 
-      <!-- Khung Dock phân loại 2 hàng -->
       <div id="recipe-filter-wrap" class="relative z-10 grid grid-cols-3 gap-1 p-1.5 mt-3 rounded-2xl bg-[#110306]/75 border border-[#F3CB69]/20 text-[11px] font-semibold">
         <button onclick="setTab('All', this)" class="cat-pill active-tab px-2 py-1.5 rounded-xl text-center truncate transition-all">🎄 Tất cả</button>
         <button onclick="setTab('Cocktail', this)" class="cat-pill px-2 py-1.5 rounded-xl text-center truncate transition-all">🍸 Cocktail</button>
@@ -748,11 +762,9 @@
     </header>
   </div>
 
-  <!-- DANH SÁCH MÓN: THẺ KÍNH ĐỎ RƯỢU VANG TỐI MÀU -->
+  <!-- DANH SÁCH MÓN -->
   <main id="recipe-main" class="px-3.5 pt-3 max-w-4xl mx-auto">
     <div id="recipe-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3">
-
-      <!-- COCKTAIL CLASSIC & SIGNATURE -->
       <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="dragon fruit rose spritz vang no" onclick="showDetail('Dragon Fruit Rose Spritz', 'Cocktail', 'Build / Top up', ['50-60ml Nước ép thanh long đỏ', '15ml Siro hoa hồng', '15ml Nước chanh tươi', 'Top up Vang nổ'], 'Cho đá vào ly. Rót nước ép thanh long, siro và chanh khuấy nhẹ. Top up vang nổ.', 'Lát thanh long đỏ và hoa hồng bóp nát rắc lên')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Dragon Fruit Rose Spritz</h3>
@@ -1134,30 +1146,141 @@
         <p class="text-xs text-train-gold mb-2">Build</p>
         <p class="text-[11px] text-train-cream/60 border-t border-train-border/40 pt-2">50ml Vodka • Red Bull</p>
       </div>
-
     </div>
   </main>
+
+  <!-- CỤM NÚT NỔI: CHÉM HOA QUẢ & QUIZ ĐOÁN CÔNG THỨC -->
+  <div class="fixed left-4 bottom-5 z-30 flex items-center gap-2">
+    <button id="fruit-game-fab" type="button" onclick="openFruitGame()"
+      class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#D92B34] to-[#8B1115] border border-[#F3CB69]/65 text-[#FFFDF8] text-xs font-extrabold shadow-[0_6px_20px_rgba(229,41,50,0.45)] active:scale-95 transition-all">
+      <span class="text-base leading-none">🍉</span>
+      <span>Chém hoa quả</span>
+    </button>
+
+    <button id="quiz-game-fab" type="button" onclick="openQuizGame()"
+      class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#F3CB69] to-[#C8942E] border border-[#FFF9E6]/65 text-[#2D070B] text-xs font-extrabold shadow-[0_6px_20px_rgba(243,203,105,0.35)] active:scale-95 transition-all">
+      <span class="text-base leading-none">🧠</span>
+      <span>Quiz công thức</span>
+    </button>
+  </div>
+
+  <!-- OVERLAY MINI-GAME CHÉM HOA QUẢ -->
+  <div id="fruit-game-modal" class="fixed inset-0 z-[70] hidden bg-[#1a0f08] touch-none select-none overflow-hidden">
+    <canvas id="fg-canvas" class="block w-full h-full"></canvas>
+
+    <!-- HUD điểm số & mạng -->
+    <div class="fixed top-4 left-4 right-4 flex justify-between items-start pointer-events-none z-10">
+      <div class="bg-black/45 border border-[#F3CB69]/35 px-3.5 py-1.5 rounded-xl backdrop-blur-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#F3CB69]">Điểm</div>
+        <div id="fg-score" class="text-2xl font-extrabold text-white leading-tight">0</div>
+        <div id="fg-best" class="text-[10px] text-white/70">Kỷ lục: 0</div>
+      </div>
+
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <div id="fg-lives" class="flex gap-1 text-lg bg-black/45 border border-[#F3CB69]/35 px-2.5 py-1.5 rounded-xl backdrop-blur-sm">
+          <span>❤️</span><span>❤️</span><span>❤️</span>
+        </div>
+        <button type="button" onclick="closeFruitGame()"
+          class="w-9 h-9 rounded-full bg-black/60 border border-[#F3CB69]/50 text-[#F3CB69] text-xl font-bold flex items-center justify-center active:scale-95">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <!-- Màn hình Bắt đầu -->
+    <div id="fg-start-screen" class="fixed inset-0 bg-[#120709]/80 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 z-20">
+      <h2 class="font-serif text-4xl font-bold text-[#F8D872] mb-2">🍉 Chém Hoa Quả</h2>
+      <p class="text-sm text-[#F7EFE1]/85 max-w-[280px] mb-6 leading-relaxed">
+        Vuốt màn hình để chém hoa quả ăn <b>Combo</b>. Trúng <b>Bom 💣</b> trừ 1 tim, hết 3 tim là thua!
+      </p>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeFruitGame()"
+          class="px-5 py-3 rounded-full bg-white/10 border border-[#F3CB69]/40 text-sm font-bold text-[#F7EFE1]">
+          Về công thức
+        </button>
+        <button type="button" onclick="startFruitGame()"
+          class="px-7 py-3 rounded-full bg-gradient-to-b from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] text-sm font-extrabold uppercase tracking-wider shadow-lg active:scale-95">
+          Chơi ngay
+        </button>
+      </div>
+    </div>
+
+    <!-- Màn hình Kết thúc -->
+    <div id="fg-gameover-screen" class="fixed inset-0 hidden bg-[#120709]/85 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 z-20">
+      <h2 id="fg-over-title" class="font-serif text-4xl font-bold text-[#F8D872] mb-2">Hết lượt!</h2>
+      <p id="fg-over-desc" class="text-sm text-[#F7EFE1]/90 mb-6"></p>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeFruitGame()"
+          class="px-5 py-3 rounded-full bg-white/10 border border-[#F3CB69]/40 text-sm font-bold text-[#F7EFE1]">
+          Thoát
+        </button>
+        <button type="button" onclick="startFruitGame()"
+          class="px-7 py-3 rounded-full bg-gradient-to-b from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] text-sm font-extrabold uppercase tracking-wider shadow-lg active:scale-95">
+          Chơi lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY MINI-GAME QUIZ ĐOÁN CÔNG THỨC -->
+  <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#3A0C12] via-[#22070B] to-[#140406] border border-[#F3CB69]/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#F3CB69]/20">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#F3CB69]/80">Đào tạo Bar • The Train 1881</span>
+          <h3 class="font-serif font-bold text-xl text-[#F8D872] leading-tight">Quiz Đoán Công Thức</h3>
+        </div>
+        <button type="button" onclick="closeQuizGame()"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-[#F3CB69]/40 text-[#F3CB69] text-lg font-bold flex items-center justify-center active:scale-95">
+          &times;
+        </button>
+      </div>
+
+      <!-- Điểm & Chuỗi -->
+      <div class="flex items-center justify-between px-5 py-2.5 bg-black/30 text-xs font-bold border-b border-[#F3CB69]/15">
+        <div class="text-[#F7EFE1]">Điểm: <span id="quiz-score" class="text-[#F3CB69]">0</span></div>
+        <div class="text-[#F7EFE1]">Chuỗi: <span id="quiz-streak" class="text-emerald-400">0</span> 🔥</div>
+        <div class="text-[#F7EFE1]/70">Kỷ lục: <span id="quiz-best" class="text-[#F3CB69]">0</span></div>
+      </div>
+
+      <!-- Nội dung câu hỏi -->
+      <div class="p-5">
+        <div class="text-center mb-4">
+          <span id="quiz-cat" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F3CB69]/15 text-[#F3CB69] border border-[#F3CB69]/35 mb-2">
+            COCKTAIL
+          </span>
+          <p class="text-xs text-[#F7EFE1]/75 mb-1">Công thức chuẩn của món này gồm những gì?</p>
+          <h4 id="quiz-question" class="font-serif italic font-bold text-2xl text-[#FFF9E6]">--</h4>
+        </div>
+
+        <div id="quiz-options" class="space-y-2.5"></div>
+
+        <div id="quiz-feedback" class="hidden mt-4 p-3 rounded-xl text-xs font-semibold text-center border"></div>
+
+        <button id="quiz-next-btn" type="button" onclick="nextQuizQuestion()"
+          class="hidden w-full mt-4 py-3 rounded-xl bg-gradient-to-r from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] text-sm font-extrabold uppercase tracking-wider shadow-lg active:scale-[0.98] transition-all">
+          Câu tiếp theo →
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL CHI TIẾT ĐỎ RƯỢU VANG TỐI -->
   <div id="sheet-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSheet()"></div>
   <div id="recipe-sheet" class="vintage-order-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[94vh] flex flex-col overflow-hidden">
 
-    <!-- Thanh top: Quay lại + Tiêu đề + Tem tàu hỏa -->
     <div class="sheet-ticket-header relative pt-3 px-5 pb-3 shrink-0 z-10">
       <div class="flex justify-center mb-2">
         <div class="w-12 h-1 bg-[#F3CB69]/30 rounded-full"></div>
       </div>
-
       <p class="text-center text-[10px] font-bold tracking-[0.22em] text-[#F7EFE1]/55 uppercase mb-1.5">
         THE TRAIN 1881 • SỔ TAY PHA CHẾ
       </p>
-
       <div class="flex items-center justify-between gap-3">
         <button type="button" onclick="closeSheet()" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#F3CB69] hover:text-[#FFF9E6] transition-colors shrink-0">
           <span>‹</span> <span>Quay lại</span>
         </button>
-
-        <!-- Tem thư đoàn tàu răng cưa đỏ - vàng -->
         <div class="w-14 h-12 flex items-center justify-center relative select-none shrink-0 -rotate-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]" aria-label="The Train 1881 Postage Stamp">
           <svg viewBox="0 0 88 74" class="w-full h-full overflow-visible">
             <defs>
@@ -1221,9 +1344,7 @@
       </div>
     </div>
 
-    <!-- Nội dung cuộn được -->
     <div class="p-5 pt-4 space-y-4 overflow-y-auto no-scrollbar flex-1 relative z-10">
-      <!-- Badge + Tên món vàng kim + Dòng thông tin Ly / Đá / Thời gian -->
       <div>
         <div class="flex items-center flex-wrap gap-2 mb-2">
           <span id="sheet-category" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-b from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] shadow-[0_0_12px_rgba(243,203,105,0.35)]">NO.01 • CLASS A • COCKTAIL</span>
@@ -1239,7 +1360,6 @@
         </div>
       </div>
 
-      <!-- Khung chọn SỐ LY + LY MẪU -->
       <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#2B0A0F]/85 border border-[#F3CB69]/22">
         <div class="flex items-center gap-1.5">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F7EFE1]/80 mr-1">Số ly:</span>
@@ -1257,7 +1377,6 @@
         </button>
       </div>
 
-      <!-- Định lượng nguyên liệu -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
@@ -1269,13 +1388,11 @@
         <div id="sheet-ingredients" class="grid grid-cols-1 gap-2"></div>
       </div>
 
-      <!-- Các bước pha chế -->
       <div>
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-2.5">Các bước pha chế</h3>
         <div id="sheet-steps" class="space-y-2"></div>
       </div>
 
-      <!-- Trang trí (Garnish) -->
       <div id="sheet-garnish-box" class="garnish-xmas-box flex items-center justify-between p-3.5 rounded-xl">
         <div>
           <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#F3CB69]">Trang trí (Garnish)</span>
@@ -1285,7 +1402,6 @@
       </div>
     </div>
 
-    <!-- Footer cố định: Mã vạch + 2 nút -->
     <div class="px-5 pt-2.5 pb-4 shrink-0 bg-[#140406]/95 border-t border-[#F3CB69]/18">
       <div class="ticket-barcode mb-1.5 rounded-sm"></div>
       <p class="text-center text-[9px] font-bold tracking-[0.22em] text-[#F3CB69]/65 uppercase mb-3">
@@ -1334,38 +1450,17 @@
     let currentRecipeData = null;
 
     const ingredientImages = {
-      'vang nổ': 'vangno1881.jpg',
-      'bombay': 'bombay1881.jpg',
-      'cherry': 'cherry1881.jpg',
-      'cointreau': 'cointreau1881.jpg',
-      'angostura': 'angostura1881.jpg',
-      'aperol': 'aperol1881.jpg',
-      'dark rum': 'darkrum1881.jpg',
-      'campari': 'campari1881.jpg',
-      'jimbean': 'jimbean1881.jpg',
-      'amaretto': 'amaretto1881.jpg',
-      'bacardi': 'bacardi1881.jpg',
-      'vermouth': 'vermouth1881.jpg',
-      'tequila': 'tequila1881.jpg',
-      'pandan': 'pandan1881.jpg',
-      'malibu': 'malibu1881.jpg',
-      'vodka': 'vodka1881.jpg',
-      'kahlua': 'kahlua1881.jpg',
-      'vang đỏ': 'vangdo1881.jpg',
-      'extra dry': 'extradry1881.jpg',
-      'baileys': 'baileys1881.jpg',
-      'jagermeister': 'jagermeister1881.jpg',
-      'monin bưởi hồng': 'moninbuoi1881.jpg',
-      'monin rose': 'moninrose1881.jpg',
-      'monin elderflower': 'elderflower1881.jpg',
-      'giffard đào': 'giffarddao1881.jpg',
-      'gin pha hoa đậu biếc': 'daubiec1881.jpg',
-      'nước ép Vitajus': 'vitajus.jpg',
-      'trà Atiso': 'atiso.jpg',
-      'nước ép táo lựu': 'taoluu.jpg',
-      'nước cam hộp': 'nuoccam.jpg',
-      'nước táo hộp': 'nuoctao.jpg',
-      'syrup Monin Dâu': 'monindau.jpg',
+      'vang nổ': 'vangno1881.jpg', 'bombay': 'bombay1881.jpg', 'cherry': 'cherry1881.jpg',
+      'cointreau': 'cointreau1881.jpg', 'angostura': 'angostura1881.jpg', 'aperol': 'aperol1881.jpg',
+      'dark rum': 'darkrum1881.jpg', 'campari': 'campari1881.jpg', 'jimbean': 'jimbean1881.jpg',
+      'amaretto': 'amaretto1881.jpg', 'bacardi': 'bacardi1881.jpg', 'vermouth': 'vermouth1881.jpg',
+      'tequila': 'tequila1881.jpg', 'pandan': 'pandan1881.jpg', 'malibu': 'malibu1881.jpg',
+      'vodka': 'vodka1881.jpg', 'kahlua': 'kahlua1881.jpg', 'vang đỏ': 'vangdo1881.jpg',
+      'extra dry': 'extradry1881.jpg', 'baileys': 'baileys1881.jpg', 'jagermeister': 'jagermeister1881.jpg',
+      'monin bưởi hồng': 'moninbuoi1881.jpg', 'monin rose': 'moninrose1881.jpg', 'monin elderflower': 'elderflower1881.jpg',
+      'giffard đào': 'giffarddao1881.jpg', 'gin pha hoa đậu biếc': 'daubiec1881.jpg',
+      'nước ép Vitajus': 'vitajus.jpg', 'trà Atiso': 'atiso.jpg', 'nước ép táo lựu': 'taoluu.jpg',
+      'nước cam hộp': 'nuoccam.jpg', 'nước táo hộp': 'nuoctao.jpg', 'syrup Monin Dâu': 'monindau.jpg'
     };
 
     const fruitBlacklist = [
@@ -1376,60 +1471,24 @@
     ];
 
     const drinkImages = {
-      'Dragon Fruit Rose Spritz': 'thanhlong.jpg',
-      'Singapore Sling': 'sling.jpg',
-      'Aperol Spritz': 'aperol.jpg',
-      'Jungle Bird': 'bird.jpg',
-      'God Father': 'god.jpg',
-      'Hurricane': 'hurricane.jpg',
-      'Blood and Sand': 'bloodsand.jpg',
-      'Tequila Sunrise': 'tequilasunrise.jpg',
-      'Cốm Cocktail': 'comcocktail.jpg',
-      'Mango Lắc': 'mangolac.jpg',
-      'Penicillin': 'penicillin.jpg',
-      'Watermelon Cucumber': 'watermelon.jpg',
-      'Mojito': 'mojito.jpg',
-      'Margarita': 'margarita.jpg',
-      'Coffee Martini': 'coffee.jpg',
-      'Daiquiri': 'daiquiri.jpg',
-      'Mai Tai': 'maitai.jpg',
-      'Sex on the Beach': 'sex.jpg',
-      'Long Island Iced Tea': 'longisland.jpg',
-      'Sangria': 'sangria.jpg',
-      'Pink Lady': 'lady.jpg',
-      'Pina Colada': 'pina.jpg',
-      'Pornstar Martini': 'matini.jpg',
-      'Paloma': 'paloma.jpg',
-      'Old Fashioned': 'old.jpg',
-      'Negroni': 'negroni.jpg',
-      'Dry Martini': 'drymatini.jpg',
-      'Vodka Sour': 'vodkasour.jpg',
-      'Whiskey Sour': 'vodkasour.jpg',
-      'Seoul Peach Cloud': 'cloud.jpg',
-      'Blooming Kiss': 'kiss.jpg',
-      'Redrum Margarita': 'redrum.jpg',
-      'Cry On Sofa': 'sofa.jpg',
-      'Frozen Citrus Cocktail': 'frozenci.jpg',
-      'Cốm Hà Nội': 'comcocktail.jpg',
-      'Mango Shake Mule': 'mangoshake.jpg',
-      'Frozen Citrus': 'frozenci.jpg',
-      'Watermelon Spritz': 'watermelonspritz.jpg',
-      'Blue Lagoon': 'bluelagoon.jpg',
-      'Jack Frost': 'jackfrost.jpg',
-      '1881 Sparkling': '18811.JPG',
-      'Rose Bloodsome': 'rose.jpg',
-      'Sweet Glow': 'glow.jpg',
-      'Monkey Brain': 'monkeybrain.jpg',
-      'B52': 'b52.png',
-      'Beer Local Hanoi': 'localhanoi.jpg',
-      'Beer Green Mountain': 'greenmountain.jpg',
-      'Beer YellowRed': 'yellowred.jpg',
-      'Beer Oceania': 'oceania.jpg',
-      'Whiskey Coke': 'coke.jpg',
-      'Rum Coke': 'coke.jpg',
-      'Jäger Bomb': 'jagerbomb.jpg',
-      'Gin & Tonic': 'tonic.jpg',
-      'Vodka Redbull': 'vodka redbull.jpg'
+      'Dragon Fruit Rose Spritz': 'thanhlong.jpg', 'Singapore Sling': 'sling.jpg', 'Aperol Spritz': 'aperol.jpg',
+      'Jungle Bird': 'bird.jpg', 'God Father': 'god.jpg', 'Hurricane': 'hurricane.jpg',
+      'Blood and Sand': 'bloodsand.jpg', 'Tequila Sunrise': 'tequilasunrise.jpg', 'Cốm Cocktail': 'comcocktail.jpg',
+      'Mango Lắc': 'mangolac.jpg', 'Penicillin': 'penicillin.jpg', 'Watermelon Cucumber': 'watermelon.jpg',
+      'Mojito': 'mojito.jpg', 'Margarita': 'margarita.jpg', 'Coffee Martini': 'coffee.jpg',
+      'Daiquiri': 'daiquiri.jpg', 'Mai Tai': 'maitai.jpg', 'Sex on the Beach': 'sex.jpg',
+      'Long Island Iced Tea': 'longisland.jpg', 'Sangria': 'sangria.jpg', 'Pink Lady': 'lady.jpg',
+      'Pina Colada': 'pina.jpg', 'Pornstar Martini': 'matini.jpg', 'Paloma': 'paloma.jpg',
+      'Old Fashioned': 'old.jpg', 'Negroni': 'negroni.jpg', 'Dry Martini': 'drymatini.jpg',
+      'Vodka Sour': 'vodkasour.jpg', 'Whiskey Sour': 'vodkasour.jpg', 'Seoul Peach Cloud': 'cloud.jpg',
+      'Blooming Kiss': 'kiss.jpg', 'Redrum Margarita': 'redrum.jpg', 'Cry On Sofa': 'sofa.jpg',
+      'Frozen Citrus Cocktail': 'frozenci.jpg', 'Cốm Hà Nội': 'comcocktail.jpg', 'Mango Shake Mule': 'mangoshake.jpg',
+      'Frozen Citrus': 'frozenci.jpg', 'Watermelon Spritz': 'watermelonspritz.jpg', 'Blue Lagoon': 'bluelagoon.jpg',
+      'Jack Frost': 'jackfrost.jpg', '1881 Sparkling': '18811.JPG', 'Rose Bloodsome': 'rose.jpg',
+      'Sweet Glow': 'glow.jpg', 'Monkey Brain': 'monkeybrain.jpg', 'B52': 'b52.png',
+      'Beer Local Hanoi': 'localhanoi.jpg', 'Beer Green Mountain': 'greenmountain.jpg', 'Beer YellowRed': 'yellowred.jpg',
+      'Beer Oceania': 'oceania.jpg', 'Whiskey Coke': 'coke.jpg', 'Rum Coke': 'coke.jpg',
+      'Jäger Bomb': 'jagerbomb.jpg', 'Gin & Tonic': 'tonic.jpg', 'Vodka Redbull': 'vodka redbull.jpg'
     };
 
     function updateScreenTrainPath() {
@@ -1439,38 +1498,26 @@
       const railTrail = document.getElementById('rail-spark-trail');
       const headerBox = document.getElementById('main-header-box');
       if (!loco) return;
-
       const pad = 6;
       let topY = 64;
       if (headerBox) {
         const hRect = headerBox.getBoundingClientRect();
-        if (hRect.top > 20) {
-          topY = Math.round(hRect.top);
-        }
+        if (hRect.top > 20) topY = Math.round(hRect.top);
       }
-
       const w = window.innerWidth - pad * 2;
       const h = window.innerHeight - topY - pad;
       const r = 24;
       const duration = 22;
-
       const pathStr = `path("M ${pad + r},${topY} L ${pad + w - r},${topY} A ${r},${r} 0 0 1 ${pad + w},${topY + r} L ${pad + w},${topY + h - r} A ${r},${r} 0 0 1 ${pad + w - r},${topY + h} L ${pad + r},${topY + h} A ${r},${r} 0 0 1 ${pad},${topY + h - r} L ${pad},${topY + r} A ${r},${r} 0 0 1 ${pad + r},${topY} Z")`;
-
       const perimeter = 2 * (w + h - 4 * r) + 2 * Math.PI * r;
       const speedPxPerSec = perimeter / duration;
-
       const gapLocoToCar2 = 23 / speedPxPerSec;
       const gapLocoToCar1 = 45 / speedPxPerSec;
       const gapTrail = 24 / speedPxPerSec;
-
-      [loco, car2, car1].forEach(el => {
-        if (el) el.style.offsetPath = pathStr;
-      });
-
+      [loco, car2, car1].forEach(el => { if (el) el.style.offsetPath = pathStr; });
       loco.style.animationDelay = '0s';
       if (car2) car2.style.animationDelay = `-${(duration - gapLocoToCar2).toFixed(3)}s`;
       if (car1) car1.style.animationDelay = `-${(duration - gapLocoToCar1).toFixed(3)}s`;
-
       if (railTrail) {
         railTrail.style.offsetPath = pathStr;
         railTrail.style.animationDelay = `-${(duration - gapTrail).toFixed(3)}s`;
@@ -1478,55 +1525,29 @@
     }
 
     function startTrainSmokeEmitter() {
-      let prevX = null;
-      let prevY = null;
-
+      let prevX = null, prevY = null;
       setInterval(() => {
         const loco = document.getElementById('train-locomotive');
         if (!loco) return;
-
         const lRect = loco.getBoundingClientRect();
         if (lRect.width === 0) return;
-
         const cx = lRect.left + lRect.width * 0.5;
         const cy = lRect.top + lRect.height * 0.5;
-
-        if (document.hidden || prevX === null) {
-          prevX = cx;
-          prevY = cy;
-          return;
-        }
-
-        const dx = cx - prevX;
-        const dy = cy - prevY;
+        if (document.hidden || prevX === null) { prevX = cx; prevY = cy; return; }
+        const dx = cx - prevX, dy = cy - prevY;
         const dist = Math.hypot(dx, dy);
-        prevX = cx;
-        prevY = cy;
-
+        prevX = cx; prevY = cy;
         if (dist < 0.2) return;
-
-        const ux = dx / dist;
-        const uy = dy / dist;
-        const nx = -uy;
-        const ny = ux;
-
-        const chimneyX = cx - ux * 8 + nx * 7;
-        const chimneyY = cy - uy * 8 + ny * 7;
-
+        const ux = dx / dist, uy = dy / dist, nx = -uy, ny = ux;
         const puff = document.createElement('span');
         puff.className = 'train-smoke-puff';
         const size = (4.5 + Math.random() * 4.5).toFixed(1);
         puff.style.width = size + 'px';
         puff.style.height = size + 'px';
-        puff.style.left = chimneyX.toFixed(1) + 'px';
-        puff.style.top = chimneyY.toFixed(1) + 'px';
-
-        const trailX = -ux * (18 + Math.random() * 14) + nx * (14 + Math.random() * 10);
-        const trailY = -uy * (18 + Math.random() * 14) + ny * (14 + Math.random() * 10);
-
-        puff.style.setProperty('--sx', trailX.toFixed(1) + 'px');
-        puff.style.setProperty('--sy', trailY.toFixed(1) + 'px');
-
+        puff.style.left = (cx - ux * 8 + nx * 7).toFixed(1) + 'px';
+        puff.style.top = (cy - uy * 8 + ny * 7).toFixed(1) + 'px';
+        puff.style.setProperty('--sx', (-ux * (18 + Math.random() * 14) + nx * (14 + Math.random() * 10)).toFixed(1) + 'px');
+        puff.style.setProperty('--sy', (-uy * (18 + Math.random() * 14) + ny * (14 + Math.random() * 10)).toFixed(1) + 'px');
         document.body.appendChild(puff);
         setTimeout(() => puff.remove(), 1560);
       }, 160);
@@ -1534,8 +1555,7 @@
 
     function triggerTrainInteraction(e) {
       if (e) e.stopPropagation();
-      const cars = document.querySelectorAll('.train-car-unit');
-      cars.forEach(car => {
+      document.querySelectorAll('.train-car-unit').forEach(car => {
         car.classList.remove('train-honk');
         void car.offsetWidth;
         car.classList.add('train-honk');
@@ -1543,55 +1563,51 @@
       });
     }
 
-    /* NÂNG CẤP TOÀN BỘ THẺ THÀNH KÍNH ĐỎ RƯỢU VANG TỐI + TÊN VÀNG PHÁT SÁNG */
     function upgradeCardsUI() {
-      const cards = document.querySelectorAll('.drink-card');
-      cards.forEach((card, index) => {
+      document.querySelectorAll('.drink-card').forEach((card, index) => {
         const titleEl = card.querySelector('h3');
         const methodEl = card.querySelector('p.text-xs');
         const badgeEl = card.querySelector('span.uppercase');
         if (!titleEl) return;
-
         const name = titleEl.innerText.trim();
         const method = methodEl ? methodEl.innerText.trim() : '';
         const badgeText = badgeEl ? badgeEl.innerText.trim().toUpperCase() : 'DRINK';
         const ticketNo = String(index + 1).padStart(2, '0');
         const imgSrc = drinkImages[name] || 'bird.jpg';
-
         let classLabel = 'CLASS A';
         if (badgeText.includes('MOCKTAIL')) classLabel = 'NOEL EXP';
         else if (badgeText.includes('SHOT')) classLabel = 'EXPRESS';
         else if (badgeText.includes('BEER')) classLabel = 'UPSIDE';
         else if (badgeText.includes('ALCOHOLIC')) classLabel = 'SPIRIT';
-
         const shortBadge = badgeText.includes('BEER') ? 'BEER' : badgeText;
 
         card.innerHTML = `
+          <!-- Hoa văn 4 góc & khía vé -->
+          <div class="card-corner-decor corner-tl"></div>
+          <div class="card-corner-decor corner-tr"></div>
+          <div class="card-corner-decor corner-bl"></div>
+          <div class="card-corner-decor corner-br"></div>
+          <div class="notch-right"></div>
+
           <div class="flex flex-col h-full relative z-10">
             <div class="flex justify-center mb-3">
-              <img src="${imgSrc}" alt="${name}" loading="lazy" decoding="async"
-                onerror="this.onerror=null;this.src='bird.jpg';"
-                class="w-16 h-16 rounded-lg object-cover border border-[#F3CB69]/30 shadow-md bg-black/30">
+              <div class="card-img-frame">
+                <img src="${imgSrc}" alt="${name}" loading="lazy" decoding="async"
+                  onerror="this.onerror=null;this.src='bird.jpg';"
+                  class="w-16 h-16 rounded-lg object-cover bg-black/30">
+              </div>
             </div>
-
             <div class="flex items-center gap-1.5 mb-1.5">
-              <span class="px-2 py-0.5 rounded-full bg-[#F3CB69] text-[#2D070B] text-[9px] font-extrabold tracking-wide leading-none shrink-0">
-                NO.${ticketNo}
-              </span>
-              <span class="text-[8.5px] font-semibold tracking-wider text-[#F7EFE1]/65 uppercase truncate">
-                ${classLabel} • ${shortBadge}
-              </span>
+              <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#F3CB69] to-[#C68928] text-[#2D070B] text-[9px] font-extrabold tracking-wide leading-none shrink-0 border border-[#FFF9E6]/50">NO.${ticketNo}</span>
+              <span class="text-[8.5px] font-extrabold tracking-wider text-[#F3CB69]/80 uppercase truncate">🎫 ${classLabel} • ${shortBadge}</span>
             </div>
-
-            <h3 class="font-serif italic font-bold text-[15px] gold-glow-name leading-snug line-clamp-2 mb-2">
-              ${name}
-            </h3>
-
-            <div class="mt-auto">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 border border-white/10 text-[10px] font-medium text-[#F7EFE1]/85 max-w-full truncate">
+            <h3 class="font-serif italic font-bold text-[15px] gold-glow-name leading-snug line-clamp-2 mb-2">${name}</h3>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#F3CB69]/25 text-[10px] font-medium text-[#F7EFE1]/90 max-w-full truncate">
                 <span class="text-[#F3CB69]">⚡</span>
                 <span class="truncate">${method}</span>
               </span>
+              <span class="text-[9px] opacity-25">⚜</span>
             </div>
           </div>
         `;
@@ -1602,10 +1618,7 @@
       if (mult === 1) return text;
       return text.replace(/^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?(\s*(?:ml|g|dash|quả|thìa|miếng|ấn|nhánh|lát)\b)/i, (match, n1, n2, unit) => {
         const v1 = Math.round(parseFloat(n1) * mult * 10) / 10;
-        if (n2) {
-          const v2 = Math.round(parseFloat(n2) * mult * 10) / 10;
-          return `${v1}-${v2}${unit}`;
-        }
+        if (n2) return `${v1}-${Math.round(parseFloat(n2) * mult * 10) / 10}${unit}`;
         return `${v1}${unit}`;
       });
     }
@@ -1615,18 +1628,10 @@
       document.querySelectorAll('.mult-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.getAttribute('data-mult')) === mult);
       });
-
       const badge = document.getElementById('active-mult-badge');
-      if (mult > 1) {
-        badge.innerText = `Đang nhân x${mult}`;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-
-      if (currentRecipeData) {
-        renderIngredients(currentRecipeData.ingredients);
-      }
+      if (mult > 1) { badge.innerText = `Đang nhân x${mult}`; badge.classList.remove('hidden'); }
+      else badge.classList.add('hidden');
+      if (currentRecipeData) renderIngredients(currentRecipeData.ingredients);
     }
 
     function setTab(cat, btn) {
@@ -1644,28 +1649,15 @@
     }
 
     function filterItems() {
-      const input = document.getElementById('search-input');
-      const q = input.value.toLowerCase().trim();
+      const q = document.getElementById('search-input').value.toLowerCase().trim();
       document.getElementById('clear-search').classList.toggle('hidden', q.length === 0);
-
-      const cards = document.querySelectorAll('.drink-card');
       let visible = 0;
-
-      cards.forEach(card => {
-        const cat = card.getAttribute('data-cat');
-        const search = card.getAttribute('data-search') + ' ' + card.innerText.toLowerCase();
-
-        const matchCat = (activeCategory === 'All') || cat.includes(activeCategory);
-        const matchSearch = search.includes(q);
-
-        if (matchCat && matchSearch) {
-          card.style.display = 'block';
-          visible++;
-        } else {
-          card.style.display = 'none';
-        }
+      document.querySelectorAll('.drink-card').forEach(card => {
+        const matchCat = (activeCategory === 'All') || card.getAttribute('data-cat').includes(activeCategory);
+        const matchSearch = (card.getAttribute('data-search') + ' ' + card.innerText.toLowerCase()).includes(q);
+        if (matchCat && matchSearch) { card.style.display = 'block'; visible++; }
+        else card.style.display = 'none';
       });
-
       document.getElementById('recipe-count').innerText = visible + ' món';
     }
 
@@ -1673,36 +1665,29 @@
       const lower = text.toLowerCase();
       if (lower.includes('campari') || lower.includes('capari')) return ingredientImages['campari'];
       if (lower.includes('pandan') || lower.includes('cốm') || lower.includes('com')) return ingredientImages['pandan'];
-
       for (const [key, url] of Object.entries(ingredientImages)) {
         if (lower.includes(key.toLowerCase())) return url;
       }
-
       for (const fruit of fruitBlacklist) {
         if (lower.includes(fruit)) return null;
       }
-
       return null;
     }
 
     function renderIngredients(ingredients) {
       const box = document.getElementById('sheet-ingredients');
       box.innerHTML = '';
-
       ingredients.forEach((rawItem) => {
         const scaledText = scaleIngredientText(rawItem, currentMultiplier);
         const imgUrl = getIngredientImage(rawItem);
-
         const row = document.createElement('div');
         row.className = 'ing-row flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer select-none';
-
         const left = document.createElement('div');
         left.className = 'flex items-center gap-3 min-w-0 flex-1 relative z-10';
         left.innerHTML = `
           <span class="check-box w-5 h-5 rounded-md border border-[#F3CB69]/45 bg-transparent flex items-center justify-center text-xs font-extrabold text-transparent transition-all shrink-0">✓</span>
           <span class="ing-label text-[13.5px] font-semibold ${currentMultiplier > 1 ? 'text-[#F3CB69]' : 'text-[#F7EFE1]'} leading-snug">${scaledText}</span>
         `;
-
         row.onclick = () => {
           row.classList.toggle('checked');
           const cb = row.querySelector('.check-box');
@@ -1714,21 +1699,15 @@
             cb.classList.add('text-transparent');
           }
         };
-
         row.appendChild(left);
-
         if (imgUrl) {
           const bottleBtn = document.createElement('button');
           bottleBtn.type = 'button';
           bottleBtn.className = 'relative z-10 shrink-0 px-2.5 py-1 rounded-lg bg-[#F3CB69]/12 hover:bg-[#F3CB69] text-[#F3CB69] hover:text-[#2D070B] border border-[#F3CB69]/40 text-[11px] font-bold transition-all';
           bottleBtn.innerHTML = '📷 Xem chai';
-          bottleBtn.onclick = (e) => {
-            e.stopPropagation();
-            openIngredientModal(rawItem, imgUrl);
-          };
+          bottleBtn.onclick = (e) => { e.stopPropagation(); openIngredientModal(rawItem, imgUrl); };
           row.appendChild(bottleBtn);
         }
-
         box.appendChild(row);
       });
     }
@@ -1736,13 +1715,7 @@
     function renderSteps(instructions) {
       const stepsContainer = document.getElementById('sheet-steps');
       stepsContainer.innerHTML = '';
-
-      const rawSteps = instructions
-        .split('.')
-        .map(s => s.trim())
-        .filter(s => s.length > 0);
-
-      rawSteps.forEach((stepText, idx) => {
+      instructions.split('.').map(s => s.trim()).filter(Boolean).forEach((stepText, idx) => {
         const stepEl = document.createElement('div');
         stepEl.className = 'step-row flex items-start gap-3 p-3 rounded-xl cursor-pointer select-none';
         stepEl.innerHTML = `
@@ -1755,52 +1728,26 @@
     }
 
     function getDrinkMeta(name, cat, method) {
-      const lowerName = name.toLowerCase();
-      const lowerCat = cat.toLowerCase();
-      const lowerMethod = method.toLowerCase();
-
-      let glass = 'Highball / Collins';
-      let ice = 'Đá viên (Cubed)';
-      let time = '45 giây';
-
-      if (lowerName.includes('spritz')) {
-        glass = 'Wine / Spritz';
-      } else if (lowerName.includes('martini') || lowerName.includes('daiquiri') || lowerName.includes('pink lady') || lowerName.includes('margarita') || lowerName.includes('blood and sand')) {
-        glass = 'Coupe / Martini';
-        ice = 'Không đá (Lọc lạnh)';
-        time = '60 giây';
+      const lowerName = name.toLowerCase(), lowerCat = cat.toLowerCase(), lowerMethod = method.toLowerCase();
+      let glass = 'Highball / Collins', ice = 'Đá viên (Cubed)', time = '45 giây';
+      if (lowerName.includes('spritz')) glass = 'Wine / Spritz';
+      else if (lowerName.includes('martini') || lowerName.includes('daiquiri') || lowerName.includes('pink lady') || lowerName.includes('margarita') || lowerName.includes('blood and sand')) {
+        glass = 'Coupe / Martini'; ice = 'Không đá (Lọc lạnh)'; time = '60 giây';
       } else if (lowerName.includes('old fashioned') || lowerName.includes('negroni') || lowerName.includes('god father') || lowerName.includes('whiskey sour') || lowerName.includes('vodka sour')) {
-        glass = 'Rocks (Old Fashioned)';
-        ice = 'Đá viên / Đá khối';
-        time = '60 giây';
-      } else if (lowerName.includes('hurricane')) {
-        glass = 'Hurricane';
-      } else if (lowerCat.includes('shot')) {
-        glass = 'Shot Glass';
-        ice = 'Không đá';
-        time = '30 giây';
-      } else if (lowerCat.includes('beer')) {
-        glass = 'Beer Mug / Highball';
-        time = '30 giây';
-      } else if (lowerMethod.includes('blend') || lowerMethod.includes('puree')) {
-        ice = 'Đá xay (Blended)';
-        time = '60 giây';
-      } else if (lowerMethod.includes('double shake')) {
-        time = '75 giây';
-      }
-
+        glass = 'Rocks (Old Fashioned)'; ice = 'Đá viên / Đá khối'; time = '60 giây';
+      } else if (lowerName.includes('hurricane')) glass = 'Hurricane';
+      else if (lowerCat.includes('shot')) { glass = 'Shot Glass'; ice = 'Không đá'; time = '30 giây'; }
+      else if (lowerCat.includes('beer')) { glass = 'Beer Mug / Highball'; time = '30 giây'; }
+      else if (lowerMethod.includes('blend') || lowerMethod.includes('puree')) { ice = 'Đá xay (Blended)'; time = '60 giây'; }
+      else if (lowerMethod.includes('double shake')) time = '75 giây';
       return { glass, ice, time };
     }
 
     function showDetail(name, cat, method, ingredients, instructions, garnish) {
       currentRecipeData = { name, cat, method, ingredients, instructions, garnish };
       applyMultiplier(1);
-
       const cards = Array.from(document.querySelectorAll('.drink-card'));
-      const idx = cards.findIndex(c => {
-        const h3 = c.querySelector('h3');
-        return h3 && h3.innerText.trim() === name;
-      });
+      const idx = cards.findIndex(c => { const h3 = c.querySelector('h3'); return h3 && h3.innerText.trim() === name; });
       const ticketNo = idx >= 0 ? String(idx + 1).padStart(2, '0') : '01';
       const upperCat = cat.toUpperCase();
       let classLabel = 'CLASS A';
@@ -1813,20 +1760,13 @@
       document.getElementById('sheet-title').innerText = name;
       document.getElementById('sheet-category').innerText = `NO.${ticketNo} • ${classLabel} • ${shortCat}`;
       document.getElementById('sheet-method').innerText = method;
-
       const meta = getDrinkMeta(name, cat, method);
       document.getElementById('sheet-glass').innerText = meta.glass;
       document.getElementById('sheet-ice').innerText = meta.ice;
       document.getElementById('sheet-time').innerText = meta.time;
 
       const thumbEl = document.getElementById('sheet-thumb-img');
-      if (thumbEl) {
-        thumbEl.onerror = function() {
-          this.onerror = null;
-          this.src = 'bird.jpg';
-        };
-        thumbEl.src = drinkImages[name] || 'bird.jpg';
-      }
+      if (thumbEl) { thumbEl.onerror = function() { this.onerror = null; this.src = 'bird.jpg'; }; thumbEl.src = drinkImages[name] || 'bird.jpg'; }
 
       renderIngredients(ingredients);
       renderSteps(instructions);
@@ -1848,9 +1788,7 @@
     function closeSheet() {
       document.getElementById('recipe-sheet').classList.remove('sheet-open');
       document.getElementById('recipe-sheet').classList.add('sheet-closed');
-      setTimeout(() => {
-        document.getElementById('sheet-overlay').classList.add('hidden');
-      }, 300);
+      setTimeout(() => { document.getElementById('sheet-overlay').classList.add('hidden'); }, 300);
     }
 
     function openIngredientModal(name, imgSrc) {
@@ -1867,14 +1805,10 @@
     function openDrinkPhotoModal() {
       if (!currentRecipeData) return;
       const name = currentRecipeData.name;
-      const imgSrc = drinkImages[name] || 'bird.jpg';
       document.getElementById('drink-modal-title').innerText = name;
       const imgEl = document.getElementById('drink-modal-img');
-      imgEl.onerror = function() {
-        this.onerror = null;
-        this.src = 'bird.jpg';
-      };
-      imgEl.src = imgSrc;
+      imgEl.onerror = function() { this.onerror = null; this.src = 'bird.jpg'; };
+      imgEl.src = drinkImages[name] || 'bird.jpg';
       document.getElementById('drink-modal').classList.remove('hidden');
     }
 
@@ -1889,61 +1823,402 @@
       updateScreenTrainPath();
       requestAnimationFrame(updateScreenTrainPath);
       startTrainSmokeEmitter();
-
       window.addEventListener('resize', updateScreenTrainPath);
     });
   </script>
 
+  <!-- MINI-GAME CHÉM HOA QUẢ (3 TIM - TRÚNG BOM TRỪ 1 TIM) -->
+  <script>
+    (function () {
+      const modal = document.getElementById('fruit-game-modal');
+      const canvas = document.getElementById('fg-canvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('fg-score');
+      const bestEl = document.getElementById('fg-best');
+      const livesEl = document.getElementById('fg-lives');
+      const startScreen = document.getElementById('fg-start-screen');
+      const overScreen = document.getElementById('fg-gameover-screen');
+      const overTitle = document.getElementById('fg-over-title');
+      const overDesc = document.getElementById('fg-over-desc');
+
+      const FRUITS = [
+        { emoji: '🍉', color: '#ff3b4a', r: 34 },
+        { emoji: '🍊', color: '#ff9800', r: 30 },
+        { emoji: '🍋', color: '#ffe033', r: 28 },
+        { emoji: '🍎', color: '#e53935', r: 29 },
+        { emoji: '🥝', color: '#8bc34a', r: 28 },
+        { emoji: '🍍', color: '#fbc02d', r: 33 },
+        { emoji: '🍓', color: '#ff4066', r: 27 }
+      ];
+
+      let w = 0, h = 0, rafId = null, lastTime = 0;
+      let running = false, pointerDown = false;
+      let score = 0, lives = 3, spawnTimer = 0.5;
+      let best = parseInt(localStorage.getItem('train1881_fruit_best') || '0', 10);
+      let items = [], halves = [], particles = [], popups = [], trail = [];
+      let combo = 0, comboTimer = 0;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function renderLives() {
+        livesEl.innerHTML = [0, 1, 2]
+          .map(i => `<span style="opacity:${i < lives ? 1 : 0.2}">❤️</span>`)
+          .join('');
+      }
+
+      function spawnWave() {
+        const count = 1 + Math.floor(Math.random() * 2) + (score > 15 ? 1 : 0);
+        for (let i = 0; i < count; i++) {
+          const isBomb = Math.random() < Math.min(0.12 + score * 0.002, 0.24);
+          const f = isBomb
+            ? { emoji: '💣', color: '#ff5722', r: 30, isBomb: true }
+            : { ...FRUITS[Math.floor(Math.random() * FRUITS.length)], isBomb: false };
+          const x = 50 + Math.random() * Math.max(100, w - 100);
+          const targetX = w * 0.25 + Math.random() * w * 0.5;
+          items.push({
+            ...f, x, y: h + 45,
+            vx: (targetX - x) * (0.45 + Math.random() * 0.35),
+            vy: -(h * (0.72 + Math.random() * 0.2)),
+            g: h * 0.72, angle: Math.random() * Math.PI * 2,
+            vAngle: (Math.random() - 0.5) * 4, sliced: false
+          });
+        }
+      }
+
+      function splash(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 90 + Math.random() * 240;
+          particles.push({
+            x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            r: 3 + Math.random() * 4, color, life: 0.45 + Math.random() * 0.25
+          });
+        }
+      }
+
+      function endGame(reason) {
+        running = false;
+        if (score > best) {
+          best = score;
+          localStorage.setItem('train1881_fruit_best', String(best));
+          bestEl.textContent = 'Kỷ lục: ' + best;
+        }
+        overTitle.textContent = reason === 'bomb' ? '💥 BÙM!' : 'Hết lượt!';
+        overDesc.innerHTML = reason === 'bomb'
+          ? `Bạn hết sạch 3 tim do chém trúng bom!<br>Điểm: <b>${score}</b>`
+          : `Bạn đã hết 3 tim.<br>Điểm: <b>${score}</b>`;
+        overScreen.classList.remove('hidden');
+      }
+
+      function checkSlice(x, y) {
+        if (!running) return;
+        for (const it of items) {
+          if (it.sliced) continue;
+          if (Math.hypot(x - it.x, y - it.y) < it.r + 14) {
+            it.sliced = true;
+            if (it.isBomb) {
+              splash(it.x, it.y, '#ff5722', 24);
+              combo = 0;
+              lives--;
+              renderLives();
+              popups.push({ text: '💥 -1 TIM!', x: it.x, y: it.y - 20, life: 0.9 });
+              if (lives <= 0) {
+                endGame('bomb');
+                return;
+              }
+              continue;
+            }
+            combo++;
+            comboTimer = 0.28;
+            score += combo >= 3 ? combo : 1;
+            scoreEl.textContent = String(score);
+            splash(it.x, it.y, it.color, 14);
+            halves.push(
+              { emoji: it.emoji, x: it.x - 6, y: it.y, vx: it.vx - 90, vy: it.vy - 60, g: it.g, side: -1, angle: it.angle, vAngle: -4, life: 1.1 },
+              { emoji: it.emoji, x: it.x + 6, y: it.y, vx: it.vx + 90, vy: it.vy - 60, g: it.g, side: 1, angle: it.angle, vAngle: 4, life: 1.1 }
+            );
+            if (combo >= 3) popups.push({ text: `COMBO x${combo}!`, x: it.x, y: it.y - 20, life: 0.75 });
+          }
+        }
+      }
+
+      function loop(ts) {
+        if (modal.classList.contains('hidden')) return;
+        const dt = Math.min(0.033, (ts - lastTime) / 1000 || 0.016);
+        lastTime = ts;
+        ctx.clearRect(0, 0, w, h);
+
+        if (running) {
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            spawnWave();
+            spawnTimer = Math.max(0.75, 1.55 - score * 0.015);
+          }
+          if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 0; }
+        }
+
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.x += it.vx * dt; it.y += it.vy * dt; it.vy += it.g * dt; it.angle += it.vAngle * dt;
+          if (it.sliced) { items.splice(i, 1); continue; }
+          if (it.y > h + 70 && it.vy > 0) {
+            items.splice(i, 1);
+            if (running && !it.isBomb) {
+              lives--; renderLives();
+              if (lives <= 0) endGame('miss');
+            }
+            continue;
+          }
+          ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.angle);
+          ctx.font = `${it.r * 2}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(it.emoji, 0, 0); ctx.restore();
+        }
+
+        for (let i = halves.length - 1; i >= 0; i--) {
+          const hf = halves[i];
+          hf.x += hf.vx * dt; hf.y += hf.vy * dt; hf.vy += hf.g * dt; hf.angle += hf.vAngle * dt; hf.life -= dt;
+          if (hf.life <= 0) { halves.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = Math.max(0, hf.life); ctx.translate(hf.x, hf.y); ctx.rotate(hf.angle);
+          ctx.beginPath(); ctx.rect(hf.side < 0 ? -45 : 0, -45, 45, 90); ctx.clip();
+          ctx.font = '60px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(hf.emoji, 0, 0); ctx.restore();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.life -= dt;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pp = popups[i];
+          pp.y -= 55 * dt; pp.life -= dt;
+          if (pp.life <= 0) { popups.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = Math.max(0, pp.life); ctx.font = 'bold 22px sans-serif';
+          ctx.fillStyle = '#F8D872'; ctx.textAlign = 'center'; ctx.fillText(pp.text, pp.x, pp.y); ctx.restore();
+        }
+
+        if (trail.length > 1) {
+          ctx.save(); ctx.lineCap = 'round';
+          for (let i = 1; i < trail.length; i++) {
+            ctx.strokeStyle = `rgba(255, 245, 200, ${i / trail.length})`;
+            ctx.lineWidth = (i / trail.length) * 8;
+            ctx.beginPath(); ctx.moveTo(trail[i - 1].x, trail[i - 1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        trail.forEach(p => p.age += dt);
+        trail = trail.filter(p => p.age < 0.14);
+
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function onMove(e) {
+        if (!pointerDown || !running) return;
+        const rect = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        const x = pt.clientX - rect.left, y = pt.clientY - rect.top;
+        trail.push({ x, y, age: 0 });
+        checkSlice(x, y);
+      }
+
+      canvas.addEventListener('mousedown', (e) => { pointerDown = true; onMove(e); });
+      canvas.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', () => { pointerDown = false; });
+      canvas.addEventListener('touchstart', (e) => { pointerDown = true; onMove(e); }, { passive: true });
+      canvas.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', () => { pointerDown = false; });
+      window.addEventListener('resize', resize);
+
+      window.openFruitGame = function () {
+        modal.classList.remove('hidden');
+        resize();
+        bestEl.textContent = 'Kỷ lục: ' + best;
+        startScreen.classList.remove('hidden');
+        overScreen.classList.add('hidden');
+        lastTime = performance.now();
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      };
+
+      window.startFruitGame = function () {
+        running = true;
+        score = 0; lives = 3; spawnTimer = 0.4; combo = 0; comboTimer = 0;
+        items = []; halves = []; particles = []; popups = []; trail = [];
+        scoreEl.textContent = '0';
+        renderLives();
+        startScreen.classList.add('hidden');
+        overScreen.classList.add('hidden');
+      };
+
+      window.closeFruitGame = function () {
+        running = false;
+        cancelAnimationFrame(rafId);
+        modal.classList.add('hidden');
+      };
+    })();
+  </script>
+
+  <!-- MINI-GAME QUIZ ĐOÁN CÔNG THỨC -->
+  <script>
+    (function () {
+      let quizBank = [];
+      let currentCorrect = null;
+      let locked = false;
+      let score = 0;
+      let streak = 0;
+      let best = parseInt(localStorage.getItem('train1881_quiz_best') || '0', 10);
+
+      function buildQuizBank() {
+        const list = [];
+        document.querySelectorAll('.drink-card').forEach(card => {
+          const raw = card.getAttribute('onclick') || '';
+          const m = raw.match(/showDetail\('([^']+)',\s*'([^']+)',\s*'([^']+)',\s*(\[[^\]]+\])/);
+          if (!m) return;
+          try {
+            const name = m[1];
+            const cat = m[2];
+            const ingredients = Function('return ' + m[4])();
+            if (Array.isArray(ingredients) && ingredients.length >= 2) {
+              list.push({
+                name,
+                cat,
+                shortIng: ingredients.slice(0, 4).join(' • ') + (ingredients.length > 4 ? ' • ...' : '')
+              });
+            }
+          } catch (e) {}
+        });
+        return list;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function updateHud() {
+        document.getElementById('quiz-score').textContent = String(score);
+        document.getElementById('quiz-streak').textContent = String(streak);
+        document.getElementById('quiz-best').textContent = String(best);
+      }
+
+      window.openQuizGame = function () {
+        if (quizBank.length < 4) quizBank = buildQuizBank();
+        score = 0;
+        streak = 0;
+        updateHud();
+        document.getElementById('quiz-game-modal').classList.remove('hidden');
+        nextQuizQuestion();
+      };
+
+      window.closeQuizGame = function () {
+        document.getElementById('quiz-game-modal').classList.add('hidden');
+      };
+
+      window.nextQuizQuestion = function () {
+        locked = false;
+        const feedback = document.getElementById('quiz-feedback');
+        const nextBtn = document.getElementById('quiz-next-btn');
+        feedback.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+
+        if (quizBank.length < 4) return;
+        const target = quizBank[Math.floor(Math.random() * quizBank.length)];
+        currentCorrect = target;
+
+        const wrongPool = shuffle(quizBank.filter(x => x.name !== target.name)).slice(0, 3);
+        const options = shuffle([target, ...wrongPool]);
+
+        document.getElementById('quiz-cat').textContent = target.cat.toUpperCase();
+        document.getElementById('quiz-question').textContent = target.name;
+
+        const optBox = document.getElementById('quiz-options');
+        optBox.innerHTML = '';
+        options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt w-full text-left px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#F3CB69]/30 text-[12.5px] font-medium text-[#F7EFE1] leading-snug transition-all active:scale-[0.99]';
+          btn.innerHTML = `<span class="font-extrabold text-[#F3CB69] mr-1.5">${String.fromCharCode(65 + idx)}.</span> ${opt.shortIng}`;
+          btn.onclick = () => selectQuizAnswer(btn, opt.name === target.name);
+          optBox.appendChild(btn);
+        });
+      };
+
+      function selectQuizAnswer(btn, isCorrect) {
+        if (locked) return;
+        locked = true;
+
+        const feedback = document.getElementById('quiz-feedback');
+        const nextBtn = document.getElementById('quiz-next-btn');
+        const allBtns = document.querySelectorAll('.quiz-opt');
+
+        allBtns.forEach(b => {
+          b.disabled = true;
+          if (b.textContent.includes(currentCorrect.shortIng)) {
+            b.classList.add('!bg-emerald-600/35', '!border-emerald-400', '!text-white');
+          }
+        });
+
+        if (isCorrect) {
+          score += 1;
+          streak += 1;
+          if (score > best) {
+            best = score;
+            localStorage.setItem('train1881_quiz_best', String(best));
+          }
+          feedback.className = 'mt-4 p-3 rounded-xl text-xs font-bold text-center border bg-emerald-600/20 border-emerald-400/50 text-emerald-200';
+          feedback.textContent = streak >= 3 ? `✅ Chuẩn bài! Chuỗi ${streak} câu liên tiếp 🔥` : '✅ Chính xác! Bạn thuộc bài rồi đấy.';
+        } else {
+          streak = 0;
+          btn.classList.add('!bg-red-600/35', '!border-red-400');
+          feedback.className = 'mt-4 p-3 rounded-xl text-xs font-bold text-center border bg-red-600/20 border-red-400/50 text-red-200';
+          feedback.textContent = `❌ Chưa đúng rồi! Xem đáp án tô xanh phía trên nhé.`;
+        }
+
+        updateHud();
+        nextBtn.classList.remove('hidden');
+      }
+    })();
+  </script>
+
   <script>
     const CHECK_INTERVAL = 12 * 60 * 60 * 1000;
-
     async function checkAndReloadIfUpdated() {
       const recipeSheet = document.getElementById('recipe-sheet');
-      if (recipeSheet && recipeSheet.classList.contains('sheet-open')) {
-        return;
-      }
-
+      if (recipeSheet && recipeSheet.classList.contains('sheet-open')) return;
       const lastCheck = parseInt(localStorage.getItem('train1881_last_check') || '0', 10);
       const now = Date.now();
-      if (now - lastCheck < CHECK_INTERVAL) {
-        return;
-      }
-
+      if (now - lastCheck < CHECK_INTERVAL) return;
       localStorage.setItem('train1881_last_check', String(now));
-
       try {
-        const response = await fetch(window.location.pathname + '?t=' + now, {
-          cache: 'no-store'
-        });
+        const response = await fetch(window.location.pathname + '?t=' + now, { cache: 'no-store' });
         if (!response.ok) return;
-
         const latestHtml = await response.text();
         const savedHash = localStorage.getItem('train1881_page_version');
         const currentHash = String(latestHtml.length) + '_' + latestHtml.slice(-300);
-
         if (savedHash && savedHash !== currentHash) {
           localStorage.setItem('train1881_page_version', currentHash);
           window.location.reload();
           return;
         }
         localStorage.setItem('train1881_page_version', currentHash);
-      } catch (e) {
-        // Bỏ qua nếu quầy đang mất mạng
-      }
+      } catch (e) {}
     }
-
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        checkAndReloadIfUpdated();
-      }
+      if (document.visibilityState === 'visible') checkAndReloadIfUpdated();
     });
-
     setInterval(checkAndReloadIfUpdated, CHECK_INTERVAL);
-
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
   </script>
 </body>
