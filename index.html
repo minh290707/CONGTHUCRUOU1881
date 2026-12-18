@@ -1222,35 +1222,48 @@
     </div>
   </div>
 
-  <!-- OVERLAY MINI-GAME QUIZ ĐOÁN CÔNG THỨC -->
+    <!-- OVERLAY MINI-GAME QUIZ TỔNG HỢP (3 DẠNG • KHÔNG TRÙNG LẶP) -->
   <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#3A0C12] via-[#22070B] to-[#140406] border border-[#F3CB69]/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden">
+    <div class="w-full max-w-md max-h-[92vh] flex flex-col rounded-3xl bg-gradient-to-b from-[#3A0C12] via-[#22070B] to-[#140406] border border-[#F3CB69]/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#F3CB69]/20">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#F3CB69]/20 shrink-0">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#F3CB69]/80">Đào tạo Bar • The Train 1881</span>
-          <h3 class="font-serif font-bold text-xl text-[#F8D872] leading-tight">Quiz Đoán Công Thức</h3>
+          <h3 class="font-serif font-bold text-xl text-[#F8D872] leading-tight">Quiz Kiểm Tra Toàn Bộ</h3>
         </div>
-        <button type="button" onclick="closeQuizGame()"
-          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-[#F3CB69]/40 text-[#F3CB69] text-lg font-bold flex items-center justify-center active:scale-95">
-          &times;
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="quiz-finish-btn" type="button" onclick="finishQuizGame()"
+            class="px-3 py-1.5 rounded-full bg-red-600/25 hover:bg-red-600/45 border border-red-400/50 text-red-200 text-[11px] font-extrabold active:scale-95 transition-all">
+            Kết thúc
+          </button>
+          <button type="button" onclick="closeQuizGame()"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-[#F3CB69]/40 text-[#F3CB69] text-lg font-bold flex items-center justify-center active:scale-95">
+            &times;
+          </button>
+        </div>
       </div>
 
-      <!-- Điểm & Chuỗi -->
-      <div class="flex items-center justify-between px-5 py-2.5 bg-black/30 text-xs font-bold border-b border-[#F3CB69]/15">
-        <div class="text-[#F7EFE1]">Điểm: <span id="quiz-score" class="text-[#F3CB69]">0</span></div>
-        <div class="text-[#F7EFE1]">Chuỗi: <span id="quiz-streak" class="text-emerald-400">0</span> 🔥</div>
-        <div class="text-[#F7EFE1]/70">Kỷ lục: <span id="quiz-best" class="text-[#F3CB69]">0</span></div>
+      <!-- Thanh trạng thái: Tiến độ, Đúng, Sai, Chuỗi -->
+      <div class="grid grid-cols-4 gap-1 px-4 py-2.5 bg-black/35 text-[11px] font-bold text-center border-b border-[#F3CB69]/15 shrink-0">
+        <div class="text-[#F7EFE1]/85">Câu: <span id="quiz-progress" class="text-[#F3CB69]">0/0</span></div>
+        <div class="text-emerald-300">Đúng: <span id="quiz-correct">0</span></div>
+        <div class="text-red-300">Sai: <span id="quiz-wrong">0</span></div>
+        <div class="text-[#F7EFE1]">Chuỗi: <span id="quiz-streak" class="text-[#F3CB69]">0</span>🔥</div>
       </div>
 
-      <!-- Nội dung câu hỏi -->
-      <div class="p-5">
+      <!-- Màn hình đang làm bài -->
+      <div id="quiz-play-view" class="p-5 overflow-y-auto no-scrollbar flex-1">
         <div class="text-center mb-4">
           <span id="quiz-cat" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F3CB69]/15 text-[#F3CB69] border border-[#F3CB69]/35 mb-2">
             COCKTAIL
           </span>
-          <p class="text-xs text-[#F7EFE1]/75 mb-1">Công thức chuẩn của món này gồm những gì?</p>
+          <p id="quiz-prompt" class="text-xs text-[#F7EFE1]/75 mb-1.5">Công thức chuẩn của món này gồm những gì?</p>
+
+          <!-- Khung ảnh cho câu hỏi nhận diện chai / ly -->
+          <div id="quiz-media-wrap" class="hidden w-44 h-44 mx-auto my-2.5 rounded-2xl bg-black/45 border border-[#F3CB69]/35 overflow-hidden p-2 flex items-center justify-center">
+            <img id="quiz-media-img" src="" alt="Hình câu hỏi" class="w-full h-full object-contain rounded-lg">
+          </div>
+
           <h4 id="quiz-question" class="font-serif italic font-bold text-2xl text-[#FFF9E6]">--</h4>
         </div>
 
@@ -1262,6 +1275,41 @@
           class="hidden w-full mt-4 py-3 rounded-xl bg-gradient-to-r from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] text-sm font-extrabold uppercase tracking-wider shadow-lg active:scale-[0.98] transition-all">
           Câu tiếp theo →
         </button>
+      </div>
+
+      <!-- Màn hình tổng kết cuối bài -->
+      <div id="quiz-summary-view" class="hidden p-6 text-center overflow-y-auto">
+        <div class="text-4xl mb-2" id="quiz-sum-emoji">🏆</div>
+        <h4 class="font-serif font-bold text-2xl text-[#F8D872] mb-1">Kết quả bài kiểm tra</h4>
+        <p id="quiz-sum-rank" class="text-xs font-semibold text-[#F7EFE1]/80 mb-5">--</p>
+
+        <div class="grid grid-cols-3 gap-2.5 mb-5">
+          <div class="p-3 rounded-2xl bg-emerald-600/20 border border-emerald-400/40">
+            <div class="text-[10px] font-bold uppercase text-emerald-300">Đúng</div>
+            <div id="quiz-sum-correct" class="text-2xl font-extrabold text-emerald-200">0</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-red-600/20 border border-red-400/40">
+            <div class="text-[10px] font-bold uppercase text-red-300">Sai</div>
+            <div id="quiz-sum-wrong" class="text-2xl font-extrabold text-red-200">0</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-[#F3CB69]/15 border border-[#F3CB69]/40">
+            <div class="text-[10px] font-bold uppercase text-[#F3CB69]">Tỷ lệ</div>
+            <div id="quiz-sum-percent" class="text-2xl font-extrabold text-[#FFF9E6]">0%</div>
+          </div>
+        </div>
+
+        <p id="quiz-sum-detail" class="text-xs text-[#F7EFE1]/70 mb-5"></p>
+
+        <div class="flex gap-2.5">
+          <button type="button" onclick="closeQuizGame()"
+            class="flex-1 py-3 rounded-xl bg-white/10 border border-[#F3CB69]/35 text-sm font-bold text-[#F7EFE1]">
+            Đóng
+          </button>
+          <button type="button" onclick="openQuizGame()"
+            class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] text-sm font-extrabold uppercase tracking-wider shadow-lg active:scale-95">
+            Làm lại bài mới
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1480,7 +1528,7 @@
       'Long Island Iced Tea': 'longisland.jpg', 'Sangria': 'sangria.jpg', 'Pink Lady': 'lady.jpg',
       'Pina Colada': 'pina.jpg', 'Pornstar Martini': 'matini.jpg', 'Paloma': 'paloma.jpg',
       'Old Fashioned': 'old.jpg', 'Negroni': 'negroni.jpg', 'Dry Martini': 'drymatini.jpg',
-      'Vodka Sour': 'vodkasour.jpg', 'Whiskey Sour': 'vodkasour.jpg', 'Seoul Peach Cloud': 'cloud.jpg',
+      'Vodka Sour': 'vodkasour.jpg', 'Whiskey Sour': 'wsour.jpg', 'Seoul Peach Cloud': 'cloud.jpg',
       'Blooming Kiss': 'kiss.jpg', 'Redrum Margarita': 'redrum.jpg', 'Cry On Sofa': 'sofa.jpg',
       'Frozen Citrus Cocktail': 'frozenci.jpg', 'Cốm Hà Nội': 'comcocktail.jpg', 'Mango Shake Mule': 'mangoshake.jpg',
       'Frozen Citrus': 'frozenci.jpg', 'Watermelon Spritz': 'watermelonspritz.jpg', 'Blue Lagoon': 'bluelagoon.jpg',
@@ -2064,38 +2112,19 @@
     })();
   </script>
 
-  <!-- MINI-GAME QUIZ ĐOÁN CÔNG THỨC -->
+    <!-- MINI-GAME QUIZ TỔNG HỢP (3 DẠNG • FISHER-YATES • KHÔNG TRÙNG LẶP) -->
   <script>
     (function () {
-      let quizBank = [];
-      let currentCorrect = null;
-      let locked = false;
-      let score = 0;
+      let quizPool = [];
+      let totalQuestions = 0;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
       let streak = 0;
-      let best = parseInt(localStorage.getItem('train1881_quiz_best') || '0', 10);
+      let currentQ = null;
+      let locked = false;
 
-      function buildQuizBank() {
-        const list = [];
-        document.querySelectorAll('.drink-card').forEach(card => {
-          const raw = card.getAttribute('onclick') || '';
-          const m = raw.match(/showDetail\('([^']+)',\s*'([^']+)',\s*'([^']+)',\s*(\[[^\]]+\])/);
-          if (!m) return;
-          try {
-            const name = m[1];
-            const cat = m[2];
-            const ingredients = Function('return ' + m[4])();
-            if (Array.isArray(ingredients) && ingredients.length >= 2) {
-              list.push({
-                name,
-                cat,
-                shortIng: ingredients.slice(0, 4).join(' • ') + (ingredients.length > 4 ? ' • ...' : '')
-              });
-            }
-          } catch (e) {}
-        });
-        return list;
-      }
-
+      // Thuật toán xáo trộn Fisher-Yates
       function shuffle(arr) {
         const a = [...arr];
         for (let i = a.length - 1; i > 0; i--) {
@@ -2105,18 +2134,117 @@
         return a;
       }
 
+      function titleCase(str) {
+        return str.replace(/(^|\s)\S/g, (t) => t.toUpperCase());
+      }
+
+      function buildAllQuestions() {
+        const recipeItems = [];
+        document.querySelectorAll('.drink-card').forEach(card => {
+          const raw = card.getAttribute('onclick') || '';
+          const m = raw.match(/showDetail\('([^']+)',\s*'([^']+)',\s*'([^']+)',\s*(\[[^\]]+\])/);
+          if (!m) return;
+          try {
+            const name = m[1];
+            const cat = m[2];
+            const ingredients = Function('return ' + m[4])();
+            if (Array.isArray(ingredients) && ingredients.length >= 2) {
+              recipeItems.push({
+                name,
+                cat,
+                shortIng: ingredients.slice(0, 4).join(' • ') + (ingredients.length > 4 ? ' • ...' : '')
+              });
+            }
+          } catch (e) {}
+        });
+
+        const pool = [];
+
+        // Dạng 1: Đoán công thức (hiện tên món -> chọn nguyên liệu)
+        recipeItems.forEach(item => {
+          const wrongs = shuffle(recipeItems.filter(x => x.name !== item.name))
+            .slice(0, 3)
+            .map(x => x.shortIng);
+          if (wrongs.length === 3) {
+            pool.push({
+              type: 'recipe',
+              badge: `CÔNG THỨC • ${item.cat.toUpperCase()}`,
+              prompt: 'Công thức chuẩn của món này gồm những gì?',
+              question: item.name,
+              img: null,
+              correctText: item.shortIng,
+              options: shuffle([item.shortIng, ...wrongs])
+            });
+          }
+        });
+
+        // Dạng 2: Nhận diện chai rượu (từ ingredientImages)
+        const bottleEntries = Object.entries(ingredientImages).map(([key, img]) => ({
+          label: titleCase(key),
+          img
+        }));
+        bottleEntries.forEach(b => {
+          const wrongs = shuffle(bottleEntries.filter(x => x.label !== b.label))
+            .slice(0, 3)
+            .map(x => x.label);
+          if (wrongs.length === 3) {
+            pool.push({
+              type: 'bottle',
+              badge: 'NHẬN DIỆN CHAI RƯỢU',
+              prompt: 'Đây là chai rượu / nguyên liệu nào?',
+              question: '',
+              img: b.img,
+              correctText: b.label,
+              options: shuffle([b.label, ...wrongs])
+            });
+          }
+        });
+
+        // Dạng 3: Nhận diện ly rượu thành phẩm (từ drinkImages)
+        const drinkEntries = Object.entries(drinkImages).map(([name, img]) => ({ name, img }));
+        // Loại bỏ tên trùng ảnh nếu muốn chặt chẽ vẫn giữ tên món để nhân viên nhớ mặt ly
+        drinkEntries.forEach(d => {
+          const wrongs = shuffle(drinkEntries.filter(x => x.name !== d.name))
+            .slice(0, 3)
+            .map(x => x.name);
+          if (wrongs.length === 3) {
+            pool.push({
+              type: 'drink',
+              badge: 'NHẬN DIỆN LY THÀNH PHẨM',
+              prompt: 'Ly đồ uống trong ảnh là món nào?',
+              question: '',
+              img: d.img,
+              correctText: d.name,
+              options: shuffle([d.name, ...wrongs])
+            });
+          }
+        });
+
+        return shuffle(pool);
+      }
+
       function updateHud() {
-        document.getElementById('quiz-score').textContent = String(score);
+        document.getElementById('quiz-progress').textContent = `${answeredCount}/${totalQuestions}`;
+        document.getElementById('quiz-correct').textContent = String(correctCount);
+        document.getElementById('quiz-wrong').textContent = String(wrongCount);
         document.getElementById('quiz-streak').textContent = String(streak);
-        document.getElementById('quiz-best').textContent = String(best);
       }
 
       window.openQuizGame = function () {
-        if (quizBank.length < 4) quizBank = buildQuizBank();
-        score = 0;
+        quizPool = buildAllQuestions();
+        totalQuestions = quizPool.length;
+        answeredCount = 0;
+        correctCount = 0;
+        wrongCount = 0;
         streak = 0;
-        updateHud();
+        locked = false;
+
+        document.getElementById('quiz-play-view').classList.remove('hidden');
+        document.getElementById('quiz-summary-view').classList.add('hidden');
+        document.getElementById('quiz-finish-btn').classList.remove('hidden');
         document.getElementById('quiz-game-modal').classList.remove('hidden');
+
+        updateHud();
         nextQuizQuestion();
       };
 
@@ -2125,30 +2253,58 @@
       };
 
       window.nextQuizQuestion = function () {
+        if (quizPool.length === 0) {
+          finishQuizGame();
+          return;
+        }
         locked = false;
+        currentQ = quizPool.pop(); // Rút 1 câu ra khỏi mảng -> không bao giờ trùng lặp
+
         const feedback = document.getElementById('quiz-feedback');
         const nextBtn = document.getElementById('quiz-next-btn');
         feedback.classList.add('hidden');
         nextBtn.classList.add('hidden');
 
-        if (quizBank.length < 4) return;
-        const target = quizBank[Math.floor(Math.random() * quizBank.length)];
-        currentCorrect = target;
+        document.getElementById('quiz-cat').textContent = currentQ.badge;
+        document.getElementById('quiz-prompt').textContent = currentQ.prompt;
 
-        const wrongPool = shuffle(quizBank.filter(x => x.name !== target.name)).slice(0, 3);
-        const options = shuffle([target, ...wrongPool]);
+        const mediaWrap = document.getElementById('quiz-media-wrap');
+        const mediaImg = document.getElementById('quiz-media-img');
+        const qTextEl = document.getElementById('quiz-question');
 
-        document.getElementById('quiz-cat').textContent = target.cat.toUpperCase();
-        document.getElementById('quiz-question').textContent = target.name;
+               if (currentQ.img) {
+          mediaImg.onerror = function () {
+            this.onerror = null;
+            // Không lấy bird.jpg thế vào nữa -> tự bỏ qua câu bị lỗi ảnh và chuyển câu tiếp theo
+            if (quizPool.length > 0) {
+              totalQuestions = Math.max(0, totalQuestions - 1);
+              updateHud();
+              nextQuizQuestion();
+            } else {
+              mediaWrap.classList.add('hidden');
+              qTextEl.textContent = `Thiếu ảnh: ${currentQ.img}`;
+              qTextEl.classList.remove('hidden');
+            }
+          };
+          mediaImg.src = currentQ.img;
+          mediaWrap.classList.remove('hidden');
+          qTextEl.classList.add('hidden');
+        } else {
+          mediaWrap.classList.add('hidden');
+          mediaImg.src = '';
+          qTextEl.textContent = currentQ.question;
+          qTextEl.classList.remove('hidden');
+        }
 
         const optBox = document.getElementById('quiz-options');
         optBox.innerHTML = '';
-        options.forEach((opt, idx) => {
+        currentQ.options.forEach((optText, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
+          btn.dataset.answer = optText;
           btn.className = 'quiz-opt w-full text-left px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#F3CB69]/30 text-[12.5px] font-medium text-[#F7EFE1] leading-snug transition-all active:scale-[0.99]';
-          btn.innerHTML = `<span class="font-extrabold text-[#F3CB69] mr-1.5">${String.fromCharCode(65 + idx)}.</span> ${opt.shortIng}`;
-          btn.onclick = () => selectQuizAnswer(btn, opt.name === target.name);
+          btn.innerHTML = `<span class="font-extrabold text-[#F3CB69] mr-1.5">${String.fromCharCode(65 + idx)}.</span> ${optText}`;
+          btn.onclick = () => selectQuizAnswer(btn, optText === currentQ.correctText);
           optBox.appendChild(btn);
         });
       };
@@ -2156,70 +2312,58 @@
       function selectQuizAnswer(btn, isCorrect) {
         if (locked) return;
         locked = true;
+        answeredCount += 1;
 
         const feedback = document.getElementById('quiz-feedback');
         const nextBtn = document.getElementById('quiz-next-btn');
-        const allBtns = document.querySelectorAll('.quiz-opt');
 
-        allBtns.forEach(b => {
+        document.querySelectorAll('.quiz-opt').forEach(b => {
           b.disabled = true;
-          if (b.textContent.includes(currentCorrect.shortIng)) {
+          if (b.dataset.answer === currentQ.correctText) {
             b.classList.add('!bg-emerald-600/35', '!border-emerald-400', '!text-white');
           }
         });
 
         if (isCorrect) {
-          score += 1;
+          correctCount += 1;
           streak += 1;
-          if (score > best) {
-            best = score;
-            localStorage.setItem('train1881_quiz_best', String(best));
-          }
           feedback.className = 'mt-4 p-3 rounded-xl text-xs font-bold text-center border bg-emerald-600/20 border-emerald-400/50 text-emerald-200';
-          feedback.textContent = streak >= 3 ? `✅ Chuẩn bài! Chuỗi ${streak} câu liên tiếp 🔥` : '✅ Chính xác! Bạn thuộc bài rồi đấy.';
+          feedback.textContent = streak >= 3 ? `✅ Chuẩn bài! Chuỗi ${streak} câu liên tiếp 🔥` : '✅ Chính xác!';
         } else {
+          wrongCount += 1;
           streak = 0;
           btn.classList.add('!bg-red-600/35', '!border-red-400');
           feedback.className = 'mt-4 p-3 rounded-xl text-xs font-bold text-center border bg-red-600/20 border-red-400/50 text-red-200';
-          feedback.textContent = `❌ Chưa đúng rồi! Xem đáp án tô xanh phía trên nhé.`;
+          feedback.textContent = '❌ Chưa đúng! Xem đáp án tô xanh phía trên nhé.';
         }
 
         updateHud();
+        nextBtn.textContent = quizPool.length > 0 ? 'Câu tiếp theo →' : 'Xem kết quả tổng kết →';
         nextBtn.classList.remove('hidden');
       }
-    })();
-  </script>
 
-  <script>
-    const CHECK_INTERVAL = 12 * 60 * 60 * 1000;
-    async function checkAndReloadIfUpdated() {
-      const recipeSheet = document.getElementById('recipe-sheet');
-      if (recipeSheet && recipeSheet.classList.contains('sheet-open')) return;
-      const lastCheck = parseInt(localStorage.getItem('train1881_last_check') || '0', 10);
-      const now = Date.now();
-      if (now - lastCheck < CHECK_INTERVAL) return;
-      localStorage.setItem('train1881_last_check', String(now));
-      try {
-        const response = await fetch(window.location.pathname + '?t=' + now, { cache: 'no-store' });
-        if (!response.ok) return;
-        const latestHtml = await response.text();
-        const savedHash = localStorage.getItem('train1881_page_version');
-        const currentHash = String(latestHtml.length) + '_' + latestHtml.slice(-300);
-        if (savedHash && savedHash !== currentHash) {
-          localStorage.setItem('train1881_page_version', currentHash);
-          window.location.reload();
-          return;
-        }
-        localStorage.setItem('train1881_page_version', currentHash);
-      } catch (e) {}
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') checkAndReloadIfUpdated();
-    });
-    setInterval(checkAndReloadIfUpdated, CHECK_INTERVAL);
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-    }
+      window.finishQuizGame = function () {
+        const done = correctCount + wrongCount;
+        const pct = done > 0 ? Math.round((correctCount / done) * 100) : 0;
+
+        let emoji = '💪';
+        let rank = 'Cần ôn tập thêm sổ tay nhé!';
+        if (pct >= 90 && done > 0) { emoji = '🏆'; rank = 'Xuất sắc! Bậc thầy quầy bar The Train 1881.'; }
+        else if (pct >= 70) { emoji = '🎉'; rank = 'Rất tốt! Nắm khá chắc công thức & hình ảnh.'; }
+        else if (pct >= 50) { emoji = '👍'; rank = 'Khá ổn! Cố gắng thêm chút nữa là thuộc hết.'; }
+
+        document.getElementById('quiz-sum-emoji').textContent = emoji;
+        document.getElementById('quiz-sum-rank').textContent = rank;
+        document.getElementById('quiz-sum-correct').textContent = String(correctCount);
+        document.getElementById('quiz-sum-wrong').textContent = String(wrongCount);
+        document.getElementById('quiz-sum-percent').textContent = `${pct}%`;
+        document.getElementById('quiz-sum-detail').textContent = `Đã làm ${done}/${totalQuestions} câu hỏi (không trùng lặp).`;
+
+        document.getElementById('quiz-play-view').classList.add('hidden');
+        document.getElementById('quiz-summary-view').classList.remove('hidden');
+        document.getElementById('quiz-finish-btn').classList.add('hidden');
+      };
+    })();
   </script>
 </body>
 </html>
