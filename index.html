@@ -1232,6 +1232,9 @@
           <h3 class="font-serif font-bold text-xl text-[#F8D872] leading-tight">Quiz Kiểm Tra Toàn Bộ</h3>
         </div>
         <div class="flex items-center gap-2">
+          <div id="quiz-live-time"
+               class="text-right text-[11px] leading-tight font-mono text-[#F3CB69]/90 tabular-nums whitespace-nowrap">
+          </div>
           <button id="quiz-finish-btn" type="button" onclick="finishQuizGame()"
             class="px-3 py-1.5 rounded-full bg-red-600/25 hover:bg-red-600/45 border border-red-400/50 text-red-200 text-[11px] font-extrabold active:scale-95 transition-all">
             Kết thúc
@@ -2364,6 +2367,18 @@
         document.getElementById('quiz-finish-btn').classList.add('hidden');
       };
     })();
+    
+    function updateQuizLiveTime() {
+  const el = document.getElementById('quiz-live-time');
+  if (!el) return;
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  const date = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+  el.innerHTML = `<div class="font-semibold text-[#F7EFE1]">${time}</div><div class="text-[10px] opacity-75">${date}</div>`;
+}
+updateQuizLiveTime();
+setInterval(updateQuizLiveTime, 1000);
   </script>
 </body>
 </html>
