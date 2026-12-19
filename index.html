@@ -281,7 +281,6 @@
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Viền hoa văn chỉ vàng lồng bên trong */
     .railway-ticket-card::before {
       content: "";
       position: absolute;
@@ -292,7 +291,6 @@
       z-index: 2;
     }
 
-    /* Khía khuyết vé (Ticket Notches) ở 2 bên sườn */
     .railway-ticket-card::after {
       content: "";
       position: absolute;
@@ -319,7 +317,6 @@
       z-index: 5;
     }
 
-    /* Hoa văn góc vintage và lá thông Giáng Sinh */
     .card-corner-decor {
       position: absolute;
       width: 22px;
@@ -334,7 +331,6 @@
     .corner-bl { bottom: 6px; left: 6px; transform: rotate(-90deg); }
     .corner-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
 
-    /* Khung ảnh ly nước dạng Baroque cổ điển */
     .card-img-frame {
       position: relative;
       padding: 3px;
@@ -464,6 +460,27 @@
     @keyframes treeSwing {
       0%, 100% { transform: rotate(-6deg); }
       50% { transform: rotate(6deg); }
+    }
+
+    /* ===== ANATOMY INFOGRAPHIC (BẢN THU NHỎ 40% MINH HỌA MẪU) ===== */
+    .anatomy-card {
+      background: radial-gradient(circle at 78% 48%, rgba(243, 203, 105, 0.12) 0%, rgba(24, 6, 9, 0.94) 68%);
+      border: 1px solid rgba(243, 203, 105, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px 5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .anatomy-svg-stage {
+      width: 100%;
+      max-height: 135px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .anatomy-svg-stage text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
   </style>
 </head>
@@ -1164,11 +1181,93 @@
     </button>
   </div>
 
+  <!-- NÚT MỞ CHATBOT TƯ VẤN MÓN (PHƯƠNG ÁN A - NỘI BỘ JS) -->
+  <div class="fixed right-4 bottom-5 z-30">
+    <button id="bar-chatbot-fab" type="button" onclick="openBarChatbot()"
+      class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#5A0E17] via-[#8B1115] to-[#D92B34] border border-[#F3CB69]/80 text-[#FFFDF8] text-xs font-extrabold shadow-[0_6px_24px_rgba(243,203,105,0.35)] active:scale-95 transition-all">
+      <span class="text-base leading-none">🍸</span>
+      <span class="hidden sm:inline">Tư vấn món</span>
+      <span class="sm:hidden">Tư vấn</span>
+    </button>
+  </div>
+
+  <!-- MODAL CHATBOT TƯ VẤN MÓN NỘI BỘ (PHƯƠNG ÁN A) -->
+  <div id="bar-chatbot-modal" class="fixed inset-0 z-[65] hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full sm:max-w-md h-[84vh] sm:h-[620px] bg-gradient-to-b from-[#24070B] via-[#180508] to-[#110306] border-t sm:border border-[#F3CB69]/40 rounded-t-3xl sm:rounded-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-[#2D070B]/90 border-b border-[#F3CB69]/25 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative shrink-0">
+            <img src="logo.png" alt="1881 Bot" class="w-9 h-9 rounded-full object-cover ring-2 ring-[#F3CB69]/60">
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#2D070B]"></span>
+          </div>
+          <div class="min-w-0">
+            <h3 id="chat-header-title" class="text-sm font-extrabold text-[#F3CB69] truncate">Trợ Lý Chọn Đồ Uống 1881</h3>
+            <p id="chat-header-sub" class="text-[10px] text-[#F7EFE1]/65 truncate">Gợi ý đồ uống chuẩn gu của bạn</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center p-0.5 rounded-lg bg-black/35 border border-[#F3CB69]/30 text-[10px] font-extrabold">
+            <button id="chat-lang-vn" type="button" onclick="setChatLang('vn')"
+              class="px-2 py-0.5 rounded-md bg-[#F3CB69] text-[#2D070B] transition">VN</button>
+            <button id="chat-lang-en" type="button" onclick="setChatLang('en')"
+              class="px-2 py-0.5 rounded-md text-[#F7EFE1]/75 hover:text-white transition">EN</button>
+          </div>
+          <button id="chat-reset-btn" type="button" onclick="resetBarChatbot()" title="Làm mới hội thoại"
+            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-[#F3CB69]/25 text-[11px] font-semibold text-[#F7EFE1]/85 active:scale-95 transition">
+            Làm mới
+          </button>
+          <button type="button" onclick="closeBarChatbot()" aria-label="Đóng chatbot"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#F7EFE1] flex items-center justify-center text-sm font-bold active:scale-95 transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung tin nhắn -->
+      <div id="chat-messages"
+        style="background-image: linear-gradient(rgba(17, 3, 6, 0.70), rgba(17, 3, 6, 0.82)), url('chatbot-bg.jpg'); background-size: cover; background-position: center;"
+        class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 scroll-smooth"></div>
+
+      <!-- Thanh gợi ý nhanh luôn hiển thị -->
+      <div class="px-3 pt-2 pb-1 border-t border-[#F3CB69]/15 bg-[#160508]/90 shrink-0">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button id="chip-taste" type="button" onclick="handleQuickChip('taste')"
+            class="shrink-0 px-2.5 py-1 rounded-full bg-[#3A0C12] hover:bg-[#52121A] border border-[#F3CB69]/35 text-[11px] font-semibold text-[#F3CB69] active:scale-95 transition">
+            Tư vấn theo vị
+          </button>
+          <button id="chip-spirit" type="button" onclick="handleQuickChip('spirit')"
+            class="shrink-0 px-2.5 py-1 rounded-full bg-[#3A0C12] hover:bg-[#52121A] border border-[#F3CB69]/35 text-[11px] font-semibold text-[#F3CB69] active:scale-95 transition">
+            Tìm theo rượu nền
+          </button>
+          <button id="chip-mocktail" type="button" onclick="handleQuickChip('mocktail')"
+            class="shrink-0 px-2.5 py-1 rounded-full bg-[#3A0C12] hover:bg-[#52121A] border border-[#F3CB69]/35 text-[11px] font-semibold text-[#F3CB69] active:scale-95 transition">
+            Món không cồn
+          </button>
+          <button id="chip-bestseller" type="button" onclick="handleQuickChip('bestseller')"
+            class="shrink-0 px-2.5 py-1 rounded-full bg-[#3A0C12] hover:bg-[#52121A] border border-[#F3CB69]/35 text-[11px] font-semibold text-[#F3CB69] active:scale-95 transition">
+            Món bán chạy
+          </button>
+        </div>
+      </div>
+
+      <!-- Ô nhập câu hỏi -->
+      <form onsubmit="submitBarChat(event)" class="p-3 pt-1.5 bg-[#160508]/95 flex items-center gap-2 shrink-0">
+        <input id="chat-input" type="text" autocomplete="off"
+          placeholder="Nói gì đó..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0D0305] border border-[#F3CB69]/30 text-xs sm:text-sm text-[#F7EFE1] placeholder-[#F7EFE1]/40 focus:outline-none focus:border-[#F3CB69] focus:ring-1 focus:ring-[#F3CB69]/30">
+        <button id="chat-send-btn" type="submit"
+          class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#F3CB69] to-[#C8942E] text-[#2D070B] text-xs font-extrabold uppercase tracking-wide shadow active:scale-95 transition shrink-0">
+          Gửi
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- OVERLAY MINI-GAME CHÉM HOA QUẢ -->
   <div id="fruit-game-modal" class="fixed inset-0 z-[70] hidden bg-[#1a0f08] touch-none select-none overflow-hidden">
     <canvas id="fg-canvas" class="block w-full h-full"></canvas>
 
-    <!-- HUD điểm số & mạng -->
     <div class="fixed top-4 left-4 right-4 flex justify-between items-start pointer-events-none z-10">
       <div class="bg-black/45 border border-[#F3CB69]/35 px-3.5 py-1.5 rounded-xl backdrop-blur-sm">
         <div class="text-[10px] font-bold uppercase tracking-wider text-[#F3CB69]">Điểm</div>
@@ -1187,7 +1286,6 @@
       </div>
     </div>
 
-    <!-- Màn hình Bắt đầu -->
     <div id="fg-start-screen" class="fixed inset-0 bg-[#120709]/80 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 z-20">
       <h2 class="font-serif text-4xl font-bold text-[#F8D872] mb-2">🍉 Chém Hoa Quả</h2>
       <p class="text-sm text-[#F7EFE1]/85 max-w-[280px] mb-6 leading-relaxed">
@@ -1205,7 +1303,6 @@
       </div>
     </div>
 
-    <!-- Màn hình Kết thúc -->
     <div id="fg-gameover-screen" class="fixed inset-0 hidden bg-[#120709]/85 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 z-20">
       <h2 id="fg-over-title" class="font-serif text-4xl font-bold text-[#F8D872] mb-2">Hết lượt!</h2>
       <p id="fg-over-desc" class="text-sm text-[#F7EFE1]/90 mb-6"></p>
@@ -1222,10 +1319,9 @@
     </div>
   </div>
 
-    <!-- OVERLAY MINI-GAME QUIZ TỔNG HỢP (3 DẠNG • KHÔNG TRÙNG LẶP) -->
+  <!-- OVERLAY MINI-GAME QUIZ TỔNG HỢP -->
   <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-md max-h-[92vh] flex flex-col rounded-3xl bg-gradient-to-b from-[#3A0C12] via-[#22070B] to-[#140406] border border-[#F3CB69]/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden">
-            <!-- Header -->
       <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#F3CB69]/20 shrink-0">
         <div class="min-w-0">
           <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#F3CB69]/80 whitespace-nowrap">Đào tạo Bar • The Train 1881</span>
@@ -1248,7 +1344,6 @@
         </div>
       </div>
 
-      <!-- Thanh trạng thái: Tiến độ, Đúng, Sai, Chuỗi -->
       <div class="grid grid-cols-4 gap-1 px-4 py-2.5 bg-black/35 text-[11px] font-bold text-center border-b border-[#F3CB69]/15 shrink-0">
         <div class="text-[#F7EFE1]/85">Câu: <span id="quiz-progress" class="text-[#F3CB69]">0/0</span></div>
         <div class="text-emerald-300">Đúng: <span id="quiz-correct">0</span></div>
@@ -1256,7 +1351,6 @@
         <div class="text-[#F7EFE1]">Chuỗi: <span id="quiz-streak" class="text-[#F3CB69]">0</span>🔥</div>
       </div>
 
-      <!-- Màn hình đang làm bài -->
       <div id="quiz-play-view" class="p-5 overflow-y-auto no-scrollbar flex-1">
         <div class="text-center mb-4">
           <span id="quiz-cat" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F3CB69]/15 text-[#F3CB69] border border-[#F3CB69]/35 mb-2">
@@ -1264,7 +1358,6 @@
           </span>
           <p id="quiz-prompt" class="text-xs text-[#F7EFE1]/75 mb-1.5">Công thức chuẩn của món này gồm những gì?</p>
 
-          <!-- Khung ảnh cho câu hỏi nhận diện chai / ly -->
           <div id="quiz-media-wrap" class="hidden w-44 h-44 mx-auto my-2.5 rounded-2xl bg-black/45 border border-[#F3CB69]/35 overflow-hidden p-2 flex items-center justify-center">
             <img id="quiz-media-img" src="" alt="Hình câu hỏi" class="w-full h-full object-contain rounded-lg">
           </div>
@@ -1282,7 +1375,6 @@
         </button>
       </div>
 
-      <!-- Màn hình tổng kết cuối bài -->
       <div id="quiz-summary-view" class="hidden p-6 text-center overflow-y-auto">
         <div class="text-4xl mb-2" id="quiz-sum-emoji">🏆</div>
         <h4 class="font-serif font-bold text-2xl text-[#F8D872] mb-1">Kết quả bài kiểm tra</h4>
@@ -1411,6 +1503,19 @@
           <span class="inline-flex items-center gap-1.5"><span>🧊</span> <span>Đá: <strong id="sheet-ice" class="font-semibold text-[#F7EFE1]">--</strong></span></span>
           <span class="inline-flex items-center gap-1.5"><span>⏱</span> <span id="sheet-time">45 giây</span></span>
         </div>
+      </div>
+
+      <!-- SƠ ĐỒ CÁC TẦNG NGUYÊN LIỆU (BẢN THU NHỎ 40%) -->
+      <div class="anatomy-card">
+        <div class="flex items-center justify-between gap-2 mb-1 px-0.5">
+          <span id="anatomy-heading" class="text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#F3CB69]">
+            MINH HỌA TỶ LỆ
+          </span>
+          <span id="anatomy-badge" class="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#F3CB69]/15 border border-[#F3CB69]/35 text-[#F8D872]">
+            LY PHA CHẾ
+          </span>
+        </div>
+        <div class="anatomy-layout"></div>
       </div>
 
       <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#2B0A0F]/85 border border-[#F3CB69]/22">
@@ -1544,6 +1649,173 @@
       'Jäger Bomb': 'jagerbomb.jpg', 'Gin & Tonic': 'tonic.jpg', 'Vodka Redbull': 'vodka redbull.jpg'
     };
 
+    const layerPalette = [
+      { keys: ['thanh long', 'dragon'], color: 'linear-gradient(180deg, #f43f8e 0%, #be123c 100%)', dot: '#f43f8e' },
+      { keys: ['dâu', 'grenadine', 'lựu', 'cherry'], color: 'linear-gradient(180deg, #fb7185 0%, #e11d48 100%)', dot: '#fb7185' },
+      { keys: ['hoa hồng', 'rose'], color: 'linear-gradient(180deg, #fda4af 0%, #e11d48 100%)', dot: '#fda4af' },
+      { keys: ['cam', 'aperol', 'campari'], color: 'linear-gradient(180deg, #fb923c 0%, #ea580c 100%)', dot: '#fb923c' },
+      { keys: ['chanh leo', 'xoài', 'dứa', 'pineapple', 'mango'], color: 'linear-gradient(180deg, #fde047 0%, #eab308 100%)', dot: '#fde047' },
+      { keys: ['chanh', 'lime', 'lemon'], color: 'linear-gradient(180deg, #fef08a 0%, #ca8a04 100%)', dot: '#fef08a' },
+      { keys: ['pandan', 'cốm', 'bạc hà', 'dưa chuột', 'táo xanh'], color: 'linear-gradient(180deg, #4ade80 0%, #16a34a 100%)', dot: '#4ade80' },
+      { keys: ['đậu biếc', 'vỏ cam', 'blue'], color: 'linear-gradient(180deg, #60a5fa 0%, #2563eb 100%)', dot: '#60a5fa' },
+      { keys: ['cà phê', 'kahlua', 'espresso', 'coca', 'cola', 'dark rum'], color: 'linear-gradient(180deg, #78350f 0%, #29150b 100%)', dot: '#92400e' },
+      { keys: ['vang đỏ', 'nho'], color: 'linear-gradient(180deg, #9f1239 0%, #4c0519 100%)', dot: '#9f1239' },
+      { keys: ['vang nổ', 'soda', 'tonic', 'sparkling'], color: 'linear-gradient(180deg, rgba(254,249,195,0.92) 0%, rgba(253,224,71,0.55) 100%)', dot: '#fef08a' },
+      { keys: ['sữa', 'cốt dừa', 'baileys', 'trứng', 'kem'], color: 'linear-gradient(180deg, #fffbeb 0%, #fde68a 100%)', dot: '#fef3c7' },
+      { keys: ['đường', 'mật ong', 'syrup', 'siro'], color: 'linear-gradient(180deg, #fcd34d 0%, #d97706 100%)', dot: '#fcd34d' },
+      { keys: ['tequila', 'vodka', 'gin', 'bombay', 'bacardi', 'cointreau', 'rum'], color: 'linear-gradient(180deg, rgba(226,232,240,0.82) 0%, rgba(148,163,184,0.5) 100%)', dot: '#e2e8f0' }
+    ];
+
+    function getLayerColor(text, index) {
+      const lower = text.toLowerCase();
+      for (const item of layerPalette) {
+        if (item.keys.some(k => lower.includes(k))) return item;
+      }
+      const fallbacks = [
+        { color: 'linear-gradient(180deg, #f3cb69 0%, #b47808 100%)', dot: '#f3cb69' },
+        { color: 'linear-gradient(180deg, #fb7185 0%, #9f1239 100%)', dot: '#fb7185' },
+        { color: 'linear-gradient(180deg, #38bdf8 0%, #0369a1 100%)', dot: '#38bdf8' },
+        { color: 'linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%)', dot: '#a78bfa' }
+      ];
+      return fallbacks[index % fallbacks.length];
+    }
+
+    function parseLayerWeight(text) {
+      const m = text.match(/(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?\s*(ml|dash|quả|thìa|lát|ấn)/i);
+      if (!m) return 22;
+      const val = m[2] ? (parseFloat(m[1]) + parseFloat(m[2])) / 2 : parseFloat(m[1]);
+      if (/dash/i.test(m[3])) return 12;
+      if (/ml/i.test(m[3])) return Math.max(18, Math.min(val, 65));
+      return 22;
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderAnatomy(ingredients, method) {
+      const layoutEl = document.querySelector('.anatomy-layout');
+      const headingEl = document.getElementById('anatomy-heading');
+      const badgeEl = document.getElementById('anatomy-badge');
+      if (!layoutEl) return;
+
+      const isShaker = /shake|muddle/i.test(method || '');
+      headingEl.textContent = isShaker
+        ? 'SHAKER ANATOMY / MINH HỌA'
+        : 'ANATOMY OF MIX / MINH HỌA';
+      badgeEl.textContent = isShaker ? 'SHAKER' : 'LY PHA CHẾ';
+
+      const n = ingredients.length;
+      const rowH = 12; // Thu nhỏ còn ~40% so với bản cũ (30)
+      const topPad = isShaker ? 24 : 14;
+      const bottomPad = isShaker ? 8 : 20;
+      const liquidH = Math.max(54, n * rowH);
+      const svgH = topPad + liquidH + bottomPad;
+      const svgW = 330;
+
+      const weights = ingredients.map(parseLayerWeight);
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      const rawHeights = weights.map(w => (w / totalW) * liquidH);
+      const minH = 10;
+      let heights = rawHeights.map(h => Math.max(minH, h));
+      const sumH = heights.reduce((a, b) => a + b, 0);
+      heights = heights.map(h => (h / sumH) * liquidH);
+
+      const vX = 266;
+      const vW = 42;
+      const liquidTopY = topPad;
+      const liquidBotY = topPad + liquidH;
+
+      let clipShape = '';
+      let vesselChrome = '';
+
+      if (isShaker) {
+        clipShape = `<polygon points="${vX + 1.5},${liquidTopY} ${vX + vW - 1.5},${liquidTopY} ${vX + vW - 6.5},${liquidBotY} ${vX + 6.5},${liquidBotY}" />`;
+        vesselChrome = `
+          <rect x="${vX + 13}" y="${liquidTopY - 21}" width="16" height="7" rx="3" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="0.7"/>
+          <path d="M ${vX - 1},${liquidTopY - 2} Q ${vX + 2},${liquidTopY - 15} ${vX + vW / 2},${liquidTopY - 15} Q ${vX + vW - 2},${liquidTopY - 15} ${vX + vW + 1},${liquidTopY - 2} Z" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="0.7"/>
+          <rect x="${vX - 1.5}" y="${liquidTopY - 2}" width="${vW + 3}" height="2.6" rx="1" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="0.4"/>
+          <polygon points="${vX + 1.5},${liquidTopY} ${vX + vW - 1.5},${liquidTopY} ${vX + vW - 6.5},${liquidBotY} ${vX + 6.5},${liquidBotY}" fill="none" stroke="rgba(241,245,249,0.75)" stroke-width="1"/>
+          <path d="M ${vX + 6},${liquidTopY + 4} L ${vX + 10.5},${liquidBotY - 4}" stroke="rgba(255,255,255,0.28)" stroke-width="2.6" stroke-linecap="round"/>
+        `;
+      } else {
+        clipShape = `<path d="M ${vX + 1.5},${liquidTopY} L ${vX + vW - 1.5},${liquidTopY} C ${vX + vW - 1.5},${liquidBotY - 6} ${vX + vW - 10},${liquidBotY} ${vX + vW / 2},${liquidBotY} C ${vX + 10},${liquidBotY} ${vX + 1.5},${liquidBotY - 6} ${vX + 1.5},${liquidTopY} Z" />`;
+        vesselChrome = `
+          <ellipse cx="${vX + vW / 2}" cy="${liquidTopY}" rx="${vW / 2 - 1.5}" ry="3" fill="rgba(255,255,255,0.06)" stroke="rgba(243,203,105,0.8)" stroke-width="0.9"/>
+          <path d="M ${vX + 1.5},${liquidTopY} L ${vX + vW - 1.5},${liquidTopY} C ${vX + vW - 1.5},${liquidBotY - 6} ${vX + vW - 10},${liquidBotY} ${vX + vW / 2},${liquidBotY} C ${vX + 10},${liquidBotY} ${vX + 1.5},${liquidBotY - 6} ${vX + 1.5},${liquidTopY}" fill="none" stroke="rgba(243,203,105,0.75)" stroke-width="1"/>
+          <path d="M ${vX + 6.5},${liquidTopY + 6} C ${vX + 6.5},${liquidBotY - 10} ${vX + 10},${liquidBotY - 4} ${vX + 13},${liquidBotY - 3}" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="${vX + vW / 2 - 1.5}" y="${liquidBotY}" width="3" height="13" fill="url(#goldStemGrad)"/>
+          <ellipse cx="${vX + vW / 2}" cy="${liquidBotY + 14}" rx="13" ry="3" fill="rgba(243,203,105,0.28)" stroke="rgba(243,203,105,0.8)" stroke-width="0.9"/>
+        `;
+      }
+
+      let layersSvg = '';
+      let calloutsSvg = '';
+      let curBottom = liquidBotY;
+
+      ingredients.forEach((raw, idx) => {
+        const scaled = scaleIngredientText(raw, currentMultiplier);
+        const h = heights[idx];
+        const yTop = curBottom - h;
+        const yMid = yTop + h / 2;
+        const pal = getLayerColor(raw, idx);
+        const stopColor = pal.dot;
+
+        layersSvg += `
+          <rect x="${vX}" y="${yTop}" width="${vW}" height="${h + 0.4}" fill="${stopColor}" fill-opacity="0.88" />
+          <line x1="${vX}" y1="${yTop}" x2="${vX + vW}" y2="${yTop}" stroke="rgba(255,255,255,0.35)" stroke-width="0.5"/>
+        `;
+
+        const lineEndX = vX + (isShaker ? 4 : 3.5);
+        const displayStr = scaled.length > 36 ? scaled.slice(0, 35) + '…' : scaled;
+
+        calloutsSvg += `
+          <g>
+            <line x1="238" y1="${yMid}" x2="${lineEndX}" y2="${yMid}" stroke="rgba(243,203,105,0.5)" stroke-width="0.8" stroke-dasharray="1.8 1.8"/>
+            <circle cx="${lineEndX}" cy="${yMid}" r="1.5" fill="${stopColor}" stroke="#FFFDF8" stroke-width="0.6"/>
+            <circle cx="238" cy="${yMid}" r="1.1" fill="#F3CB69"/>
+            <text x="233" y="${yMid + 2.6}" text-anchor="end" font-size="8.2" font-weight="600" fill="#F7EFE1">${escapeXml(displayStr)}</text>
+          </g>
+        `;
+
+        curBottom = yTop;
+      });
+
+      layoutEl.style.display = 'block';
+      layoutEl.innerHTML = `
+        <svg class="anatomy-svg-stage" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Minh họa tỷ lệ tầng">
+          <defs>
+            <clipPath id="vesselClip">${clipShape}</clipPath>
+            <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#64748b"/>
+              <stop offset="32%" stop-color="#f8fafc"/>
+              <stop offset="68%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="goldStemGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#855b14"/>
+              <stop offset="50%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#855b14"/>
+            </linearGradient>
+            <linearGradient id="glassShade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.2)"/>
+              <stop offset="35%" stop-color="rgba(255,255,255,0.02)"/>
+              <stop offset="75%" stop-color="rgba(0,0,0,0.05)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.25)"/>
+            </linearGradient>
+          </defs>
+
+          <g clip-path="url(#vesselClip)">
+            ${layersSvg}
+            <rect x="${vX}" y="${liquidTopY}" width="${vW}" height="${liquidH}" fill="url(#glassShade)"/>
+          </g>
+
+          ${vesselChrome}
+          ${calloutsSvg}
+        </svg>
+      `;
+    }
+
     function updateScreenTrainPath() {
       const loco = document.getElementById('train-locomotive');
       const car2 = document.getElementById('train-car-2');
@@ -1635,7 +1907,6 @@
         const shortBadge = badgeText.includes('BEER') ? 'BEER' : badgeText;
 
         card.innerHTML = `
-          <!-- Hoa văn 4 góc & khía vé -->
           <div class="card-corner-decor corner-tl"></div>
           <div class="card-corner-decor corner-tr"></div>
           <div class="card-corner-decor corner-bl"></div>
@@ -1684,7 +1955,10 @@
       const badge = document.getElementById('active-mult-badge');
       if (mult > 1) { badge.innerText = `Đang nhân x${mult}`; badge.classList.remove('hidden'); }
       else badge.classList.add('hidden');
-      if (currentRecipeData) renderIngredients(currentRecipeData.ingredients);
+      if (currentRecipeData) {
+        renderIngredients(currentRecipeData.ingredients);
+        renderAnatomy(currentRecipeData.ingredients, currentRecipeData.method);
+      }
     }
 
     function setTab(cat, btn) {
@@ -1822,6 +2096,7 @@
       if (thumbEl) { thumbEl.onerror = function() { this.onerror = null; this.src = 'bird.jpg'; }; thumbEl.src = drinkImages[name] || 'bird.jpg'; }
 
       renderIngredients(ingredients);
+      renderAnatomy(ingredients, method);
       renderSteps(instructions);
       document.getElementById('sheet-garnish').innerText = garnish;
 
@@ -1880,7 +2155,7 @@
     });
   </script>
 
-  <!-- MINI-GAME CHÉM HOA QUẢ (3 TIM - TRÚNG BOM TRỪ 1 TIM) -->
+  <!-- MINI-GAME CHÉM HOA QUẢ -->
   <script>
     (function () {
       const modal = document.getElementById('fruit-game-modal');
@@ -2117,7 +2392,7 @@
     })();
   </script>
 
-    <!-- MINI-GAME QUIZ TỔNG HỢP (3 DẠNG • FISHER-YATES • KHÔNG TRÙNG LẶP) -->
+  <!-- MINI-GAME QUIZ TỔNG HỢP -->
   <script>
     (function () {
       let quizPool = [];
@@ -2129,7 +2404,6 @@
       let currentQ = null;
       let locked = false;
 
-      // Thuật toán xáo trộn Fisher-Yates
       function shuffle(arr) {
         const a = [...arr];
         for (let i = a.length - 1; i > 0; i--) {
@@ -2165,7 +2439,6 @@
 
         const pool = [];
 
-        // Dạng 1: Đoán công thức (hiện tên món -> chọn nguyên liệu)
         recipeItems.forEach(item => {
           const wrongs = shuffle(recipeItems.filter(x => x.name !== item.name))
             .slice(0, 3)
@@ -2183,7 +2456,6 @@
           }
         });
 
-        // Dạng 2: Nhận diện chai rượu (từ ingredientImages)
         const bottleEntries = Object.entries(ingredientImages).map(([key, img]) => ({
           label: titleCase(key),
           img
@@ -2205,9 +2477,7 @@
           }
         });
 
-        // Dạng 3: Nhận diện ly rượu thành phẩm (từ drinkImages)
         const drinkEntries = Object.entries(drinkImages).map(([name, img]) => ({ name, img }));
-        // Loại bỏ tên trùng ảnh nếu muốn chặt chẽ vẫn giữ tên món để nhân viên nhớ mặt ly
         drinkEntries.forEach(d => {
           const wrongs = shuffle(drinkEntries.filter(x => x.name !== d.name))
             .slice(0, 3)
@@ -2263,7 +2533,7 @@
           return;
         }
         locked = false;
-        currentQ = quizPool.pop(); // Rút 1 câu ra khỏi mảng -> không bao giờ trùng lặp
+        currentQ = quizPool.pop();
 
         const feedback = document.getElementById('quiz-feedback');
         const nextBtn = document.getElementById('quiz-next-btn');
@@ -2277,10 +2547,9 @@
         const mediaImg = document.getElementById('quiz-media-img');
         const qTextEl = document.getElementById('quiz-question');
 
-               if (currentQ.img) {
+        if (currentQ.img) {
           mediaImg.onerror = function () {
             this.onerror = null;
-            // Không lấy bird.jpg thế vào nữa -> tự bỏ qua câu bị lỗi ảnh và chuyển câu tiếp theo
             if (quizPool.length > 0) {
               totalQuestions = Math.max(0, totalQuestions - 1);
               updateHud();
@@ -2371,16 +2640,1372 @@
     })();
     
     function updateQuizLiveTime() {
-  const el = document.getElementById('quiz-live-time');
-  if (!el) return;
-  const now = new Date();
-  const pad = (n) => String(n).padStart(2, '0');
-  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  const date = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
-  el.innerHTML = `<div class="font-semibold text-[#F7EFE1]">${time}</div><div class="text-[10px] opacity-75">${date}</div>`;
-}
-updateQuizLiveTime();
-setInterval(updateQuizLiveTime, 1000);
+      const el = document.getElementById('quiz-live-time');
+      if (!el) return;
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const date = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+      el.innerHTML = `<div class="font-semibold text-[#F7EFE1]">${time}</div><div class="text-[10px] opacity-75">${date}</div>`;
+    }
+    updateQuizLiveTime();
+    setInterval(updateQuizLiveTime, 1000);
+
+    // =========================================================
+    // CHATBOT TƯ VẤN MÓN NỘI BỘ BẰNG JS (PHƯƠNG ÁN A)
+    // Tự đọc dữ liệu từ HTML, không cần API key, chạy offline 100%
+    // =========================================================
+    (function () {
+      let menuCatalog = [];
+      let chatInitialized = false;
+
+      function stripAccents(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .toLowerCase();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function cleanIngredientLabel(raw) {
+        return String(raw || '')
+          .replace(/^\s*[\d.,/-]+\s*(ml|dash|quả|thìa|lát|ấn|miếng|bóp|nhánh|lon|ly)\s*/i, '')
+          .replace(/^(top up|nửa quả|vài nhánh|1\/2 quả|1\/3 ly)\s+/i, '')
+          .replace(/\(bắt buộc\)/gi, '')
+          .trim();
+      }
+
+      function loadMenuCatalog() {
+        if (menuCatalog.length > 0) return menuCatalog;
+        const items = [];
+        document.querySelectorAll('.drink-card').forEach(card => {
+          const rawOnclick = card.getAttribute('onclick') || '';
+          const m = rawOnclick.match(/showDetail\('([^']+)',\s*'([^']+)',\s*'([^']+)',\s*(\[[^\]]+\]),\s*'([^']*)',\s*'([^']*)'\)/);
+          if (!m) return;
+          try {
+            const name = m[1];
+            const cat = m[2];
+            const method = m[3];
+            const ingredients = Function('return ' + m[4])();
+            const instructions = m[5];
+            const garnish = m[6];
+            const searchMeta = card.getAttribute('data-search') || '';
+            const ingSummary = ingredients.slice(0, 3).map(cleanIngredientLabel).join(', ');
+            const fullText = stripAccents([name, cat, method, ingredients.join(' '), garnish, searchMeta].join(' '));
+            const item = {
+              name,
+              cat,
+              method,
+              ingredients,
+              instructions,
+              garnish,
+              ingSummary,
+              fullText,
+              img: (typeof drinkImages !== 'undefined' && drinkImages[name]) ? drinkImages[name] : 'bird.jpg'
+            };
+            item.profile = computeDrinkProfile(item);
+            items.push(item);
+          } catch (e) {}
+        });
+        menuCatalog = items;
+        return menuCatalog;
+      }
+
+      let chatLang = 'vn';
+      let tasteFlowSpirit = null;
+      let lastRecommendedDrinks = [];
+      let lastSearchQuery = '';
+      let lastShownNames = new Set();
+      let guestContext = {
+        exclusions: [],
+        spiritQuery: null,
+        strengthBias: 0, // -1 lighter, +1 stronger
+        sweetBias: 0,
+        sourBias: 0,
+        bitterBias: 0,
+        fizzyBias: 0,
+        creamyBias: 0
+      };
+
+      function resetGuestContext() {
+        guestContext = {
+          exclusions: [],
+          spiritQuery: null,
+          strengthBias: 0,
+          sweetBias: 0,
+          sourBias: 0,
+          bitterBias: 0,
+          fizzyBias: 0,
+          creamyBias: 0
+        };
+      }
+
+      function computeDrinkProfile(d) {
+        const ft = d.fullText;
+        const isMocktail = d.cat === 'Mocktail';
+        const isShot = d.cat === 'Shots';
+        const isBeer = d.cat === 'Beer Upside Down';
+
+        let strength = 2;
+        if (isMocktail) strength = 0;
+        else if (isBeer || /spritz|sangria|aperol/.test(ft)) strength = 1;
+        else if (isShot || /long island|negroni|dry martini|old fashioned|god father|jager/.test(ft)) strength = 4;
+        else if (/whisky|jimbean|tequila|dark rum|vodka sour|whiskey sour/.test(ft)) strength = 3;
+        if (/long island/.test(ft)) strength = 5;
+
+        const sweet = (/siro|syrup|duong|dau|dao|xoai|dua|mat ong|coca|grenadine|kahlua|baileys|malibu|sweet|tao|luu/.test(ft)) ? 4 : (/dry martini|negroni|old fashioned/.test(ft) ? 1 : 2);
+        const sour = (/chanh|lime|lemon|quat|chanh leo/.test(ft)) ? 4 : 1;
+        const bitter = (/campari|aperol|angostura|negroni|tonic|jager/.test(ft)) ? 4 : 0;
+        const creamy = (/sua|cot dua|kem|trung|baileys|kahlua|ca phe/.test(ft)) ? 4 : 0;
+        const fizzy = (/soda|vang no|tonic|coca|red bull|bia|spritz/.test(ft)) ? 4 : 0;
+        const pinkPretty = /pink lady|seoul peach|rose bloodsome|dragon fruit|blooming kiss|sweet glow|beer yellowred/.test(ft);
+
+        let strengthLabelVn = 'Vừa phải';
+        let strengthLabelEn = 'Medium';
+        if (strength === 0) { strengthLabelVn = 'Không cồn 🌿'; strengthLabelEn = '0% Alc 🌿'; }
+        else if (strength === 1) { strengthLabelVn = 'Nhẹ nhàng 🫧'; strengthLabelEn = 'Light 🫧'; }
+        else if (strength === 2) { strengthLabelVn = 'Vừa êm 🍸'; strengthLabelEn = 'Balanced 🍸'; }
+        else if (strength >= 4) { strengthLabelVn = 'Đậm đô 🔥'; strengthLabelEn = 'Strong 🔥'; }
+        else if (strength === 3) { strengthLabelVn = 'Khá đậm 🥃'; strengthLabelEn = 'Medium-Strong 🥃'; }
+
+        return { strength, sweet, sour, bitter, creamy, fizzy, pinkPretty, strengthLabelVn, strengthLabelEn };
+      }
+
+      const CHAT_I18N = {
+        vn: {
+          title: 'Trợ Lý Chọn Đồ Uống 1881',
+          sub: 'Gợi ý đồ uống chuẩn gu của bạn',
+          reset: 'Làm mới',
+          chipTaste: 'Tư vấn theo vị',
+          chipSpirit: 'Tìm theo rượu nền',
+          chipMocktail: 'Món không cồn',
+          chipBestseller: 'Món bán chạy',
+          placeholder: 'Nói gì đó...',
+          send: 'Gửi',
+          welcomeTitle: 'Chào mừng bạn đến với The Train 1881!',
+          welcomeDesc: 'Bạn thích đồ uống vị như thế nào, thích rượu nền gì hay muốn thử món không cồn? Hãy nhắn cho mình hoặc chọn gợi ý bên dưới nhé!',
+          noMatch: 'Mình chưa tìm thấy món khớp hẳn trên menu. Bạn thử mô tả rõ hơn theo <b>vị</b> (ngọt, chua, nhẹ, mạnh), <b>rượu nền</b> (Gin, Vodka, Rum, Whisky) hoặc chọn gợi ý nhanh bên dưới nhé!',
+          viewRecipe: 'Chọn món này',
+          askTasteStep1: 'Câu 1/2: Rượu nền bạn muốn là gì?',
+          askTasteStep2: 'Câu 2/2: Vị bạn mong muốn là gì?',
+          askSpirit: 'Bạn muốn tìm món pha từ rượu nền nào?',
+          introVibe: 'Tìm thấy {n} món phù hợp với lựa chọn của bạn:',
+          introVibeFallback: 'Không có món khớp cả 2 điều kiện, đây là {n} món cùng rượu nền gần nhất:',
+          tasteSpiritOptions: [
+            { label: 'Gin (Bombay)', query: 'Gin Bombay' },
+            { label: 'Vodka', query: 'Vodka' },
+            { label: 'Rum (Bacardi)', query: 'Rum Bacardi' },
+            { label: 'Whisky (Jimbean)', query: 'Whisky Jimbean' },
+            { label: 'Tequila', query: 'Tequila' },
+            { label: 'Vang / Aperol', query: 'Vang Aperol' },
+            { label: 'Không cồn (Mocktail)', query: 'khong con mocktail' },
+            { label: '✨ Bất kỳ rượu nào', query: '' }
+          ],
+          introSpirit: 'Tìm thấy {n} món pha từ rượu nền này:',
+          introMocktail: 'Tất cả {n} món Mocktail không cồn trên menu:',
+          introBestseller: 'Tổng hợp {n} món bán chạy / đặc trưng của quán:',
+          introSearch: 'Mình gợi ý các món phù hợp nhất trên menu:',
+          tasteChips: [
+            { label: '🌸 Nhẹ, màu hồng đẹp', query: 'Khách nữ thích nhẹ, màu hồng đẹp để chụp ảnh' },
+            { label: '🍓 Ngọt, trái cây nhiệt đới', query: 'Món ngọt dễ uống trái cây' },
+            { label: '🍋 Chua, thanh mát', query: 'Món chua thanh mát giải nhiệt' },
+            { label: '🥃 Mạnh, đậm vị', query: 'Món mạnh đậm vị ít ngọt' },
+            { label: '🥥 Béo ngậy / Cà phê', query: 'Món béo ngậy dừa sữa cà phê' },
+            { label: '🌺 Thơm hoa / Thảo mộc', query: 'Món thơm hoa hồng đậu biếc thảo mộc' },
+            { label: '🫧 Có ga / Sủi bọt (Spritz)', query: 'Món có ga sủi bọt soda vang nổ spritz' },
+            { label: '🍸 Đắng nhẹ / Classic', query: 'Món đắng nhẹ classic aperol campari' },
+            { label: '🌶️ Cay ấm / Gừng', query: 'Món cay ấm gừng mật ong' },
+            { label: '🍺 Bia pha / Dễ chill', query: 'Bia úp ngược beer chill' }
+          ],
+          spiritChips: [
+            { label: 'Gin (Bombay)', query: 'Món pha từ Gin Bombay' },
+            { label: 'Vodka', query: 'Món pha từ Vodka' },
+            { label: 'Rum (Bacardi)', query: 'Món pha từ Rum Bacardi' },
+            { label: 'Whisky (Jimbean)', query: 'Món pha từ Whisky Jimbean' },
+            { label: 'Tequila', query: 'Món pha từ Tequila' }
+          ]
+        },
+        en: {
+          title: '1881 Drink Concierge',
+          sub: 'Find your perfect drink',
+          reset: 'Reset',
+          chipTaste: 'By Flavor',
+          chipSpirit: 'By Base Spirit',
+          chipMocktail: 'Non-Alcoholic',
+          chipBestseller: 'Best Sellers',
+          placeholder: 'Say something...',
+          send: 'Send',
+          welcomeTitle: 'Welcome to The Train 1881!',
+          welcomeDesc: 'Tell me what flavors or spirits you like, or pick a quick option below and I will find the perfect drink for you.',
+          noMatch: 'No exact match found on the menu. Try describing the <b>flavor</b> (sweet, sour, light, strong), <b>base spirit</b> (Gin, Vodka, Rum, Whisky), or tap a quick suggestion below!',
+          viewRecipe: 'Choose this',
+          askTasteStep1: 'Question 1/2: Which base spirit do you want?',
+          askTasteStep2: 'Question 2/2: What flavor do you prefer?',
+          askSpirit: 'Which base spirit are you looking for?',
+          introVibe: 'Found {n} drinks matching your choices:',
+          introVibeFallback: 'No exact match for both filters — here are {n} closest drinks with that spirit:',
+          tasteSpiritOptions: [
+            { label: 'Gin (Bombay)', query: 'Gin Bombay' },
+            { label: 'Vodka', query: 'Vodka' },
+            { label: 'Rum (Bacardi)', query: 'Rum Bacardi' },
+            { label: 'Whisky (Jimbean)', query: 'Whisky Jimbean' },
+            { label: 'Tequila', query: 'Tequila' },
+            { label: 'Wine / Aperol', query: 'Vang Aperol' },
+            { label: 'Non-Alcoholic (Mocktail)', query: 'khong con mocktail' },
+            { label: '✨ Any spirit', query: '' }
+          ],
+          introSpirit: 'Found {n} drinks with this base spirit:',
+          introMocktail: 'All {n} non-alcoholic Mocktails on the menu:',
+          introBestseller: 'All {n} best-selling / signature drinks:',
+          introSearch: 'Here are the closest matches from our menu:',
+          tasteChips: [
+            { label: '🌸 Light, pink & pretty', query: 'Light pink pretty cocktail for lady photos' },
+            { label: '🍓 Sweet & tropical fruit', query: 'Sweet fruity easy to drink' },
+            { label: '🍋 Sour & refreshing', query: 'Sour refreshing citrus' },
+            { label: '🥃 Strong & bold', query: 'Strong bold spirit forward' },
+            { label: '🥥 Creamy / Coffee', query: 'Creamy coconut milk coffee' },
+            { label: '🌺 Floral / Herbal', query: 'Floral rose flower herbal' },
+            { label: '🫧 Fizzy / Sparkling Spritz', query: 'Fizzy sparkling soda spritz' },
+            { label: '🍸 Bittersweet / Classic', query: 'Bittersweet classic aperol campari' },
+            { label: '🌶️ Warm / Ginger spiced', query: 'Warm ginger honey spiced' },
+            { label: '🍺 Beer cocktails / Chill', query: 'Beer upside down chill' }
+          ],
+          spiritChips: [
+            { label: 'Gin (Bombay)', query: 'Gin Bombay' },
+            { label: 'Vodka', query: 'Vodka' },
+            { label: 'Rum (Bacardi)', query: 'Rum Bacardi' },
+            { label: 'Whisky (Jimbean)', query: 'Whisky Jimbean' },
+            { label: 'Tequila', query: 'Tequila' }
+          ]
+        }
+      };
+
+      // Bộ từ khóa ngữ nghĩa & vibe (VN + EN) bám sát menu thực tế của The Train 1881
+      const VIBE_RULES = [
+        {
+          keys: ['nu', 'con gai', 'chi em', 'ban gai', 'nhe', 'chup anh', 'song ao', 'dep', 'vibe', 'hong', 'mau hong', 'pink', 'rose', 'lady', 'women', 'girl', 'female', 'light', 'pretty', 'photo', 'instagram', 'cute'],
+          drinks: {
+            'Pink Lady': 28,
+            'Seoul Peach Cloud': 27,
+            'Rose Bloodsome': 26,
+            'Dragon Fruit Rose Spritz': 20,
+            'Blooming Kiss': 18,
+            'Sweet Glow': 15,
+            'Beer YellowRed': 10
+          }
+        },
+        {
+          keys: ['khong con', 'mocktail', 'khong ruou', 'lai xe', 'tre em', 'khong say', 'non alcoholic', 'non-alcoholic', 'alcohol free', 'virgin', 'no alcohol'],
+          filterCat: 'Mocktail',
+          drinks: {
+            'Rose Bloodsome': 16,
+            'Cốm Hà Nội': 15,
+            '1881 Sparkling': 14,
+            'Sweet Glow': 13,
+            'Watermelon Spritz': 12
+          }
+        },
+        {
+          keys: ['ban chay', 'best seller', 'bestseller', 'signature', 'noi bat', 'dac trung', 'goi y', 'pho bien', 'ngon nhat', 'popular', 'recommend', 'favorite'],
+          drinks: {
+            'Pink Lady': 20,
+            'Seoul Peach Cloud': 19,
+            'Dragon Fruit Rose Spritz': 19,
+            'Blooming Kiss': 18,
+            'Cốm Cocktail': 17,
+            'Cốm Hà Nội': 17,
+            'Pina Colada': 16,
+            'Mojito': 16,
+            '1881 Sparkling': 15,
+            'Rose Bloodsome': 15,
+            'Watermelon Spritz': 14,
+            'Singapore Sling': 14,
+            'Margarita': 13,
+            'Old Fashioned': 13,
+            'Negroni': 12,
+            'B52': 12
+          }
+        },
+        {
+          keys: ['ngot', 'de uong', 'trai cay', 'hoa qua', 'sweet', 'fruity', 'easy'],
+          drinks: {
+            'Pina Colada': 16,
+            'Sex on the Beach': 15,
+            'Mango Lắc': 14,
+            'Sweet Glow': 14,
+            'Tequila Sunrise': 13,
+            'Cốm Hà Nội': 13,
+            'Pink Lady': 12
+          }
+        },
+        {
+          keys: ['chua', 'thanh mat', 'giai nhiet', 'mua he', 'tuoi', 'sang khoai', 'mat', 'sour', 'citrus', 'refreshing', 'fresh', 'summer', 'tart'],
+          drinks: {
+            'Mojito': 16,
+            'Watermelon Spritz': 15,
+            'Watermelon Cucumber': 15,
+            'Frozen Citrus': 14,
+            'Frozen Citrus Cocktail': 14,
+            'Daiquiri': 13,
+            'Margarita': 13
+          }
+        },
+        {
+          keys: ['manh', 'nang', 'dam', 'say', 'nam', 'dan ong', 'it ngot', 'dang', 'cung', 'strong', 'bold', 'heavy', 'boozy', 'bitter', 'dry', 'men'],
+          drinks: {
+            'Old Fashioned': 18,
+            'Negroni': 17,
+            'Dry Martini': 17,
+            'Long Island Iced Tea': 16,
+            'God Father': 15,
+            'Jäger Bomb': 14
+          }
+        },
+        {
+          keys: ['beo', 'ngay', 'sua', 'dua', 'kem', 'ca phe', 'coffee', 'creamy', 'coconut', 'milk', 'rich'],
+          drinks: {
+            'Pina Colada': 16,
+            'Cốm Hà Nội': 16,
+            'Jack Frost': 15,
+            'Coffee Martini': 16,
+            'B52': 14
+          }
+        },
+        {
+          keys: ['hoa', 'thom', 'thao moc', 'hoa hong', 'dau biec', 'floral', 'flower', 'herbal', 'aroma'],
+          drinks: {
+            'Blooming Kiss': 18,
+            'Rose Bloodsome': 16,
+            'Dragon Fruit Rose Spritz': 16,
+            'Cry On Sofa': 14
+          }
+        },
+        {
+          keys: ['co ga', 'sui bot', 'spritz', 'soda', 'vang no', 'fizzy', 'sparkling'],
+          drinks: {
+            'Dragon Fruit Rose Spritz': 18,
+            'Aperol Spritz': 18,
+            '1881 Sparkling': 17,
+            'Watermelon Spritz': 16,
+            'Blooming Kiss': 15,
+            'Cry On Sofa': 15,
+            'Mojito': 14,
+            'Mango Lắc': 13,
+            'Gin & Tonic': 13
+          }
+        },
+        {
+          keys: ['dang nhe', 'classic', 'aperol', 'campari', 'bittersweet'],
+          drinks: {
+            'Negroni': 18,
+            'Aperol Spritz': 17,
+            'Jungle Bird': 16,
+            'Old Fashioned': 15,
+            'Dry Martini': 14
+          }
+        },
+        {
+          keys: ['cay am', 'gung', 'spiced', 'warm', 'ginger'],
+          drinks: {
+            'Penicillin': 20,
+            'Jäger Bomb': 15,
+            'Beer Local Hanoi': 14,
+            'Vodka Sour': 12
+          }
+        },
+        {
+          keys: ['bia', 'beer', 'up nguoc', 'upside'],
+          filterCat: 'Beer Upside Down',
+          drinks: {
+            'Beer Local Hanoi': 14,
+            'Beer Green Mountain': 13,
+            'Beer YellowRed': 13,
+            'Beer Oceania': 12
+          }
+        },
+        {
+          keys: ['shot', 'uong nhanh', 'len nhanh'],
+          filterCat: 'Shots',
+          drinks: {
+            'B52': 15,
+            'Monkey Brain': 14
+          }
+        },
+        {
+          keys: ['buon', 'that tinh', 'stress', 'met', 'chan', 'tam trang', 'sad', 'lonely', 'co don'],
+          drinks: {
+            'Cry On Sofa': 22,
+            'Old Fashioned': 18,
+            'Negroni': 16,
+            'Whiskey Sour': 15
+          }
+        },
+        {
+          keys: ['vui', 'tiec', 'sinh nhat', 'quay', 'hoi ban', 'party', 'birthday', 'celebrate', 'nhom'],
+          drinks: {
+            'Jäger Bomb': 18,
+            'B52': 17,
+            'Long Island Iced Tea': 17,
+            'Pornstar Martini': 16,
+            'Dragon Fruit Rose Spritz': 16
+          }
+        },
+        {
+          keys: ['hen ho', 'cap doi', 'lang man', 'nguoi yeu', 'date', 'romantic', 'couple', 'crush'],
+          drinks: {
+            'Blooming Kiss': 20,
+            'Pink Lady': 19,
+            'Seoul Peach Cloud': 18,
+            'Dragon Fruit Rose Spritz': 17
+          }
+        },
+        {
+          keys: ['moi uong', 'chua uong', 'lan dau', 'nhe do', 'beginner', 'first time', 'low abv'],
+          drinks: {
+            'Pink Lady': 18,
+            'Seoul Peach Cloud': 17,
+            'Sweet Glow': 17,
+            'Rose Bloodsome': 16,
+            'Cốm Hà Nội': 15,
+            'Pina Colada': 14
+          }
+        },
+        {
+          keys: ['lanh', 'mua', 'am bung', 'cold', 'rainy', 'cozy', 'am'],
+          drinks: {
+            'Penicillin': 20,
+            'Coffee Martini': 18,
+            'Old Fashioned': 16,
+            'B52': 15,
+            'God Father': 14
+          }
+        }
+      ];
+
+      function normalizeSlang(str) {
+        let s = stripAccents(str);
+        const replacements = [
+          [/\b(ko|kh|k|kg)\b/g, 'khong'],
+          [/\bnc\b/g, 'nuoc'],
+          [/\b(dc|dk)\b/g, 'duoc'],
+          [/\bvs\b/g, 'voi'],
+          [/\bng\b/g, 'nguoi'],
+          [/\bmn\b/g, 'moi nguoi'],
+          [/\bmock\b/g, 'mocktail'],
+          [/\bcock\b/g, 'cocktail'],
+          [/\bwhiskey\b/g, 'whisky']
+        ];
+        replacements.forEach(([re, rep]) => { s = s.replace(re, rep); });
+        return s.trim();
+      }
+
+      function extractExclusions(qNorm) {
+        const excludes = [];
+        const negPatterns = [
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(trung|long trang|egg)/i, check: d => d.fullText.includes('trung') },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(sua|dua|kem|beo|milk|dairy|cream|coconut)/i, check: d => /sua|cot dua|kem|baileys|malibu/.test(d.fullText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(dang|bitter|campari)/i, check: d => /campari|angostura|negroni|aperol/.test(d.fullText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(chanh|chua|sour|citrus|lime|lemon)/i, check: d => d.fullText.includes('chanh') },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(gin|bombay)/i, check: d => /gin|bombay/.test(d.fullText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(vodka|smirnoff)/i, check: d => /vodka|smirnoff/.test(d.fullText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(rum|bacardi)/i, check: d => /rum|bacardi|malibu/.test(d.fullText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(whisky|whiskey|jimbean)/i, check: d => /whisky|jimbean/.test(d.fullText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(tequila)/i, check: d => d.fullText.includes('tequila') },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(ca phe|coffee)/i, check: d => /ca phe|kahlua/.test(d.fullText) }
+        ];
+        negPatterns.forEach(p => {
+          if (p.re.test(qNorm)) excludes.push(p.check);
+        });
+        return excludes;
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function findAllMentionedDrinks(qNorm) {
+        const catalog = loadMenuCatalog();
+        const found = [];
+        catalog.forEach(d => {
+          const dNorm = stripAccents(d.name);
+          if (qNorm.includes(dNorm)) found.push(d);
+        });
+        if (found.length > 0) return found;
+
+        // Fuzzy token-window matching for typos
+        const words = qNorm.split(/\s+/).filter(Boolean);
+        let best = null;
+        let bestScore = 0;
+        catalog.forEach(d => {
+          const dNorm = stripAccents(d.name);
+          for (let i = 0; i < words.length; i++) {
+            for (let len = 1; len <= Math.min(4, words.length - i); len++) {
+              const phrase = words.slice(i, i + len).join(' ');
+              if (phrase.length < 4) continue;
+              const dist = levenshtein(phrase, dNorm);
+              const sim = 1 - dist / Math.max(phrase.length, dNorm.length);
+              if (sim >= 0.68 && sim > bestScore) {
+                bestScore = sim;
+                best = d;
+              }
+            }
+          }
+        });
+        return best ? [best] : [];
+      }
+
+      function findExactOrFuzzyDrink(qNorm) {
+        const mentioned = findAllMentionedDrinks(qNorm);
+        if (mentioned.length > 0) return mentioned[0];
+
+        const catalog = loadMenuCatalog();
+        const cleaned = qNorm
+          .replace(/\b(cach pha|cach lam|cong thuc|nguyen lieu|trang tri|dung ly gi|ly gi|pha sao|lam sao|la gi|mon|coc|ly|co nang khong|co dang khong|co con khong|co ngot khong|how to make|recipe|ingredients|garnish|glass|is|strong|sweet|bitter)\b/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleaned || cleaned.length < 3) return null;
+
+        let best = null;
+        let bestRatio = 0;
+        catalog.forEach(d => {
+          const dNorm = stripAccents(d.name);
+          if (dNorm.includes(cleaned) && cleaned.length >= 4) {
+            const ratio = cleaned.length / dNorm.length;
+            if (ratio > bestRatio) { bestRatio = ratio; best = d; }
+          }
+        });
+        return bestRatio >= 0.45 ? best : null;
+      }
+
+      function renderDotsHtml(val) {
+        const clamped = Math.max(0, Math.min(5, val || 0));
+        return `<span class="text-[#F3CB69] tracking-tighter">${'●'.repeat(clamped)}<span class="opacity-25">${'●'.repeat(5 - clamped)}</span></span>`;
+      }
+
+      function renderTasteMeterHtml(d) {
+        const p = d.profile;
+        const isEn = chatLang === 'en';
+        const alcLbl = isEn ? 'Alc' : 'Cồn';
+        const sweetLbl = isEn ? 'Sweet' : 'Ngọt';
+        const sourLbl = isEn ? 'Sour' : 'Chua';
+        return `<div class="text-[9.5px] text-[#F7EFE1]/80 flex flex-wrap items-center gap-x-2 gap-y-0.5 pt-0.5">
+          <span>${alcLbl}: ${renderDotsHtml(p.strength)}</span>
+          <span>${sweetLbl}: ${renderDotsHtml(p.sweet)}</span>
+          <span>${sourLbl}: ${renderDotsHtml(p.sour)}</span>
+        </div>`;
+      }
+
+      function renderAllergenBadgesHtml(d) {
+        const ft = d.fullText;
+        const isEn = chatLang === 'en';
+        const badges = [];
+        if (ft.includes('trung')) badges.push(isEn ? '⚠️ Egg' : '⚠️ Có trứng');
+        if (/sua|cot dua|kem|baileys/.test(ft)) badges.push(isEn ? '🥛 Dairy/Coconut' : '🥛 Sữa/Dừa');
+        if (/ca phe|kahlua/.test(ft)) badges.push(isEn ? '☕ Coffee' : '☕ Cà phê');
+        if (badges.length === 0) return '';
+        return `<div class="flex flex-wrap gap-1 pt-0.5">${badges.map(b =>
+          `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-[9px] font-semibold text-amber-200">${escapeHtml(b)}</span>`
+        ).join('')}</div>`;
+      }
+
+      function renderInlineRecipeCard(d, isConfirmed = false) {
+        const t = CHAT_I18N[chatLang];
+        const safeName = d.name.replace(/'/g, "\\'");
+        const isEn = chatLang === 'en';
+        const cleanIngs = d.ingredients.map(cleanIngredientLabel).filter(Boolean).join(' • ');
+        const meterHtml = renderTasteMeterHtml(d);
+        const allergenHtml = renderAllergenBadgesHtml(d);
+        const actionBtn = isConfirmed
+          ? `<div class="p-2.5 rounded-xl bg-emerald-950/70 border border-emerald-400/40 text-[11px] text-emerald-200 font-semibold text-center">
+               ${isEn ? '✨ Great choice! Show this screen to our staff to order.' : '✨ Tuyệt vời! Hãy đưa màn hình này cho nhân viên để gọi món nhé.'}
+             </div>`
+          : `<button type="button" onclick="openRecipeFromChat('${safeName}')"
+               class="w-full py-2 rounded-xl bg-gradient-to-r from-[#F3CB69] to-[#C8942E] text-[#2D070B] text-xs font-extrabold shadow active:scale-95 transition">
+               ${escapeHtml(t.viewRecipe)}
+             </button>`;
+        return `
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-3">
+              <img src="${escapeHtml(d.img)}" onerror="this.onerror=null;this.src='bird.jpg';" alt="${escapeHtml(d.name)}"
+                class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#F3CB69]/50 shadow">
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#F3CB69]/80">${escapeHtml(d.cat)}</div>
+                <div class="text-base font-extrabold text-[#FFFDF8] leading-tight">${escapeHtml(d.name)}</div>
+                ${meterHtml}
+                ${allergenHtml}
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#140407]/90 border border-[#F3CB69]/25 space-y-1 text-xs">
+              <div class="font-bold text-[#F3CB69]">${isEn ? 'Main ingredients:' : 'Thành phần chính:'}</div>
+              <p class="text-[#F7EFE1]/90 text-[11px] leading-relaxed">${escapeHtml(cleanIngs)}</p>
+              ${d.garnish ? `<p class="text-[#F3CB69]/85 text-[11px]"><b>${isEn ? 'Style / Garnish:' : 'Trang trí:'}</b> ${escapeHtml(d.garnish)}</p>` : ''}
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }
+
+      const BASE_SPIRIT_GROUPS = {
+        gin: ['gin', 'bombay'],
+        vodka: ['vodka', 'smirnoff'],
+        rum: ['rum', 'bacardi', 'dark rum', 'malibu'],
+        whisky: ['whisky', 'whiskey', 'jimbean'],
+        tequila: ['tequila']
+      };
+
+      function detectBaseSpiritGroup(qNorm) {
+        const tokens = qNorm.split(/[\s,.;!?/()]+/).filter(Boolean);
+        for (const group of Object.values(BASE_SPIRIT_GROUPS)) {
+          if (tokens.some(tok => group.includes(tok))) {
+            return group;
+          }
+        }
+        return null;
+      }
+
+      function recommendDrinks(query, limit = 3, excludeNames = null) {
+        const catalog = loadMenuCatalog();
+        const qNorm = normalizeSlang(query);
+        const tokens = qNorm.split(/[\s,.;!?/()]+/).filter(t => t.length >= 2);
+        const spiritGroup = detectBaseSpiritGroup(qNorm);
+        const exclusions = extractExclusions(qNorm);
+
+        let requiredCat = null;
+        const scores = new Map();
+        catalog.forEach(d => scores.set(d.name, 0));
+
+        // 1. Khớp rule ngữ nghĩa & vibe
+        VIBE_RULES.forEach(rule => {
+          let matched = 0;
+          rule.keys.forEach(k => {
+            if (qNorm.includes(k)) matched++;
+          });
+          if (matched > 0) {
+            if (rule.filterCat && !requiredCat) requiredCat = rule.filterCat;
+            if (rule.drinks) {
+              Object.entries(rule.drinks).forEach(([drinkName, pts]) => {
+                if (scores.has(drinkName)) {
+                  scores.set(drinkName, scores.get(drinkName) + pts * matched);
+                }
+              });
+            }
+          }
+        });
+
+        // 2. Khớp trực tiếp tên món, rượu nền, nguyên liệu, danh mục
+        const spiritAliases = {
+          ...BASE_SPIRIT_GROUPS,
+          vang: ['vang', 'wine', 'aperol', 'vermouth', 'sangria'],
+          strawberry: ['strawberry', 'dau'],
+          peach: ['peach', 'dao'],
+          pineapple: ['pineapple', 'dua'],
+          mango: ['mango', 'xoai'],
+          lemon: ['lemon', 'lime', 'chanh'],
+          watermelon: ['watermelon', 'dua hau'],
+          coconut: ['coconut', 'cot dua', 'malibu'],
+          coffee: ['coffee', 'ca phe', 'kahlua'],
+          honey: ['honey', 'mat ong'],
+          ginger: ['ginger', 'gung'],
+          mint: ['mint', 'bac ha'],
+          rose: ['rose', 'hoa hong'],
+          orange: ['orange', 'cam'],
+          passionfruit: ['passion', 'chanh leo']
+        };
+
+        catalog.forEach(d => {
+          let s = scores.get(d.name) || 0;
+          const nameNorm = stripAccents(d.name);
+          const catNorm = stripAccents(d.cat);
+
+          if (qNorm && nameNorm.includes(qNorm)) s += 40;
+          if (requiredCat && d.cat === requiredCat) s += 25;
+
+          tokens.forEach(tok => {
+            if (nameNorm.includes(tok)) s += 14;
+            if (catNorm.includes(tok)) s += 10;
+            if (d.fullText.includes(tok)) s += 8;
+
+            Object.values(spiritAliases).forEach(group => {
+              if (group.includes(tok)) {
+                if (group.some(alias => d.fullText.includes(alias))) {
+                  s += 16;
+                }
+              }
+            });
+          });
+
+          scores.set(d.name, s);
+        });
+
+        // 3. Áp dụng ngữ cảnh sở thích (guestContext) nếu có điều chỉnh
+        catalog.forEach(d => {
+          let s = scores.get(d.name) || 0;
+          const p = d.profile;
+          if (guestContext.strengthBias < 0) s += (5 - p.strength) * 4;
+          if (guestContext.strengthBias > 0) s += p.strength * 5;
+          if (guestContext.sweetBias > 0) s += p.sweet * 4;
+          if (guestContext.sweetBias < 0) s += (5 - p.sweet) * 4;
+          if (guestContext.sourBias > 0) s += p.sour * 4;
+          if (guestContext.bitterBias > 0) s += p.bitter * 4;
+          if (guestContext.fizzyBias > 0) s += p.fizzy * 4;
+          if (guestContext.creamyBias > 0) s += p.creamy * 4;
+          scores.set(d.name, s);
+        });
+
+        const allExclusions = [...exclusions, ...guestContext.exclusions];
+
+        let ranked = catalog
+          .filter(d => !requiredCat || d.cat === requiredCat)
+          .filter(d => !spiritGroup || spiritGroup.some(alias => d.fullText.includes(alias)))
+          .filter(d => !allExclusions.some(fn => fn(d)))
+          .filter(d => !excludeNames || !excludeNames.has(d.name))
+          .map(d => ({ drink: d, score: scores.get(d.name) || 0 }))
+          .filter(x => x.score > 0 || allExclusions.length > 0)
+          .sort((a, b) => b.score - a.score);
+
+        // Nếu lọc theo cat mà chưa có điểm > 0, lấy top món của cat đó
+        if (ranked.length === 0 && requiredCat) {
+          ranked = catalog
+            .filter(d => d.cat === requiredCat)
+            .map(d => ({ drink: d, score: 1 }));
+        }
+
+        const finalLimit = (limit === null || spiritGroup) ? ranked.length : limit;
+        return ranked.slice(0, finalLimit).map(x => x.drink);
+      }
+
+      function scrollChatToBottom() {
+        const box = document.getElementById('chat-messages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+
+      function appendUserMessage(text) {
+        const box = document.getElementById('chat-messages');
+        if (!box) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'flex justify-end';
+        wrap.innerHTML = `
+          <div class="max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-gradient-to-r from-[#8B1115] to-[#B51921] border border-[#F3CB69]/35 text-xs sm:text-sm text-[#FFFDF8] shadow">
+            ${escapeHtml(text)}
+          </div>
+        `;
+        box.appendChild(wrap);
+        scrollChatToBottom();
+      }
+
+      function appendBotMessage(htmlContent) {
+        const box = document.getElementById('chat-messages');
+        if (!box) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'flex justify-start';
+        wrap.innerHTML = `
+          <div class="max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-[#2A090E]/90 border border-[#F3CB69]/25 text-xs sm:text-sm text-[#F7EFE1] shadow space-y-2">
+            ${htmlContent}
+          </div>
+        `;
+        box.appendChild(wrap);
+        scrollChatToBottom();
+      }
+
+      function showAiThinking(callback, delayMs = 380) {
+        const box = document.getElementById('chat-messages');
+        if (!box) { callback(); return; }
+        const isEn = chatLang === 'en';
+        const wrap = document.createElement('div');
+        wrap.className = 'flex justify-start';
+        wrap.innerHTML = `
+          <div class="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-[#2A090E]/90 border border-[#F3CB69]/25 text-xs text-[#F3CB69]/90 shadow flex items-center gap-2">
+            <span class="inline-flex gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F3CB69] animate-bounce" style="animation-delay:0ms"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F3CB69] animate-bounce" style="animation-delay:120ms"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F3CB69] animate-bounce" style="animation-delay:240ms"></span>
+            </span>
+            <span class="text-[11px] italic">${isEn ? '1881 AI is picking for you...' : '1881 AI đang chọn ly chuẩn gu...'}</span>
+          </div>
+        `;
+        box.appendChild(wrap);
+        scrollChatToBottom();
+        setTimeout(() => {
+          wrap.remove();
+          callback();
+        }, delayMs);
+      }
+
+      function buildDrinkPitch(d) {
+        const p = d.profile;
+        const isEn = chatLang === 'en';
+        const traits = [];
+        if (p.strength === 0) traits.push(isEn ? '100% alcohol-free' : 'không cồn 100%');
+        else if (p.strength === 1) traits.push(isEn ? 'light & gentle' : 'nhẹ nhàng dễ uống');
+        else if (p.strength >= 4) traits.push(isEn ? 'bold & strong kick' : 'đậm đô, chất');
+        if (p.pinkPretty) traits.push(isEn ? 'gorgeous pink look' : 'màu đẹp, cực ăn ảnh');
+        if (p.fizzy >= 3) traits.push(isEn ? 'sparkling & fizzy' : 'sủi ga mát lạnh');
+        if (p.creamy >= 3) traits.push(isEn ? 'rich & creamy' : 'béo mịn thơm ngậy');
+        if (p.bitter >= 3) traits.push(isEn ? 'classic bittersweet' : 'đắng nhẹ kiểu classic');
+        else if (p.sour >= 3 && p.sweet >= 3) traits.push(isEn ? 'sweet & tangy balance' : 'chua ngọt hài hòa');
+        else if (p.sweet >= 4) traits.push(isEn ? 'sweet & fruity' : 'ngọt thơm trái cây');
+        else if (p.sour >= 3) traits.push(isEn ? 'crisp & refreshing' : 'chua thanh giải nhiệt');
+        return traits.slice(0, 2).join(' • ');
+      }
+
+      function answerBarKnowledge(qNorm) {
+        const isEn = chatLang === 'en';
+        if (/\b(cocktail.*mocktail|mocktail.*cocktail|khac nhau|khac gi|difference)\b/.test(qNorm)) {
+          return isEn
+            ? `<b>Cocktail</b> contains spirits/alcohol (like Gin, Vodka, Rum, Whisky), while <b>Mocktail</b> is 100% alcohol-free (made from fresh juices, syrups, tea & soda) — great if you're driving or prefer zero alcohol!`
+            : `<b>Cocktail</b> là đồ uống pha chế có rượu nền (như Gin, Vodka, Rum, Whisky), còn <b>Mocktail</b> là <b>100% không cồn</b> (pha từ nước ép trái cây, siro, trà và soda) — rất hợp nếu bạn lái xe hoặc không uống rượu bia nhé!`;
+        }
+        if (/\b(gin la gi|rum la gi|vodka la gi|whisky la gi|tequila la gi|what is gin|what is rum|what is vodka|what is whisky|what is tequila)\b/.test(qNorm)) {
+          if (qNorm.includes('gin')) return isEn
+            ? `<b>Gin</b> is a botanical spirit infused with juniper berries & herbs — crisp, aromatic, and amazing in light/floral cocktails like <i>Pink Lady</i>, <i>Seoul Peach Cloud</i>, or <i>Gin & Tonic</i>.`
+            : `<b>Gin</b> là dòng rượu chưng cất hương thảo mộc & quả bách xù — vị thanh, thơm dịu, cực hợp với các ly nhẹ nhàng hoặc hương hoa như <i>Pink Lady</i>, <i>Seoul Peach Cloud</i>, <i>Blooming Kiss</i>.`;
+          if (qNorm.includes('rum')) return isEn
+            ? `<b>Rum</b> is distilled from sugarcane — naturally smooth & slightly sweet, ideal for tropical/refreshing drinks like <i>Mojito</i>, <i>Pina Colada</i>, or <i>Daiquiri</i>.`
+            : `<b>Rum</b> (như Bacardi, Dark Rum, Malibu) làm từ mía — hậu vị êm và hơi ngọt, cực hợp các ly nhiệt đới hoặc giải nhiệt như <i>Mojito</i>, <i>Pina Colada</i>, <i>Cốm Cocktail</i>.`;
+          if (qNorm.includes('whisky')) return isEn
+            ? `<b>Whisky (Jim Beam)</b> is aged in oak barrels — warm, woody, and bold, perfect for classics like <i>Old Fashioned</i>, <i>Whiskey Sour</i>, or <i>Penicillin</i>.`
+            : `<b>Whisky (Jim Beam)</b> ủ trong thùng gỗ sồi — vị ấm, đậm và nam tính, rất hợp các món classic như <i>Old Fashioned</i>, <i>Whiskey Sour</i>, <i>Penicillin</i> hoặc <i>Whiskey Coke</i>.`;
+          if (qNorm.includes('vodka')) return isEn
+            ? `<b>Vodka</b> is ultra-clean and neutral, letting fruit or coffee flavors shine — try <i>Sex on the Beach</i>, <i>Coffee Martini</i>, or <i>Mango Lắc</i>.`
+            : `<b>Vodka</b> có vị tinh khiết, ít mùi nồng nên rất dễ phối cùng trái cây hoặc cà phê — bạn có thể thử <i>Mango Lắc</i>, <i>Sex on the Beach</i>, <i>Pornstar Martini</i> hoặc <i>Coffee Martini</i>.`;
+          if (qNorm.includes('tequila')) return isEn
+            ? `<b>Tequila</b> is made from blue agave — vibrant and zesty, famous in <i>Margarita</i>, <i>Tequila Sunrise</i>, and <i>Paloma</i>.`
+            : `<b>Tequila</b> làm từ cây thùa xanh Mexico — vị cá tính và sảng khoái, nổi bật với <i>Margarita</i>, <i>Tequila Sunrise</i>, <i>Redrum Margarita</i>.`;
+        }
+        return null;
+      }
+
+      function renderDrinkResultsHtml(introText, drinks, showRefinements = false) {
+        const t = CHAT_I18N[chatLang];
+        const isEn = chatLang === 'en';
+        if (!drinks || drinks.length === 0) {
+          return `<p>${t.noMatch}</p>`;
+        }
+        lastRecommendedDrinks = drinks.slice();
+        drinks.forEach(d => lastShownNames.add(d.name));
+        const cardsHtml = drinks.map((d, idx) => {
+          const safeName = d.name.replace(/'/g, "\\'");
+          const strengthBadge = isEn ? d.profile.strengthLabelEn : d.profile.strengthLabelVn;
+          const pitch = buildDrinkPitch(d);
+          const meterHtml = renderTasteMeterHtml(d);
+          const allergenHtml = renderAllergenBadgesHtml(d);
+          return `
+            <div class="flex items-center gap-2.5 p-2 rounded-xl bg-[#140407]/90 border border-[#F3CB69]/25">
+              <img src="${escapeHtml(d.img)}" onerror="this.onerror=null;this.src='bird.jpg';" alt="${escapeHtml(d.name)}"
+                class="w-12 h-12 rounded-lg object-cover shrink-0 border border-[#F3CB69]/30">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-[#F3CB69]">${idx + 1}.</span>
+                  <span class="text-xs font-bold text-[#FFFDF8] truncate">${escapeHtml(d.name)}</span>
+                </div>
+                <p class="text-[10px] text-[#F7EFE1]/75 truncate">${escapeHtml(d.cat)} • ${escapeHtml(strengthBadge)}</p>
+                <p class="text-[10px] text-[#F3CB69]/80 truncate">${pitch ? `✨ ${escapeHtml(pitch)} • ` : ''}${escapeHtml(d.ingSummary)}</p>
+                ${meterHtml}
+                ${allergenHtml}
+              </div>
+              <button type="button" onclick="openRecipeFromChat('${safeName}')"
+                class="shrink-0 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#F3CB69] to-[#C8942E] text-[#2D070B] text-[10px] font-extrabold shadow active:scale-95 transition">
+                ${escapeHtml(t.viewRecipe)}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        const refineHtml = showRefinements ? `
+          <div class="flex flex-wrap gap-1 pt-1">
+            <button type="button" onclick="refineChat('sweet')" class="px-2 py-0.5 rounded-full bg-[#160508] border border-[#F3CB69]/30 text-[10px] text-[#F3CB69]">${isEn ? '🍬 Sweeter' : '🍬 Ngọt hơn'}</button>
+            <button type="button" onclick="refineChat('sour')" class="px-2 py-0.5 rounded-full bg-[#160508] border border-[#F3CB69]/30 text-[10px] text-[#F3CB69]">${isEn ? '🍋 More sour' : '🍋 Chua mát hơn'}</button>
+            <button type="button" onclick="refineChat('light')" class="px-2 py-0.5 rounded-full bg-[#160508] border border-[#F3CB69]/30 text-[10px] text-[#F3CB69]">${isEn ? '🍃 Lighter' : '🍃 Nhẹ đô hơn'}</button>
+            <button type="button" onclick="refineChat('strong')" class="px-2 py-0.5 rounded-full bg-[#160508] border border-[#F3CB69]/30 text-[10px] text-[#F3CB69]">${isEn ? '🔥 Stronger' : '🔥 Đậm đô hơn'}</button>
+            <button type="button" onclick="refineChat('more')" class="px-2 py-0.5 rounded-full bg-[#160508] border border-[#F3CB69]/30 text-[10px] text-[#F3CB69]">${isEn ? '🔄 Other options' : '🔄 Món khác'}</button>
+          </div>
+        ` : '';
+
+        return `<p class="font-medium text-[#F7EFE1]">${escapeHtml(introText)}</p><div class="space-y-2">${cardsHtml}</div>${refineHtml}`;
+      }
+
+      function renderWelcome() {
+        const box = document.getElementById('chat-messages');
+        if (!box) return;
+        const t = CHAT_I18N[chatLang];
+        box.innerHTML = '';
+        appendBotMessage(`
+          <p class="font-semibold text-[#F3CB69]">${escapeHtml(t.welcomeTitle)}</p>
+          <p class="text-xs text-[#F7EFE1]/80">${escapeHtml(t.welcomeDesc)}</p>
+        `);
+      }
+
+      function applyChatLangUI() {
+        const t = CHAT_I18N[chatLang];
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('chat-header-title', t.title);
+        setTxt('chat-header-sub', t.sub);
+        setTxt('chat-reset-btn', t.reset);
+        setTxt('chip-taste', t.chipTaste);
+        setTxt('chip-spirit', t.chipSpirit);
+        setTxt('chip-mocktail', t.chipMocktail);
+        setTxt('chip-bestseller', t.chipBestseller);
+        setTxt('chat-send-btn', t.send);
+        const inp = document.getElementById('chat-input');
+        if (inp) inp.placeholder = t.placeholder;
+
+        const btnVn = document.getElementById('chat-lang-vn');
+        const btnEn = document.getElementById('chat-lang-en');
+        if (btnVn && btnEn) {
+          if (chatLang === 'vn') {
+            btnVn.className = 'px-2 py-0.5 rounded-md bg-[#F3CB69] text-[#2D070B] transition';
+            btnEn.className = 'px-2 py-0.5 rounded-md text-[#F7EFE1]/75 hover:text-white transition';
+          } else {
+            btnEn.className = 'px-2 py-0.5 rounded-md bg-[#F3CB69] text-[#2D070B] transition';
+            btnVn.className = 'px-2 py-0.5 rounded-md text-[#F7EFE1]/75 hover:text-white transition';
+          }
+        }
+      }
+
+      window.setChatLang = function (lang) {
+        if (lang !== 'vn' && lang !== 'en') return;
+        chatLang = lang;
+        applyChatLangUI();
+        const box = document.getElementById('chat-messages');
+        if (box && box.children.length <= 1) {
+          renderWelcome();
+        }
+      };
+
+      window.openBarChatbot = function () {
+        loadMenuCatalog();
+        const modal = document.getElementById('bar-chatbot-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        applyChatLangUI();
+        if (!chatInitialized) {
+          renderWelcome();
+          chatInitialized = true;
+        }
+        setTimeout(() => {
+          const inp = document.getElementById('chat-input');
+          if (inp) inp.focus();
+        }, 80);
+      };
+
+      window.closeBarChatbot = function () {
+        const modal = document.getElementById('bar-chatbot-modal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      window.resetBarChatbot = function () {
+        tasteFlowSpirit = null;
+        lastRecommendedDrinks = [];
+        lastSearchQuery = '';
+        lastShownNames = new Set();
+        resetGuestContext();
+        renderWelcome();
+      };
+
+      window.refineChat = function (mode) {
+        const isEn = chatLang === 'en';
+        if (mode === 'more') {
+          appendUserMessage(isEn ? 'Show other options' : 'Cho mình xem món khác');
+          const more = recommendDrinks(lastSearchQuery || 'ban chay', 4, lastShownNames);
+          if (more.length > 0) {
+            appendBotMessage(renderDrinkResultsHtml(isEn ? 'Here are other matching drinks:' : 'Mình gợi ý thêm các lựa chọn khác phù hợp nè:', more, true));
+          } else {
+            appendBotMessage(`<p>${isEn ? 'That covers all matching drinks! Try adjusting the flavor or base spirit.' : 'Bạn đã xem hết các món khớp với gu vừa rồi! Thử đổi sang vị hoặc rượu nền khác nhé.'}</p>`);
+          }
+          return;
+        }
+        const labelMap = {
+          sweet: isEn ? 'Sweeter' : 'Ngọt hơn chút',
+          sour: isEn ? 'More sour & refreshing' : 'Chua mát hơn chút',
+          light: isEn ? 'Lighter' : 'Nhẹ đô hơn chút',
+          strong: isEn ? 'Stronger' : 'Đậm đô hơn chút'
+        };
+        appendUserMessage(labelMap[mode] || mode);
+        if (mode === 'sweet') guestContext.sweetBias += 1;
+        if (mode === 'sour') guestContext.sourBias += 1;
+        if (mode === 'light') guestContext.strengthBias -= 1;
+        if (mode === 'strong') guestContext.strengthBias += 1;
+        const results = recommendDrinks(lastSearchQuery || 'cocktail', 4);
+        appendBotMessage(renderDrinkResultsHtml(
+          isEn ? 'Adjusted to your taste — here are the best picks:' : 'Đã điều chỉnh đúng gu bạn muốn — thử xem mấy ly này nhé:',
+          results,
+          true
+        ));
+      };
+
+      window.openRecipeFromChat = function (drinkName) {
+        const catalog = loadMenuCatalog();
+        const found = catalog.find(d => d.name === drinkName);
+        if (!found) return;
+        const isEn = chatLang === 'en';
+        appendUserMessage(isEn ? `I choose ${found.name}` : `Mình chọn món ${found.name}`);
+        appendBotMessage(renderInlineRecipeCard(found, true));
+      };
+
+      window.pickTasteSpirit = function (label, spiritQuery) {
+        const t = CHAT_I18N[chatLang];
+        tasteFlowSpirit = spiritQuery;
+        appendUserMessage(label);
+        const chipsHtml = t.tasteChips.map(c =>
+          `<button type="button" onclick="pickTasteFlavor('${c.label.replace(/'/g, "\\'")}', '${c.query.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-[#160508] border border-[#F3CB69]/35 text-[11px] text-[#F3CB69]">${escapeHtml(c.label)}</button>`
+        ).join('');
+        appendBotMessage(`<p class="font-semibold text-[#F3CB69]">${escapeHtml(t.askTasteStep2)}</p><div class="flex flex-wrap gap-1.5 pt-1">${chipsHtml}</div>`);
+      };
+
+      window.pickTasteFlavor = function (flavorLabel, flavorQuery) {
+        const t = CHAT_I18N[chatLang];
+        appendUserMessage(flavorLabel);
+        const spiritQuery = tasteFlowSpirit || '';
+        tasteFlowSpirit = null;
+
+        if (!spiritQuery) {
+          const results = recommendDrinks(flavorQuery, null);
+          appendBotMessage(renderDrinkResultsHtml(t.introVibe.replace('{n}', String(results.length)), results));
+          return;
+        }
+
+        // Kết hợp Bước 1 (rượu nền / không cồn) + Bước 2 (vị)
+        const spiritResults = recommendDrinks(spiritQuery, null);
+        const flavorResults = recommendDrinks(flavorQuery, null);
+        const flavorSet = new Set(flavorResults.map(d => d.name));
+        const combined = spiritResults.filter(d => flavorSet.has(d.name));
+
+        if (combined.length > 0) {
+          appendBotMessage(renderDrinkResultsHtml(t.introVibe.replace('{n}', String(combined.length)), combined));
+        } else {
+          appendBotMessage(renderDrinkResultsHtml(t.introVibeFallback.replace('{n}', String(spiritResults.length)), spiritResults));
+        }
+      };
+
+      window.sendDemoChat = function (text, showAll) {
+        const t = CHAT_I18N[chatLang];
+        appendUserMessage(text);
+        const isSpirit = Boolean(detectBaseSpiritGroup(stripAccents(text)));
+        const useAll = showAll !== false;
+        const results = recommendDrinks(text, (useAll || isSpirit) ? null : 3);
+        const intro = (isSpirit ? t.introSpirit : t.introVibe).replace('{n}', String(results.length));
+        appendBotMessage(renderDrinkResultsHtml(intro, results));
+      };
+
+      window.handleQuickChip = function (chipKey) {
+        const t = CHAT_I18N[chatLang];
+        const chipLabelMap = {
+          taste: t.chipTaste,
+          spirit: t.chipSpirit,
+          mocktail: t.chipMocktail,
+          bestseller: t.chipBestseller
+        };
+        const label = chipLabelMap[chipKey] || chipKey;
+        appendUserMessage(label);
+
+        if (chipKey === 'taste') {
+          tasteFlowSpirit = null;
+          const chipsHtml = t.tasteSpiritOptions.map(c =>
+            `<button type="button" onclick="pickTasteSpirit('${c.label.replace(/'/g, "\\'")}', '${c.query.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-[#160508] border border-[#F3CB69]/35 text-[11px] text-[#F3CB69]">${escapeHtml(c.label)}</button>`
+          ).join('');
+          appendBotMessage(`<p class="font-semibold text-[#F3CB69]">${escapeHtml(t.askTasteStep1)}</p><div class="flex flex-wrap gap-1.5 pt-1">${chipsHtml}</div>`);
+          return;
+        }
+        if (chipKey === 'spirit') {
+          const chipsHtml = t.spiritChips.map(c =>
+            `<button type="button" onclick="sendDemoChat('${c.query.replace(/'/g, "\\'")}', true)" class="px-2.5 py-1 rounded-full bg-[#160508] border border-[#F3CB69]/35 text-[11px] text-[#F3CB69]">${escapeHtml(c.label)}</button>`
+          ).join('');
+          appendBotMessage(`<p>${escapeHtml(t.askSpirit)}</p><div class="flex flex-wrap gap-1.5 pt-1">${chipsHtml}</div>`);
+          return;
+        }
+        const query = chipKey === 'mocktail' ? 'khong con mocktail' : 'ban chay best seller';
+        const results = recommendDrinks(query, null);
+        const intro = (chipKey === 'mocktail' ? t.introMocktail : t.introBestseller).replace('{n}', String(results.length));
+        appendBotMessage(renderDrinkResultsHtml(intro, results));
+      };
+
+      window.submitBarChat = function (e) {
+        e.preventDefault();
+        const t = CHAT_I18N[chatLang];
+        const isEn = chatLang === 'en';
+        const inp = document.getElementById('chat-input');
+        if (!inp) return;
+        const text = inp.value.trim();
+        if (!text) return;
+        inp.value = '';
+        appendUserMessage(text);
+
+        showAiThinking(() => {
+          const qNorm = normalizeSlang(text);
+
+          // 0. Reset gu nếu khách muốn tìm lại từ đầu
+          if (/\b(tim lai|tu dau|reset|xoa gu|bat dau lai|start over)\b/.test(qNorm)) {
+            resetGuestContext();
+            lastShownNames = new Set();
+            lastSearchQuery = '';
+            appendBotMessage(`<p>${isEn ? 'Cleared your previous preferences! What kind of drink are you in the mood for now?' : 'Đã làm mới gu chọn món! Bây giờ bạn muốn tìm đồ uống như thế nào?'}</p>`);
+            return;
+          }
+
+          // 0.5. Hỏi kiến thức đồ uống (Cocktail vs Mocktail, Gin/Rum/Vodka/Whisky/Tequila là gì...)
+          const knowledgeReply = answerBarKnowledge(qNorm);
+          if (knowledgeReply) {
+            appendBotMessage(`<p>${knowledgeReply}</p>`);
+            return;
+          }
+
+          // 0.6. Khách nhờ chọn ngẫu nhiên / bất ngờ ("random", "tùy bạn", "bất ngờ đi", "surprise me")
+          if (/\b(random|bat ngo|tuy ban|chon ho|chon gium|sao cung duoc|surprise me|dealer choice|bartender choice)\b/.test(qNorm)) {
+            const sigs = recommendDrinks('ban chay best seller', null);
+            const pick = sigs[Math.floor(Math.random() * sigs.length)] || loadMenuCatalog()[0];
+            if (pick) {
+              appendBotMessage(`<p>${isEn ? `✨ Bartender's special pick for you right now — <b>${escapeHtml(pick.name)}</b> (${escapeHtml(buildDrinkPitch(pick))})!` : `✨ Gợi ý ngẫu nhiên chuẩn gu quán dành riêng cho bạn lúc này — <b>${escapeHtml(pick.name)}</b> (${escapeHtml(buildDrinkPitch(pick))})!`}</p>` + renderInlineRecipeCard(pick));
+            }
+            return;
+          }
+
+          // 0.7. Khách nói chưa biết uống gì -> bật luồng hỏi-đáp thông minh
+          if (/\b(khong biet uong gi|chua biet chon|tu van giup|hoi toi di|dont know what to drink|help me choose)\b/.test(qNorm)) {
+            tasteFlowSpirit = null;
+            const chipsHtml = t.tasteSpiritOptions.map(c =>
+              `<button type="button" onclick="pickTasteSpirit('${c.label.replace(/'/g, "\\'")}', '${c.query.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-[#160508] border border-[#F3CB69]/35 text-[11px] text-[#F3CB69]">${escapeHtml(c.label)}</button>`
+            ).join('');
+            appendBotMessage(`<p>${isEn ? 'No worries! Let me narrow it down in 2 quick questions. <b>Step 1/2:</b> Which base spirit do you prefer?' : 'Đừng lo! Để mình hỏi nhanh 2 câu là ra ngay ly chân ái cho bạn nhé. <b>Câu 1/2:</b> Bạn muốn chọn rượu nền nào?'}</p><div class="flex flex-wrap gap-1.5 pt-1">${chipsHtml}</div>`);
+            return;
+          }
+
+          // 1. Chọn nhanh theo số thứ tự từ kết quả vừa gợi ý ("cái đầu", "món 2", "số 3", "first", "second")
+          if (lastRecommendedDrinks.length > 0) {
+            let pickIdx = -1;
+            if (/\b(dau tien|cai dau|mon 1|so 1|thu 1|first|one)\b/.test(qNorm)) pickIdx = 0;
+            else if (/\b(thu 2|mon 2|so 2|cai thu 2|second|two)\b/.test(qNorm)) pickIdx = 1;
+            else if (/\b(thu 3|mon 3|so 3|cai thu 3|third|three)\b/.test(qNorm)) pickIdx = 2;
+            else if (/^(1|2|3|4|5)$/.test(qNorm)) pickIdx = parseInt(qNorm, 10) - 1;
+            if (pickIdx >= 0 && pickIdx < lastRecommendedDrinks.length) {
+              appendBotMessage(renderInlineRecipeCard(lastRecommendedDrinks[pickIdx]));
+              return;
+            }
+          }
+
+          // 2. Xin thêm món khác từ ngữ cảnh trước ("món khác", "còn nữa không", "thêm đi", "more", "other")
+          if (/\b(mon khac|con nua|them mon|them di|khac di|doi mon|another|more|other|next)\b/.test(qNorm) && lastSearchQuery) {
+            const more = recommendDrinks(lastSearchQuery, 4, lastShownNames);
+            if (more.length > 0) {
+              appendBotMessage(renderDrinkResultsHtml(isEn ? 'Here are more options from our menu:' : 'Mình gợi ý thêm các món khác phù hợp nè:', more, true));
+            } else {
+              appendBotMessage(`<p>${isEn ? 'You have seen all matching drinks for that request! Try another flavor or spirit.' : 'Bạn đã xem hết các món khớp với yêu cầu vừa rồi! Thử đổi sang vị hoặc rượu nền khác nhé.'}</p>`);
+            }
+            return;
+          }
+
+          // 3. Chào hỏi / Cảm ơn / Hỏi tổng quan menu / Trước ăn - Sau ăn - Ít calo
+          if (/^(xin chao|chao|hello|hi|hey|alo|bot oi|chao bot|yo)\b/.test(qNorm) && qNorm.split(' ').length <= 4) {
+            appendBotMessage(`<p>${isEn
+              ? 'Welcome to The Train 1881! Ask me like a real bartender — e.g. <i>"something light & pink without egg"</i>, <i>"3 friends: 1 non-alcoholic, 1 coffee, 1 sour"</i>, or <i>"compare Pink Lady and Seoul Peach Cloud"</i>!'
+              : 'Chào bạn! Cứ nhắn tự nhiên như đang nói chuyện với Bartender nhé — ví dụ: <i>"món nhẹ màu hồng không trứng"</i>, <i>"đi 3 người: 1 bạn không cồn, 1 bạn thích cà phê, 1 bạn thích chua mát"</i>, hoặc <i>"so sánh Pink Lady và Seoul Peach Cloud"</i>!'}</p>`);
+            return;
+          }
+          if (/^(cam on|thank|thanks|thank you|ok|oke|okay|tuyet|ngon|dinh|gioi|vvvip|hay qua)\b/.test(qNorm) && qNorm.split(' ').length <= 5) {
+            appendBotMessage(`<p>${isEn
+              ? 'My pleasure! Enjoy your drinks at The Train 1881 🍸'
+              : 'Không có chi! Chúc bạn có trải nghiệm thật chill tại The Train 1881 nhé 🍸'}</p>`);
+            return;
+          }
+          if (/\b(bao nhieu mon|tong cong|menu co gi|how many drinks)\b/.test(qNorm)) {
+            const catCounts = {};
+            const all = loadMenuCatalog();
+            all.forEach(d => { catCounts[d.cat] = (catCounts[d.cat] || 0) + 1; });
+            const summary = Object.entries(catCounts).map(([k, v]) => `<b>${escapeHtml(k)}</b>: ${v}`).join(' • ');
+            appendBotMessage(`<p>${isEn ? `Our menu currently has <b>${all.length}</b> drinks:` : `Menu hiện có tổng cộng <b>${all.length}</b> món:`}<br>${summary}</p>`);
+            return;
+          }
+          if (/\b(it calo|giam can|khong beo|do ngay|low cal|lightweight|khong dau dau)\b/.test(qNorm)) {
+            const lightPicks = recommendDrinks('chua thanh mat khong sua', 4);
+            appendBotMessage(renderDrinkResultsHtml(
+              isEn ? 'Light, crisp & low-richness picks that feel super refreshing:' : 'Các món thanh nhẹ, ít ngọt béo và uống cực kỳ dễ chịu:',
+              lightPicks,
+              true
+            ));
+            return;
+          }
+          if (/\b(truoc an|khai vi|aperitif|before dinner)\b/.test(qNorm)) {
+            const aperitifs = recommendDrinks('aperol spritz negroni mojito', 4);
+            appendBotMessage(renderDrinkResultsHtml(
+              isEn ? 'Classic aperitifs to wake up your appetite:' : 'Các món khai vị (Aperitif) kích thích vị giác trước bữa ăn:',
+              aperitifs,
+              true
+            ));
+            return;
+          }
+          if (/\b(sau an|trang mieng|digestif|after dinner)\b/.test(qNorm)) {
+            const digestifs = recommendDrinks('ca phe beo ngot b52 coffee martini old fashioned', 4);
+            appendBotMessage(renderDrinkResultsHtml(
+              isEn ? 'Smooth after-dinner digestifs to wind down:' : 'Các món tráng miệng / hậu vị êm ấm rất hợp dùng sau bữa ăn:',
+              digestifs,
+              true
+            ));
+            return;
+          }
+
+          // 4. Phân tích yêu cầu nhiều người với nhiều gu khác nhau ("1 bạn..., 1 bạn..., 1 bạn...")
+          const clauses = qNorm.split(/[,;]+|\b(?:va|con|and)\b/).map(c => c.trim()).filter(c => c.length >= 4);
+          const multiPersonHits = clauses.filter(c => /\b(ban|nguoi|minh|em|anh|chi|person|friend|one|i want)\b/.test(c));
+          if (multiPersonHits.length >= 2) {
+            const picked = [];
+            const usedNames = new Set();
+            multiPersonHits.forEach(clause => {
+              const res = recommendDrinks(clause, 1, usedNames);
+              if (res[0]) {
+                picked.push(res[0]);
+                usedNames.add(res[0].name);
+              }
+            });
+            if (picked.length >= 2) {
+              appendBotMessage(renderDrinkResultsHtml(
+                isEn ? `Got it! Here is a tailored pick for each person in your group (${picked.length} drinks):` : `Hiểu ý cả nhóm luôn! Đây là ${picked.length} ly chọn riêng cho từng người:`,
+                picked,
+                false
+              ));
+              return;
+            }
+          }
+
+          // 5. So sánh 2 món ("so sánh A và B", "A hay B", "compare A and B")
+          const mentionedDrinks = findAllMentionedDrinks(qNorm);
+          if (mentionedDrinks.length >= 2) {
+            const [d1, d2] = mentionedDrinks;
+            const p1 = d1.profile, p2 = d2.profile;
+            const s1 = isEn ? p1.strengthLabelEn : p1.strengthLabelVn;
+            const s2 = isEn ? p2.strengthLabelEn : p2.strengthLabelVn;
+            const cmpHtml = isEn
+              ? `<p class="font-semibold text-[#F3CB69]">Comparing ${escapeHtml(d1.name)} vs ${escapeHtml(d2.name)}:</p>
+                 <div class="text-[11px] space-y-1.5 bg-[#140407]/85 p-2.5 rounded-xl border border-[#F3CB69]/25">
+                   <div><b>• ${escapeHtml(d1.name)}</b> (${escapeHtml(s1)}): ${escapeHtml(d1.ingSummary)}</div>
+                   <div><b>• ${escapeHtml(d2.name)}</b> (${escapeHtml(s2)}): ${escapeHtml(d2.ingSummary)}</div>
+                   <div class="text-[#F3CB69] pt-1">👉 Pick <b>${escapeHtml(p1.strength >= p2.strength ? d1.name : d2.name)}</b> if you want a bolder kick, or <b>${escapeHtml(p1.sweet >= p2.sweet ? d1.name : d2.name)}</b> if you prefer sweeter/easier!</div>
+                 </div>`
+              : `<p class="font-semibold text-[#F3CB69]">So sánh nhanh ${escapeHtml(d1.name)} & ${escapeHtml(d2.name)}:</p>
+                 <div class="text-[11px] space-y-1.5 bg-[#140407]/85 p-2.5 rounded-xl border border-[#F3CB69]/25">
+                   <div><b>• ${escapeHtml(d1.name)}</b> (${escapeHtml(s1)}): ${escapeHtml(d1.ingSummary)}</div>
+                   <div><b>• ${escapeHtml(d2.name)}</b> (${escapeHtml(s2)}): ${escapeHtml(d2.ingSummary)}</div>
+                   <div class="text-[#F3CB69] pt-1">👉 Chọn <b>${escapeHtml(p1.strength >= p2.strength ? d1.name : d2.name)}</b> nếu thích đậm đô hơn, hoặc <b>${escapeHtml(p1.sweet >= p2.sweet ? d1.name : d2.name)}</b> nếu thích ngọt dễ uống hơn nhé!</div>
+                 </div>`;
+            appendBotMessage(cmpHtml + renderDrinkResultsHtml(isEn ? 'Choose the one you prefer:' : 'Bạn ưng ly nào thì bấm chọn luôn nhé:', [d1, d2], false));
+            return;
+          }
+
+          // 6. Hỏi cảm nhận / thông tin về 1 món cụ thể
+          const isTasteQuestion = /\b(co nang|co say|co dang|co ngot|co chua|co con|vi gi|vi sao|co gi|thanh phan|how strong|is it sweet|bitter|what is in|ingredients)\b/.test(qNorm);
+          const exactDrink = mentionedDrinks[0] || findExactOrFuzzyDrink(qNorm);
+          if (exactDrink && (isTasteQuestion || qNorm.split(' ').length <= 4)) {
+            const p = exactDrink.profile;
+            const strengthText = isEn ? p.strengthLabelEn : p.strengthLabelVn;
+            let answer = '';
+            if (/\b(nang|say|do con|strong|abv)\b/.test(qNorm)) {
+              answer = isEn
+                ? `${exactDrink.name} is <b>${strengthText}</b>.`
+                : `<b>${escapeHtml(exactDrink.name)}</b> có độ mạnh ở mức <b>${escapeHtml(strengthText)}</b>.`;
+            } else if (/\b(dang|bitter)\b/.test(qNorm)) {
+              answer = p.bitter >= 3
+                ? (isEn ? `Yes, ${exactDrink.name} has a noticeable bittersweet herbal kick.` : `Có nhé, <b>${escapeHtml(exactDrink.name)}</b> có vị đắng nhẹ đặc trưng kiểu classic rất cuốn.`)
+                : (isEn ? `No, ${exactDrink.name} is not bitter — it's smooth and easy to enjoy.` : `Không đắng đâu ạ, <b>${escapeHtml(exactDrink.name)}</b> rất êm và dễ uống.`);
+            } else if (/\b(con|ruou|alcohol)\b/.test(qNorm)) {
+              answer = p.strength === 0
+                ? (isEn ? `${exactDrink.name} is 100% non-alcoholic (Mocktail).` : `<b>${escapeHtml(exactDrink.name)}</b> là Mocktail <b>không cồn 100%</b> nhé!`)
+                : (isEn ? `${exactDrink.name} contains alcohol (${strengthText}).` : `<b>${escapeHtml(exactDrink.name)}</b> có cồn (${escapeHtml(strengthText)}).`);
+            }
+            if (answer) appendBotMessage(`<p>${answer}</p>`);
+            appendBotMessage(renderInlineRecipeCard(exactDrink));
+            return;
+          }
+
+          // 7. Combo cho cặp đôi / nhóm nhiều người ("2 người 1 nam 1 nữ", "nhóm 4 người")
+          if (/\b(2 nguoi|hai nguoi|1 nam 1 nu|nhom|group|combo|couple|cap doi)\b/.test(qNorm) && /\b(nam|nu|manh|nhe|khac nhau|people|persons|friends)\b/.test(qNorm)) {
+            const strongPick = recommendDrinks('manh dam vi classic', 2);
+            const lightPick = recommendDrinks('nhe mau hong dep', 2);
+            const combo = [strongPick[0], lightPick[0], strongPick[1], lightPick[1]].filter(Boolean);
+            appendBotMessage(renderDrinkResultsHtml(
+              isEn ? 'Here is a balanced combo (bold picks + light/easy picks) for your group:' : 'Gợi ý combo cân bằng (có ly đậm đô & ly nhẹ dễ uống) cho nhóm bạn:',
+              combo,
+              false
+            ));
+            return;
+          }
+
+          // 8. Điều chỉnh tương đối theo ngữ cảnh trước ("ngọt hơn", "nhẹ hơn", "mạnh hơn", "chua hơn", "ít ngọt")
+          const isRelativeRefine = /\b(ngot hon|nhe hon|manh hon|dam hon|chua hon|it ngot|bot ngot|sweeter|lighter|stronger|more sour|less sweet)\b/.test(qNorm) && lastSearchQuery;
+          const newExcl = extractExclusions(qNorm);
+          if (newExcl.length > 0) guestContext.exclusions.push(...newExcl);
+
+          if (isRelativeRefine) {
+            if (/\b(ngot hon|sweeter)\b/.test(qNorm)) guestContext.sweetBias += 1;
+            if (/\b(it ngot|bot ngot|less sweet)\b/.test(qNorm)) guestContext.sweetBias -= 1;
+            if (/\b(nhe hon|lighter)\b/.test(qNorm)) guestContext.strengthBias -= 1;
+            if (/\b(manh hon|dam hon|stronger)\b/.test(qNorm)) guestContext.strengthBias += 1;
+            if (/\b(chua hon|more sour)\b/.test(qNorm)) guestContext.sourBias += 1;
+            const refined = recommendDrinks(lastSearchQuery, 4);
+            appendBotMessage(renderDrinkResultsHtml(
+              isEn ? 'Got it! Here are adjusted picks matching your taste:' : 'Hiểu ý bạn luôn! Mình điều chỉnh lại cho đúng gu hơn nè:',
+              refined,
+              true
+            ));
+            return;
+          }
+
+          // 9. Tìm kiếm ngữ nghĩa thông minh mới (tích hợp loại trừ phủ định + ghi nhớ ngữ cảnh)
+          if (!/\b(khong|dung|tranh|bo|no|without)\b/.test(qNorm)) {
+            resetGuestContext();
+          }
+          lastSearchQuery = text;
+          lastShownNames = new Set();
+          const isSpirit = Boolean(detectBaseSpiritGroup(qNorm));
+          const results = recommendDrinks(text, isSpirit ? null : 4);
+
+          if (results.length > 0) {
+            let customIntro = isSpirit ? t.introSpirit.replace('{n}', String(results.length)) : t.introSearch;
+            if (!isSpirit && /\b(buon|that tinh|stress|sad|lonely)\b/.test(qNorm)) {
+              customIntro = isEn ? 'Take it easy — here are some comforting drinks for the mood:' : 'Chill nhẹ chút nhé, đây là những món rất hợp tâm trạng lúc này:';
+            } else if (!isSpirit && /\b(vui|tiec|sinh nhat|quay|party|birthday)\b/.test(qNorm)) {
+              customIntro = isEn ? 'Let’s celebrate! These party picks will light up the table:' : 'Lên mood tiệc tùng ngay với các món cực cháy này:';
+            } else if (!isSpirit && /\b(hen ho|cap doi|lang man|date|romantic)\b/.test(qNorm)) {
+              customIntro = isEn ? 'Romantic picks for a lovely date:' : 'Gợi ý vài món cực hợp không khí hẹn hò lãng mạn:';
+            } else if (!isSpirit && /\b(dac san|ha noi|hanoi|local|vietnam)\b/.test(qNorm)) {
+              customIntro = isEn ? 'Local Hanoi-inspired signature picks:' : 'Đặc sản mang hương vị Hà Nội tại The Train 1881:';
+            }
+            appendBotMessage(renderDrinkResultsHtml(customIntro, results, !isSpirit));
+          } else {
+            const fallbackPicks = recommendDrinks('ban chay best seller', 3);
+            appendBotMessage(`
+              <p>${t.noMatch}</p>
+              ${renderDrinkResultsHtml(isEn ? 'Meanwhile, here are 3 popular picks:' : 'Tạm thời mình gợi ý 3 món bán chạy nhất để bạn tham khảo:', fallbackPicks, false)}
+            `);
+          }
+        });
+      };
+
+      const modalEl = document.getElementById('bar-chatbot-modal');
+      if (modalEl) {
+        modalEl.addEventListener('click', function (ev) {
+          if (ev.target === modalEl) closeBarChatbot();
+        });
+      }
+    })();
   </script>
 </body>
 </html>
