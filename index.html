@@ -1202,8 +1202,8 @@
             <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#2D070B]"></span>
           </div>
           <div class="min-w-0">
-            <h3 id="chat-header-title" class="text-sm font-extrabold text-[#F3CB69] truncate">Trợ Lý Chọn Đồ Uống 1881</h3>
-            <p id="chat-header-sub" class="text-[10px] text-[#F7EFE1]/65 truncate">Gợi ý đồ uống chuẩn gu của bạn</p>
+            <h3 id="chat-header-title" class="text-sm font-extrabold text-[#F3CB69] truncate">Trợ Lý 1881</h3>
+            <p id="chat-header-sub" class="text-[10px] text-[#F7EFE1]/65 truncate">CHATBOT AI</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -2701,6 +2701,7 @@
             const searchMeta = card.getAttribute('data-search') || '';
             const ingSummary = ingredients.slice(0, 3).map(cleanIngredientLabel).join(', ');
             const fullText = stripAccents([name, cat, method, ingredients.join(' '), garnish, searchMeta].join(' '));
+            const ingText = stripAccents(ingredients.join(' '));
             const item = {
               name,
               cat,
@@ -2709,6 +2710,7 @@
               instructions,
               garnish,
               ingSummary,
+              ingText,
               fullText,
               img: (typeof drinkImages !== 'undefined' && drinkImages[name]) ? drinkImages[name] : 'bird.jpg'
             };
@@ -2762,7 +2764,7 @@
         else if (/whisky|jimbean|tequila|dark rum|vodka sour|whiskey sour/.test(ft)) strength = 3;
         if (/long island/.test(ft)) strength = 5;
 
-        const sweet = (/siro|syrup|duong|dau|dao|xoai|dua|mat ong|coca|grenadine|kahlua|baileys|malibu|sweet|tao|luu/.test(ft)) ? 4 : (/dry martini|negroni|old fashioned/.test(ft) ? 1 : 2);
+        const sweet = (/siro|syrup|duong|dau|dao|xoai|dua|mat ong|coca|grenadine|kahlua|baileys|malibu|amaretto|red bull|cherry|tao|luu/.test(ft) && !/old fashioned|negroni/.test(ft)) ? 4 : (/dry martini|negroni|old fashioned/.test(ft) ? 1 : (/cointreau|cam|sweet/.test(ft) ? 3 : 2));
         const sour = (/chanh|lime|lemon|quat|chanh leo/.test(ft)) ? 4 : 1;
         const bitter = (/campari|aperol|angostura|negroni|tonic|jager/.test(ft)) ? 4 : 0;
         const creamy = (/sua|cot dua|kem|trung|baileys|kahlua|ca phe/.test(ft)) ? 4 : 0;
@@ -2782,8 +2784,8 @@
 
       const CHAT_I18N = {
         vn: {
-          title: 'Trợ Lý Chọn Đồ Uống 1881',
-          sub: 'Gợi ý đồ uống chuẩn gu của bạn',
+          title: 'Trợ Lý 1881',
+          sub: 'CHATBOT AI',
           reset: 'Làm mới',
           chipTaste: 'Tư vấn theo vị',
           chipSpirit: 'Tìm theo rượu nền',
@@ -2835,8 +2837,8 @@
           ]
         },
         en: {
-          title: '1881 Drink Concierge',
-          sub: 'Find your perfect drink',
+          title: '1881 Assistant',
+          sub: 'CHATBOT AI',
           reset: 'Reset',
           chipTaste: 'By Flavor',
           chipSpirit: 'By Base Spirit',
@@ -3115,11 +3117,11 @@
           { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(sua|dua|kem|beo|milk|dairy|cream|coconut)/i, check: d => /sua|cot dua|kem|baileys|malibu/.test(d.fullText) },
           { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(dang|bitter|campari)/i, check: d => /campari|angostura|negroni|aperol/.test(d.fullText) },
           { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(chanh|chua|sour|citrus|lime|lemon)/i, check: d => d.fullText.includes('chanh') },
-          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(gin|bombay)/i, check: d => /gin|bombay/.test(d.fullText) },
-          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(vodka|smirnoff)/i, check: d => /vodka|smirnoff/.test(d.fullText) },
-          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(rum|bacardi)/i, check: d => /rum|bacardi|malibu/.test(d.fullText) },
-          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(whisky|whiskey|jimbean)/i, check: d => /whisky|jimbean/.test(d.fullText) },
-          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(tequila)/i, check: d => d.fullText.includes('tequila') },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(gin|bombay)/i, check: d => /\b(gin|bombay)\b/.test(d.ingText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(vodka|smirnoff)/i, check: d => /\b(vodka|smirnoff)\b/.test(d.ingText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(rum|bacardi)/i, check: d => /\b(rum|bacardi|malibu)\b/.test(d.ingText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(whisky|whiskey|jimbean)/i, check: d => /\b(whisky|jimbean)\b/.test(d.ingText) },
+          { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(tequila)/i, check: d => /\btequila\b/.test(d.ingText) },
           { re: /(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(ca phe|coffee)/i, check: d => /ca phe|kahlua/.test(d.fullText) }
         ];
         negPatterns.forEach(p => {
@@ -3333,6 +3335,8 @@
           passionfruit: ['passion', 'chanh leo']
         };
 
+        const STOP_WORDS = new Set(['co', 'va', 'la', 'cho', 'mon', 'ly', 'coc', 'cua', 'voi', 'trong', 'tu', 'pha', 'duoc', 'khong', 'nhe', 'nha', 'di', 'gi', 'nao', 'the', 'with', 'and', 'for', 'drink', 'drinks', 'has', 'have', 'that']);
+
         catalog.forEach(d => {
           let s = scores.get(d.name) || 0;
           const nameNorm = stripAccents(d.name);
@@ -3342,13 +3346,16 @@
           if (requiredCat && d.cat === requiredCat) s += 25;
 
           tokens.forEach(tok => {
+            if (STOP_WORDS.has(tok)) return;
             if (nameNorm.includes(tok)) s += 14;
             if (catNorm.includes(tok)) s += 10;
             if (d.fullText.includes(tok)) s += 8;
 
             Object.values(spiritAliases).forEach(group => {
               if (group.includes(tok)) {
-                if (group.some(alias => d.fullText.includes(alias))) {
+                const isBase = Object.values(BASE_SPIRIT_GROUPS).includes(group);
+                const targetText = isBase ? d.ingText : d.fullText;
+                if (group.some(alias => new RegExp('\\b' + alias + '\\b').test(targetText))) {
                   s += 16;
                 }
               }
@@ -3358,10 +3365,50 @@
           scores.set(d.name, s);
         });
 
-        // 3. Áp dụng ngữ cảnh sở thích (guestContext) nếu có điều chỉnh
+        // 2.5. Lọc bắt buộc theo nguyên liệu khẳng định ("có trứng", "lòng trắng trứng", "có cà phê", "có sữa/dừa")
+        const requiredFilters = [];
+        if (!/(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(trung|long trang|egg)/i.test(qNorm) && /\b(trung|long trang|egg)\b/.test(qNorm)) {
+          requiredFilters.push(d => d.fullText.includes('trung'));
+        }
+        if (!/(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(ca phe|coffee)/i.test(qNorm) && /\b(ca phe|coffee)\b/.test(qNorm)) {
+          requiredFilters.push(d => /ca phe|kahlua/.test(d.fullText));
+        }
+        if (!/(khong|dung|tranh|bo|no|without|avoid)\s+(?:co\s+|dung\s+)?(sua|cot dua|milk|dairy)/i.test(qNorm) && /\b(co sua|sua tuoi|cot dua|baileys|milk|dairy)\b/.test(qNorm)) {
+          requiredFilters.push(d => /sua|cot dua|kem|baileys/.test(d.fullText));
+        }
+
+        // 3. Áp dụng ngữ cảnh sở thích (guestContext) & ràng buộc đa tiêu chí (mạnh + ngọt, nhẹ + chua...)
+        const wantsMocktail = /\b(khong con|mocktail|khong ruou|non alcoholic|alcohol free|virgin)\b/.test(qNorm);
+        const wantsStrong = !wantsMocktail && /\b(manh|nang|dam|say|strong|bold|heavy|boozy|nang do|dam do)\b/.test(qNorm);
+        const wantsSweet = !/\b(khong ngot|it ngot|bot ngot|less sweet|not sweet)\b/.test(qNorm) && /\b(ngot|sweet|fruity)\b/.test(qNorm);
+        const wantsSour = !/\b(khong chua|not sour)\b/.test(qNorm) && /\b(chua|sour|citrus|thanh mat)\b/.test(qNorm);
+        const wantsLight = !wantsStrong && /\b(nhe|nhe do|light|gentle|soft)\b/.test(qNorm);
+        const wantsFizzy = /\b(co ga|sui|soda|spritz|fizzy|sparkling)\b/.test(qNorm);
+        const wantsCreamy = !/\b(khong sua|khong beo|no milk|no dairy)\b/.test(qNorm) && /\b(beo|sua|dua|kem|ca phe|creamy|coconut|milk|coffee)\b/.test(qNorm);
+
         catalog.forEach(d => {
           let s = scores.get(d.name) || 0;
           const p = d.profile;
+
+          if (wantsStrong) {
+            s += p.strength >= 3 ? p.strength * 6 : -20;
+          }
+          if (wantsSweet) {
+            s += p.sweet >= 3 ? p.sweet * 5 : -18;
+          }
+          if (wantsSour) {
+            s += p.sour >= 3 ? p.sour * 5 : -10;
+          }
+          if (wantsLight) {
+            s += p.strength <= 2 ? (3 - p.strength) * 5 : -15;
+          }
+          if (wantsFizzy) {
+            s += p.fizzy >= 3 ? 16 : -8;
+          }
+          if (wantsCreamy) {
+            s += p.creamy >= 3 ? 16 : -8;
+          }
+
           if (guestContext.strengthBias < 0) s += (5 - p.strength) * 4;
           if (guestContext.strengthBias > 0) s += p.strength * 5;
           if (guestContext.sweetBias > 0) s += p.sweet * 4;
@@ -3377,11 +3424,13 @@
 
         let ranked = catalog
           .filter(d => !requiredCat || d.cat === requiredCat)
-          .filter(d => !spiritGroup || spiritGroup.some(alias => d.fullText.includes(alias)))
+          .filter(d => !wantsStrong || d.profile.strength > 0)
+          .filter(d => !spiritGroup || spiritGroup.some(alias => new RegExp('\\b' + alias + '\\b').test(d.ingText)))
+          .filter(d => requiredFilters.every(fn => fn(d)))
           .filter(d => !allExclusions.some(fn => fn(d)))
           .filter(d => !excludeNames || !excludeNames.has(d.name))
           .map(d => ({ drink: d, score: scores.get(d.name) || 0 }))
-          .filter(x => x.score > 0 || allExclusions.length > 0)
+          .filter(x => x.score > 0 || allExclusions.length > 0 || requiredFilters.length > 0)
           .sort((a, b) => b.score - a.score);
 
         // Nếu lọc theo cat mà chưa có điểm > 0, lấy top món của cat đó
@@ -4005,6 +4054,38 @@
           if (ev.target === modalEl) closeBarChatbot();
         });
       }
+    })();
+
+    // =========================================================
+    // GIỮ MÀN HÌNH LUÔN SÁNG (SCREEN WAKE LOCK API)
+    // =========================================================
+    (function () {
+      let wakeLock = null;
+
+      async function requestScreenWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        if (wakeLock && !wakeLock.released) return;
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => {
+            wakeLock = null;
+          });
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt yêu cầu tương tác người dùng trước hoặc đang tiết kiệm pin
+        }
+      }
+
+      requestScreenWakeLock();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          requestScreenWakeLock();
+        }
+      });
+
+      ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+        window.addEventListener(evt, requestScreenWakeLock, { passive: true });
+      });
     })();
   </script>
 </body>
