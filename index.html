@@ -482,9 +482,114 @@
     .anatomy-svg-stage text {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
+
+    /* === HIỆU ỨNG MỞ APP (SPLASH SCREEN) === */
+#app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(160deg, #6b1118 0%, #3d090d 100%); /* Đỏ đô tàu */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f7efe2; /* Kem ấm */
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
+}
+
+#app-splash.hide {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-emblem {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid #f7efe2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: scale(0.75);
+  animation: splashPop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: splashUp 0.7s ease 0.25s forwards;
+}
+
+.splash-sub {
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: 0;
+  margin-top: 6px;
+  color: #e6c9a2;
+  animation: splashUp 0.7s ease 0.45s forwards;
+}
+
+/* Thanh ray chạy ngang */
+.splash-rail {
+  width: 150px;
+  height: 2px;
+  background: rgba(247, 239, 226, 0.2);
+  margin-top: 26px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.splash-rail-bar {
+  height: 100%;
+  width: 0%;
+  background: #f7efe2;
+  animation: splashLoad 1.5s ease-in-out 0.2s forwards;
+}
+
+@keyframes splashPop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashLoad {
+  to {
+    width: 100%;
+  }
+}
+
   </style>
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
+<div id="app-splash">
+  <img src="logo.png" class="splash-emblem" style="object-fit: cover;">
+  <div class="splash-title">THE TRAIN 1881</div>
+  <div class="splash-sub">COCKTAIL &amp; BAR</div>
+  <div class="splash-rail">
+    <div class="splash-rail-bar"></div>
+  </div>
+</div>
+
 
   <!-- LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER -->
   <div id="screen-track-layer">
@@ -4086,6 +4191,22 @@
       ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
         window.addEventListener(evt, requestScreenWakeLock, { passive: true });
       });
+    })();
+
+    (function initAppSplash() {
+  const splash = document.getElementById('app-splash');
+  if (!splash) return;
+
+  window.addEventListener('load', () => {
+  const splash = document.getElementById('app-splash');
+  if (!splash) return;
+
+  // Chờ 1.8 giây cho thanh ray chạy xong rồi mới mờ dần biến mất
+  setTimeout(() => {
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 650);
+  }, 1800);
+});
     })();
   </script>
 </body>
