@@ -484,18 +484,23 @@
     }
 
 
-    /* === HIỆU ỨNG MỞ APP (SPLASH SCREEN) === */
+    /* === HIỆU ỨNG MỞ APP GIÁNG SINH - ĐOÀN TÀU CHẠY === */
 #app-splash {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: linear-gradient(160deg, #6b1118 0%, #3d090d 100%); /* Đỏ đô tàu */
+  background:
+    radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 15% 15%, rgba(255, 224, 150, 0.12) 0%, transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(22, 91, 51, 0.35) 0%, transparent 45%),
+    linear-gradient(165deg, #5c0d14 0%, #36070b 55%, #1e0507 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #f7efe2; /* Kem ấm */
-  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
+  color: #f7efe2;
+  overflow: hidden;
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
 }
 
 #app-splash.hide {
@@ -505,21 +510,62 @@
   pointer-events: none;
 }
 
-.splash-emblem {
-  width: 96px;
-  height: 96px;
+/* Viền đèn lấp lánh trên cùng */
+.splash-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.splash-lights span {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  border: 2px solid #f7efe2;
+  background: #ffd97d;
+  box-shadow: 0 0 10px 3px rgba(255, 217, 125, 0.75);
+  animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.splash-lights span:nth-child(even) {
+  background: #f7efe2;
+  box-shadow: 0 0 10px 2px rgba(247, 239, 226, 0.6);
+  animation-delay: 0.9s;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.35; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Nội dung chính */
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.splash-emblem {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #e6c98a;
+  box-shadow: 0 0 28px rgba(230, 201, 138, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 26px;
-  letter-spacing: 2px;
   margin-bottom: 18px;
   opacity: 0;
   transform: scale(0.75);
   animation: splashPop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  object-fit: cover;
 }
 
 .splash-title {
@@ -529,7 +575,7 @@
   text-transform: uppercase;
   opacity: 0;
   transform: translateY(12px);
-  animation: splashUp 0.7s ease 0.25s forwards;
+  animation: splashUp 0.7s ease 0.2s forwards;
 }
 
 .splash-sub {
@@ -537,25 +583,136 @@
   letter-spacing: 3px;
   opacity: 0;
   margin-top: 6px;
-  color: #e6c9a2;
-  animation: splashUp 0.7s ease 0.45s forwards;
+  color: #e6c98a;
+  animation: splashUp 0.7s ease 0.4s forwards;
 }
 
-/* Thanh ray chạy ngang */
-.splash-rail {
-  width: 150px;
-  height: 2px;
-  background: rgba(247, 239, 226, 0.2);
+.splash-xmas {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 0;
+  animation: splashUp 0.7s ease 0.55s forwards;
+}
+
+/* Khung đường ray + đoàn tàu */
+.splash-track-wrap {
+  position: relative;
+  width: 240px;
+  height: 44px;
   margin-top: 26px;
-  border-radius: 99px;
   overflow: hidden;
 }
 
+/* Thanh ray chính */
+.splash-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 3px;
+  background: rgba(247, 239, 226, 0.22);
+  border-radius: 99px;
+}
+
+/* Tà-vẹt dưới ray */
+.splash-rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(230, 201, 138, 0.35) 0 4px,
+    transparent 4px 12px
+  );
+}
+
+/* Vệt sáng vàng chạy theo sau tàu */
 .splash-rail-bar {
-  height: 100%;
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  height: 3px;
   width: 0%;
-  background: #f7efe2;
-  animation: splashLoad 1.5s ease-in-out 0.2s forwards;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #c9a255, #fff3d1);
+  box-shadow: 0 0 8px rgba(230, 201, 138, 0.85);
+}
+
+/* Đoàn tàu SVG */
+.splash-train {
+  position: absolute;
+  bottom: 7px;
+  left: -96px; /* Xuất phát ngoài mép trái */
+  width: 96px;
+  height: 28px;
+  animation: trainRun 2.4s cubic-bezier(0.35, 0.05, 0.25, 1) 0.15s forwards;
+}
+
+/* Lắc nhẹ khi lăn bánh */
+.splash-train svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  animation: trainBounce 0.28s ease-in-out infinite alternate;
+}
+
+/* Ánh đèn pha đầu tàu */
+.splash-headlight {
+  position: absolute;
+  right: -28px;
+  bottom: 6px;
+  width: 34px;
+  height: 14px;
+  background: radial-gradient(ellipse at left, rgba(255, 232, 163, 0.7), transparent 75%);
+  pointer-events: none;
+}
+
+/* Khói tàu nhỏ bay lên */
+.splash-smoke {
+  position: absolute;
+  right: 11px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(247, 239, 226, 0.65);
+  animation: smokePuff 0.7s ease-out infinite;
+}
+
+.splash-smoke.s2 {
+  right: 15px;
+  animation-delay: 0.35s;
+}
+
+@keyframes trainRun {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(340px); /* Chạy hết 240px + thoát mép phải */
+  }
+}
+
+@keyframes trainBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.2px); }
+}
+
+@keyframes smokePuff {
+  0% {
+    opacity: 0.75;
+    transform: translate(0, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18px, -14px) scale(1.8);
+  }
 }
 
 @keyframes splashPop {
@@ -572,21 +729,60 @@
   }
 }
 
-@keyframes splashLoad {
-  to {
-    width: 100%;
-  }
-}
-
   </style>
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
 <div id="app-splash">
-  <img src="logo.png" class="splash-emblem" style="object-fit: cover;">
-  <div class="splash-title">THE TRAIN 1881</div>
-  <div class="splash-sub">COCKTAIL &amp; BAR</div>
-  <div class="splash-rail">
-    <div class="splash-rail-bar"></div>
+  <div class="splash-lights">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="splash-content">
+    <img src="logo.png" alt="The Train 1881" class="splash-emblem">
+    <div class="splash-title">THE TRAIN 1881</div>
+    <div class="splash-sub">COCKTAIL &amp; BAR</div>
+    <div class="splash-xmas">✦ MERRY CHRISTMAS ✦</div>
+
+    <div class="splash-track-wrap">
+      <div class="splash-train">
+        <span class="splash-smoke"></span>
+        <span class="splash-smoke s2"></span>
+        <span class="splash-headlight"></span>
+        <!-- Đoàn tàu 1 toa + 1 đầu tàu hướng sang phải -->
+        <svg viewBox="0 0 96 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Toa xe -->
+          <rect x="2" y="10" width="38" height="13" rx="2" fill="#f7efe2"/>
+          <rect x="0" y="8" width="42" height="3" rx="1" fill="#e6c98a"/>
+          <rect x="6" y="13" width="6" height="5" rx="1" fill="#5c0d14"/>
+          <rect x="15" y="13" width="6" height="5" rx="1" fill="#5c0d14"/>
+          <rect x="24" y="13" width="6" height="5" rx="1" fill="#5c0d14"/>
+          <rect x="33" y="13" width="4" height="5" rx="1" fill="#5c0d14"/>
+          <circle cx="10" cy="24.5" r="2.8" fill="#e6c98a"/>
+          <circle cx="32" cy="24.5" r="2.8" fill="#e6c98a"/>
+          <!-- Khớp nối -->
+          <rect x="40" y="19" width="6" height="2" fill="#e6c98a"/>
+          <!-- Đầu tàu -->
+          <rect x="46" y="6" width="16" height="17" rx="1.5" fill="#f7efe2"/>
+          <rect x="44" y="4" width="20" height="3" rx="1" fill="#e6c98a"/>
+          <rect x="50" y="9" width="8" height="6" rx="1" fill="#5c0d14"/>
+          <rect x="62" y="11" width="26" height="12" rx="2" fill="#f7efe2"/>
+          <rect x="62" y="15" width="26" height="2" fill="#e6c98a"/>
+          <!-- Ống khói -->
+          <rect x="78" y="3" width="5" height="8" rx="1" fill="#e6c98a"/>
+          <rect x="76.5" y="2" width="8" height="2.2" rx="1" fill="#f7efe2"/>
+          <!-- Mũi tàu + đèn pha -->
+          <path d="M88 18L94 23H88V18Z" fill="#e6c98a"/>
+          <circle cx="88.5" cy="14" r="1.8" fill="#ffd97d"/>
+          <!-- Bánh xe đầu tàu -->
+          <circle cx="53" cy="24.5" r="3.2" fill="#e6c98a"/>
+          <circle cx="67" cy="24.5" r="3.2" fill="#e6c98a"/>
+          <circle cx="80" cy="24.5" r="2.8" fill="#e6c98a"/>
+        </svg>
+      </div>
+      <div class="splash-rail"></div>
+      <div class="splash-rail-bar" id="splash-bar"></div>
+    </div>
   </div>
 </div>
 
@@ -4193,21 +4389,31 @@
       });
     })();
 
-    (function initAppSplash() {
+    (function () {
   const splash = document.getElementById('app-splash');
+  const bar = document.getElementById('splash-bar');
   if (!splash) return;
 
-  window.addEventListener('load', () => {
-  const splash = document.getElementById('app-splash');
-  if (!splash) return;
-
-  // Chờ 1.8 giây cho thanh ray chạy xong rồi mới mờ dần biến mất
+  // Đồng bộ vệt sáng trên thanh ray chạy cùng đoàn tàu
+  const duration = 2400;
+  const startDelay = 150;
   setTimeout(() => {
-    splash.classList.add('hide');
-    setTimeout(() => splash.remove(), 650);
-  }, 1800);
-});
-    })();
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      if (bar) bar.style.width = (progress * 100) + '%';
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        setTimeout(() => {
+          splash.classList.add('hide');
+          setTimeout(() => splash.remove(), 700);
+        }, 150);
+      }
+    }
+    requestAnimationFrame(step);
+  }, startDelay);
+})();
   </script>
 </body>
 </html>
