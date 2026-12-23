@@ -40,15 +40,85 @@
     body {
       color: #F7EFE1;
       -webkit-tap-highlight-color: transparent;
-      background-color: #120709;
+      background-color: #160407;
+    }
+
+    /* ===== NỀN PHÍA SAU CÁC MỤC: GẤM ART-DECO MẠ VÀNG + BOKEH GIÁNG SINH + TUYẾT VÀNG ===== */
+    #page-ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(178, 24, 34, 0.48) 0%, transparent 48%),
+        radial-gradient(circle at 12% 46%, rgba(235, 168, 52, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 62%, rgba(196, 26, 38, 0.3) 0%, transparent 46%),
+        radial-gradient(circle at 18% 90%, rgba(22, 108, 56, 0.3) 0%, transparent 44%),
+        radial-gradient(circle at 84% 18%, rgba(252, 224, 139, 0.18) 0%, transparent 38%),
+        linear-gradient(180deg, #24060B 0%, #150407 50%, #1E0509 100%);
+    }
+
+    .bg-artdeco-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0.9;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(165, 22, 28, 0.48) 0%, rgba(36, 9, 13, 0.35) 45%, rgba(16, 7, 9, 0.96) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='none' stroke='%23E52932' stroke-linecap='round' stroke-linejoin='round' opacity='0.24'%3E%3Cpath d='M-10,35 Q180,85 430,25' stroke-width='1.5'/%3E%3Cpath d='M-10,55 Q210,115 430,45' stroke-width='1.2'/%3E%3Cpath d='M120,0 L110,120 M310,0 L325,95' stroke-width='1.5'/%3E%3Cpath d='M0,65 L95,88 L95,210 L0,235 Z' fill='%231F0609' stroke-width='2'/%3E%3Cpath d='M95,95 L155,112 L155,195 L95,205 Z' fill='%231F0609' stroke-width='1.8'/%3E%3Cpath d='M155,118 L205,132 L205,188 L155,194 Z' fill='%231F0609' stroke-width='1.5'/%3E%3Crect x='18' y='92' width='18' height='28' fill='%23F3CB69' opacity='0.35'/%3E%3Crect x='52' y='100' width='18' height='28' fill='%23F3CB69' opacity='0.35'/%3E%3Crect x='18' y='142' width='18' height='32' fill='%23F3CB69' opacity='0.25'/%3E%3Crect x='52' y='148' width='18' height='32' fill='%23F3CB69' opacity='0.25'/%3E%3Cg transform='translate(245, 128)'%3E%3Crect x='4' y='6' width='42' height='54' rx='6' fill='%232B080C' stroke-width='2.2'/%3E%3Ccircle cx='25' cy='42' r='5' fill='%23F3CB69' stroke='none' opacity='0.8'/%3E%3C/g%3E%3Cpath d='M255,188 Q180,210 15,265' stroke-width='3'/%3E%3Cpath d='M288,188 Q245,215 165,265' stroke-width='3'/%3E%3Cpath d='M242,194 L296,194 M222,203 L286,203 M196,214 L272,214 M162,226 L252,226 M120,240 L226,240 M68,255 L194,255' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'%3E%3Cline x1='4' y1='0' x2='4' y2='24' stroke='%23F7EFE1' stroke-width='1.2' opacity='0.06'/%3E%3Cline x1='18' y1='0' x2='18' y2='24' stroke='%23F7EFE1' stroke-width='1.2' opacity='0.06'/%3E%3Crect x='1' y='9' width='20' height='2.5' fill='%23F7EFE1' opacity='0.06'/%3E%3C/svg%3E");
-      background-repeat: no-repeat, no-repeat, repeat-y;
-      background-position: top center, bottom center, right 6px top 0;
-      background-size: 100% 100%, 100% auto, 22px 24px;
-      background-attachment: fixed;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23F6D379'%3E%3Cpath d='M0 64 A32 32 0 0 1 64 64' stroke-width='0.75' stroke-opacity='0.2'/%3E%3Cpath d='M8 64 A24 24 0 0 1 56 64' stroke-width='0.55' stroke-opacity='0.15'/%3E%3Cpath d='M16 64 A16 16 0 0 1 48 64' stroke-width='0.45' stroke-opacity='0.12'/%3E%3Cpath d='M-32 32 A32 32 0 0 1 32 32' stroke-width='0.75' stroke-opacity='0.18'/%3E%3Cpath d='M32 32 A32 32 0 0 1 96 32' stroke-width='0.75' stroke-opacity='0.18'/%3E%3Cline x1='32' y1='32' x2='32' y2='64' stroke-width='0.45' stroke-opacity='0.12'/%3E%3Cline x1='0' y1='0' x2='0' y2='32' stroke-width='0.45' stroke-opacity='0.12'/%3E%3Cline x1='64' y1='0' x2='64' y2='32' stroke-width='0.45' stroke-opacity='0.12'/%3E%3C/g%3E%3Cpath d='M32 28 L33.4 30.6 L36 32 L33.4 33.4 L32 36 L30.6 33.4 L28 32 L30.6 30.6 Z' fill='%23FCE29A' fill-opacity='0.24'/%3E%3Ccircle cx='32' cy='52' r='1.2' fill='%23F6D379' fill-opacity='0.22'/%3E%3C/svg%3E");
+      background-size: 64px 64px;
+    }
+
+    .bg-side-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      opacity: 0.34;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='22' viewBox='0 0 14 22'%3E%3Cline x1='3' y1='0' x2='3' y2='22' stroke='%23F6D379' stroke-width='1'/%3E%3Cline x1='11' y1='0' x2='11' y2='22' stroke='%23F6D379' stroke-width='1'/%3E%3Crect x='0.5' y='9' width='13' height='2.2' rx='0.6' fill='%23E5B84B'/%3E%3C/svg%3E");
+      background-repeat: repeat-y;
+    }
+    .bg-side-rail.left { left: 2px; }
+    .bg-side-rail.right { right: 2px; }
+
+    .ambient-bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      animation: ambientBokehFloat ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    @keyframes ambientBokehFloat {
+      0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: var(--b-min, 0.14); }
+      100% { transform: translate3d(var(--bx, 12px), var(--by, -18px), 0) scale(1.12); opacity: var(--b-max, 0.34); }
+    }
+
+    .ambient-sparkle {
+      position: absolute;
+      color: #FFF2BA;
+      line-height: 1;
+      text-shadow: 0 0 8px rgba(248, 216, 114, 0.9);
+      animation: ambientTwinkle ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    @keyframes ambientTwinkle {
+      0% { opacity: 0.15; transform: scale(0.7) rotate(0deg); }
+      100% { opacity: 0.85; transform: scale(1.18) rotate(20deg); }
+    }
+
+    .ambient-snow {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF5 0%, rgba(252, 224, 139, 0.75) 65%, transparent 100%);
+      box-shadow: 0 0 6px rgba(252, 224, 139, 0.65);
+      animation: ambientSnowFall linear infinite;
+      will-change: transform;
+    }
+    @keyframes ambientSnowFall {
+      0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+      10% { opacity: var(--s-op, 0.65); }
+      88% { opacity: var(--s-op, 0.55); }
+      100% { transform: translate3d(var(--sx, 26px), 104vh, 0); opacity: 0; }
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -97,18 +167,56 @@
       z-index: 30;
       padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
       padding-bottom: 6px;
-      background: linear-gradient(180deg, #120709 0%, #16080B 86%, rgba(18, 7, 9, 0) 100%);
+      background: linear-gradient(180deg, rgba(24, 5, 9, 0.9) 0%, rgba(20, 4, 8, 0.74) 76%, rgba(18, 4, 7, 0) 100%);
     }
 
     .pine-forest-strip {
       position: absolute;
-      left: 6px;
-      right: 6px;
-      bottom: calc(100% - 2px);
-      height: 58px;
+      left: 10px;
+      right: 10px;
+      bottom: calc(100% - 3px);
+      height: 62px;
       pointer-events: none;
       z-index: 12;
       overflow: visible;
+    }
+
+    /* Lớp tuyết xốp tự nhiên & băng trong suốt rủ nhẹ trên viền Header */
+    .header-snow-drip {
+      position: absolute;
+      top: -7px;
+      left: 12px;
+      right: 12px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 24;
+      overflow: hidden;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      filter: drop-shadow(0 2px 3px rgba(12, 2, 4, 0.42));
+    }
+
+    .forest-bulb {
+      animation: forestTwinkle 2.1s ease-in-out infinite alternate;
+    }
+    .forest-bulb.b2 { animation-delay: 0.65s; animation-duration: 2.5s; }
+    .forest-bulb.b3 { animation-delay: 1.25s; animation-duration: 1.9s; }
+
+    .forest-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: forestStarPulse 2.6s ease-in-out infinite alternate;
+    }
+    .forest-star.s2 { animation-delay: 0.9s; }
+    .forest-star.s3 { animation-delay: 1.7s; }
+
+    @keyframes forestTwinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+    @keyframes forestStarPulse {
+      0% { opacity: 0.72; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1.14); }
     }
 
     .header-led-wrap {
@@ -319,20 +427,21 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
-    /* THẺ VÉ TÀU HOẢ HOẠ TIẾT CỔ ĐIỂN - THE TRAIN 1881 */
+    /* THẺ VÉ TÀU HOẢ HOẠ TIẾT MẠ VÀNG CỔ ĐIỂN - THE TRAIN 1881 */
     .railway-ticket-card {
       position: relative;
       border-radius: 16px;
-      background: 
-        radial-gradient(circle at 50% 0%, rgba(139, 17, 21, 0.95) 0%, rgba(36, 7, 9, 0.98) 75%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 0 C45 15, 35 25, 40 40 C45 55, 35 65, 40 80 M0 40 C15 45, 25 35, 40 40 C55 45, 65 35, 80 40' stroke='%23F3CB69' stroke-width='0.4' fill='none' opacity='0.08'/%3E%3Ccircle cx='40' cy='40' r='12' stroke='%23F3CB69' stroke-width='0.4' fill='none' opacity='0.06'/%3E%3C/svg%3E");
+      background:
+        radial-gradient(circle at 50% 24%, rgba(252, 224, 139, 0.22) 0%, rgba(217, 155, 42, 0.06) 36%, transparent 62%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 0 L44 22 L22 44 L0 22 Z' fill='none' stroke='%23F6D379' stroke-width='0.65' stroke-opacity='0.18'/%3E%3Cpath d='M22 7 L37 22 L22 37 L7 22 Z' fill='none' stroke='%23E5B84B' stroke-width='0.45' stroke-opacity='0.14'/%3E%3Cpath d='M22 18 L23.3 20.7 L26 22 L23.3 23.3 L22 26 L20.7 23.3 L18 22 L20.7 20.7 Z' fill='%23FCE29A' fill-opacity='0.18'/%3E%3Ccircle cx='0' cy='0' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3Ccircle cx='44' cy='0' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3Ccircle cx='0' cy='44' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3Ccircle cx='44' cy='44' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 0%, rgba(145, 19, 25, 0.96) 0%, rgba(62, 10, 15, 0.97) 48%, rgba(26, 4, 7, 0.99) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(243, 203, 105, 0.45);
-      box-shadow: 
-        0 10px 24px rgba(0, 0, 0, 0.65), 
-        inset 0 0 16px rgba(243, 203, 105, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1.5px solid rgba(246, 211, 121, 0.58);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.7),
+        inset 0 0 22px rgba(243, 203, 105, 0.14),
+        inset 0 1px 0 rgba(255, 248, 220, 0.28);
       padding: 14px 12px;
       overflow: hidden;
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -342,10 +451,46 @@
       content: "";
       position: absolute;
       inset: 5px;
-      border: 1px solid rgba(243, 203, 105, 0.32);
+      border: 1px solid rgba(246, 211, 121, 0.38);
       border-radius: 11px;
       pointer-events: none;
       z-index: 2;
+      box-shadow: inset 0 0 10px rgba(243, 203, 105, 0.08);
+    }
+
+    .card-sunburst-bg {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 118px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none'%3E%3Cg stroke='%23F6D379' stroke-linecap='round'%3E%3Ccircle cx='80' cy='58' r='44' stroke-width='0.7' stroke-dasharray='2.5 3.5' opacity='0.7'/%3E%3Ccircle cx='80' cy='58' r='54' stroke-width='0.5' opacity='0.45'/%3E%3Cline x1='80' y1='2' x2='80' y2='14' stroke-width='0.8'/%3E%3Cline x1='38' y1='16' x2='46' y2='24' stroke-width='0.7'/%3E%3Cline x1='122' y1='16' x2='114' y2='24' stroke-width='0.7'/%3E%3Cline x1='18' y1='58' x2='30' y2='58' stroke-width='0.8'/%3E%3Cline x1='130' y1='58' x2='142' y2='58' stroke-width='0.8'/%3E%3Cpath d='M12 108 Q80 94 148 108' stroke-width='0.7' stroke-dasharray='2 3' opacity='0.55'/%3E%3C/g%3E%3Cpath d='M26 24 L27.3 27 L30.2 28.2 L27.3 29.4 L26 32.4 L24.7 29.4 L21.8 28.2 L24.7 27 Z' fill='%23FFF2BA' opacity='0.8'/%3E%3Cpath d='M134 24 L135.3 27 L138.2 28.2 L135.3 29.4 L134 32.4 L132.7 29.4 L129.8 28.2 L132.7 27 Z' fill='%23FFF2BA' opacity='0.8'/%3E%3C/svg%3E");
+    }
+
+    .card-ticket-seam {
+      position: relative;
+      height: 1px;
+      margin: 2px 0 8px;
+      background-image: repeating-linear-gradient(90deg, rgba(246, 211, 121, 0.42) 0 4px, transparent 4px 8px);
+    }
+    .card-ticket-seam::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 8px;
+      color: #FCE29A;
+      background: #30070B;
+      padding: 0 5px;
+      line-height: 1;
     }
 
     .railway-ticket-card::after {
@@ -358,7 +503,7 @@
       height: 12px;
       border-radius: 50%;
       background: #120709;
-      box-shadow: inset -1.5px 0 0 rgba(243, 203, 105, 0.45);
+      box-shadow: inset -1.5px 0 0 rgba(246, 211, 121, 0.65);
       z-index: 5;
     }
     .railway-ticket-card .notch-right {
@@ -370,23 +515,718 @@
       height: 12px;
       border-radius: 50%;
       background: #120709;
-      box-shadow: inset 1.5px 0 0 rgba(243, 203, 105, 0.45);
+      box-shadow: inset 1.5px 0 0 rgba(246, 211, 121, 0.65);
       z-index: 5;
     }
 
     .card-corner-decor {
       position: absolute;
-      width: 22px;
-      height: 22px;
-      opacity: 0.65;
+      width: 24px;
+      height: 24px;
+      opacity: 0.9;
       pointer-events: none;
       z-index: 3;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3CB69' stroke-width='1.2'%3E%3Cpath d='M2 2 H14 M2 2 V14 M2 6 C6 6, 6 2, 2 2 M2 10 C10 10, 10 2, 2 2 M6 2 Q10 10 2 10'/%3E%3Ccircle cx='14' cy='2' r='1' fill='%23F3CB69'/%3E%3Ccircle cx='2' cy='14' r='1' fill='%23F3CB69'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none'%3E%3Cpath d='M2 2 H16 M2 2 V16 M2 6.5 C6.5 6.5, 6.5 2, 2 2 M2 11.5 C11.5 11.5, 11.5 2, 2 2' stroke='%23FCE29A' stroke-width='1.25'/%3E%3Cpath d='M5 2 L7 4 L5 6 L3 4 Z' fill='%23FFF5CC'/%3E%3Ccircle cx='16' cy='2' r='1.2' fill='%23F6D379'/%3E%3Ccircle cx='2' cy='16' r='1.2' fill='%23F6D379'/%3E%3C/svg%3E");
     }
     .corner-tl { top: 6px; left: 6px; }
     .corner-tr { top: 6px; right: 6px; transform: rotate(90deg); }
     .corner-bl { bottom: 6px; left: 6px; transform: rotate(-90deg); }
     .corner-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
+
+    /* ===== QUIZ / BÀI KIỂM TRA CÔNG THỨC MẠ VÀNG HOÀNG GIA ===== */
+    .gilded-quiz-shell {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.16) 0%, transparent 46%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 2 L34 18 L18 34 L2 18 Z' fill='none' stroke='%23F3CB69' stroke-width='0.5' stroke-opacity='0.1'/%3E%3Ccircle cx='18' cy='18' r='1' fill='%23FCE29A' fill-opacity='0.1'/%3E%3C/svg%3E"),
+        linear-gradient(175deg, #420B13 0%, #220509 50%, #120305 100%);
+      border: 1.5px solid rgba(246, 211, 121, 0.68);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.92),
+        0 0 30px rgba(243, 203, 105, 0.18),
+        inset 0 1px 0 rgba(255, 248, 220, 0.32),
+        inset 0 0 0 3px rgba(18, 3, 6, 0.62),
+        inset 0 0 0 4px rgba(243, 203, 105, 0.16);
+    }
+
+    .quiz-header-bar {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.2) 0%, rgba(185, 28, 36, 0.2) 48%, transparent 78%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z' fill='none' stroke='%23F6D379' stroke-width='0.5' stroke-opacity='0.14'/%3E%3Ccircle cx='16' cy='16' r='1' fill='%23FCE29A' fill-opacity='0.16'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, rgba(68, 13, 20, 0.94) 0%, rgba(34, 6, 10, 0.9) 100%);
+      border-bottom: 1px dashed rgba(246, 211, 121, 0.44);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .quiz-hdr-btn {
+      background: linear-gradient(145deg, rgba(84, 18, 26, 0.9) 0%, rgba(32, 6, 10, 0.96) 100%);
+      border: 1px solid rgba(246, 211, 121, 0.56);
+      color: #FCE29A;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.28), 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: all 0.16s ease;
+    }
+    .quiz-hdr-btn:hover {
+      border-color: #FFF5CC;
+      background: linear-gradient(145deg, rgba(114, 24, 34, 0.95) 0%, rgba(48, 9, 14, 0.98) 100%);
+      box-shadow: 0 0 10px rgba(243, 203, 105, 0.28), inset 0 1px 0 rgba(255, 248, 220, 0.4);
+    }
+
+    .quiz-hdr-mastery {
+      background: linear-gradient(135deg, rgba(252, 224, 139, 0.2) 0%, rgba(58, 12, 18, 0.92) 55%, rgba(217, 155, 42, 0.22) 100%);
+      border: 1px solid rgba(248, 216, 114, 0.64);
+      color: #FFF2C2;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.34), 0 2px 8px rgba(0, 0, 0, 0.45);
+      transition: all 0.16s ease;
+    }
+    .quiz-hdr-mastery:hover {
+      border-color: #FFF7D6;
+      box-shadow: 0 0 12px rgba(243, 203, 105, 0.32), inset 0 1px 0 rgba(255, 248, 220, 0.45);
+    }
+
+    .quiz-hdr-finish {
+      background: linear-gradient(135deg, rgba(196, 30, 38, 0.62) 0%, rgba(108, 14, 20, 0.88) 100%);
+      border: 1px solid rgba(252, 180, 150, 0.58);
+      color: #FFE8E8;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 232, 0.28), 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: all 0.16s ease;
+    }
+    .quiz-hdr-finish:hover {
+      border-color: #FCE29A;
+      background: linear-gradient(135deg, rgba(220, 38, 46, 0.82) 0%, rgba(132, 18, 24, 0.94) 100%);
+    }
+
+    /* HUD 4 ô chỉ số mạ vàng */
+    .quiz-hud-strip {
+      background: linear-gradient(180deg, rgba(24, 5, 8, 0.94) 0%, rgba(15, 3, 5, 0.96) 100%);
+      border-bottom: 1px solid rgba(246, 211, 121, 0.26);
+    }
+    .quiz-hud-tile {
+      position: relative;
+      overflow: hidden;
+      padding: 5px 4px 5px;
+      border-radius: 11px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.14) 0%, transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M9 1 L17 9 L9 17 L1 9 Z' fill='none' stroke='%23F3CB69' stroke-width='0.4' stroke-opacity='0.1'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, rgba(56, 12, 18, 0.9) 0%, rgba(24, 5, 9, 0.96) 100%);
+      border: 1px solid rgba(245, 206, 110, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.22), 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .quiz-hud-tile::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(252, 224, 139, 0.78), transparent);
+      pointer-events: none;
+    }
+    .quiz-hud-tile.hud-ok {
+      border-color: rgba(52, 211, 153, 0.46);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.16) 0%, transparent 72%),
+        linear-gradient(160deg, rgba(16, 62, 42, 0.65) 0%, rgba(16, 28, 22, 0.92) 100%);
+    }
+    .quiz-hud-tile.hud-ok::after {
+      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.8), transparent);
+    }
+    .quiz-hud-tile.hud-bad {
+      border-color: rgba(248, 113, 113, 0.46);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(248, 113, 113, 0.16) 0%, transparent 72%),
+        linear-gradient(160deg, rgba(84, 16, 24, 0.72) 0%, rgba(30, 6, 10, 0.94) 100%);
+    }
+    .quiz-hud-tile.hud-bad::after {
+      background: linear-gradient(90deg, transparent, rgba(252, 165, 165, 0.8), transparent);
+    }
+    .quiz-hud-tile.hud-streak {
+      border-color: rgba(252, 211, 77, 0.5);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.2) 0%, transparent 72%),
+        linear-gradient(160deg, rgba(72, 24, 14, 0.82) 0%, rgba(28, 8, 8, 0.95) 100%);
+    }
+    .quiz-hud-lbl {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      opacity: 0.82;
+    }
+    .quiz-hud-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-progress-track {
+      height: 4px;
+      width: 100%;
+      background: rgba(12, 2, 4, 0.88);
+      border-top: 1px solid rgba(243, 203, 105, 0.16);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #B87E1B 0%, #F3CB69 52%, #FFF5CC 100%);
+      box-shadow: 0 0 10px rgba(252, 224, 139, 0.65);
+    }
+
+    /* Khay 4 chế độ học mạ vàng (giống khay danh mục trang chủ) */
+    .quiz-mode-tray {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.1) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L22 12 L12 22 L2 12 Z' fill='none' stroke='%23F3CB69' stroke-width='0.4' stroke-opacity='0.09'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, rgba(36, 7, 12, 0.94) 0%, rgba(20, 4, 7, 0.96) 100%);
+      border-bottom: 1px solid rgba(245, 206, 110, 0.24);
+    }
+    .quiz-mode-tab {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 3px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.09) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M9 1 L17 9 L9 17 L1 9 Z' fill='none' stroke='%23F3CB69' stroke-width='0.4' stroke-opacity='0.1'/%3E%3C/svg%3E"),
+        linear-gradient(155deg, rgba(64, 14, 21, 0.86) 0%, rgba(28, 6, 10, 0.94) 100%);
+      border: 1px solid rgba(245, 206, 110, 0.36);
+      color: rgba(255, 246, 224, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.18), 0 2px 6px rgba(0, 0, 0, 0.36);
+      transition: all 0.16s ease;
+    }
+    .quiz-mode-tab:hover:not(.is-active) {
+      border-color: rgba(252, 224, 139, 0.7);
+      background: linear-gradient(155deg, rgba(90, 19, 28, 0.92) 0%, rgba(42, 8, 13, 0.96) 100%);
+      color: #FCE29A;
+    }
+    .quiz-mode-tab .mode-ico {
+      font-size: 13px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    .quiz-mode-tab .mode-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .quiz-mode-tab.is-active {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #FFF3C4 0%, #EBC054 55%, #C68D24 100%);
+      border: 1.2px solid #FFF8DC;
+      color: #2A060A;
+      box-shadow:
+        0 4px 14px rgba(243, 203, 105, 0.38),
+        0 0 0 1px rgba(42, 6, 10, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .quiz-mode-tab.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 28%;
+      right: 28%;
+      height: 2px;
+      border-radius: 9999px;
+      background: rgba(66, 12, 18, 0.55);
+    }
+
+    /* Thanh lọc phụ & nút viên mạ vàng */
+    .quiz-subbar {
+      background: linear-gradient(180deg, rgba(24, 5, 9, 0.88) 0%, rgba(16, 3, 6, 0.92) 100%);
+      border-bottom: 1px solid rgba(246, 211, 121, 0.24);
+    }
+    .quiz-pill-active {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 236, 178, 0.28) 0%, transparent 65%),
+        linear-gradient(135deg, #E52932 0%, #B3161D 55%, #840E13 100%);
+      color: #FFFDF8;
+      border: 1.2px solid #FCE29A;
+      font-weight: 800;
+      box-shadow:
+        0 3px 10px rgba(229, 41, 50, 0.45),
+        0 0 8px rgba(243, 203, 105, 0.24),
+        inset 0 1px 0 rgba(255, 248, 220, 0.4);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+    .quiz-pill-idle {
+      background: linear-gradient(145deg, rgba(66, 15, 22, 0.85) 0%, rgba(28, 6, 10, 0.94) 100%);
+      color: rgba(255, 246, 225, 0.88);
+      border: 1px solid rgba(245, 206, 110, 0.36);
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 246, 210, 0.16), 0 2px 5px rgba(0, 0, 0, 0.32);
+    }
+    .quiz-pill-idle:hover {
+      border-color: rgba(252, 224, 139, 0.72);
+      color: #FCE29A;
+    }
+    .quiz-select-pill {
+      background: linear-gradient(145deg, rgba(66, 15, 22, 0.92) 0%, rgba(26, 5, 9, 0.96) 100%);
+      border: 1px solid rgba(246, 211, 121, 0.52);
+      color: #FCE29A;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.22), 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+    .quiz-speed-pill {
+      background: linear-gradient(145deg, rgba(66, 15, 22, 0.85) 0%, rgba(28, 6, 10, 0.94) 100%);
+      border: 1px solid rgba(245, 206, 110, 0.42);
+      color: #F7EFE1;
+      box-shadow: inset 0 1px 0 rgba(255, 246, 210, 0.18), 0 2px 5px rgba(0, 0, 0, 0.32);
+    }
+    .quiz-speed-pill.is-on {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      border-color: #FCE29A;
+      color: #FFFDF8;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.48), inset 0 1px 0 rgba(255, 240, 240, 0.35);
+    }
+
+    /* Thẻ câu hỏi chính có hoa văn damask + khung đôi + góc mạ vàng */
+    .gilded-quiz-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.18) 0%, rgba(185, 28, 36, 0.12) 45%, transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15 2 L28 15 L15 28 L2 15 Z' fill='none' stroke='%23F6D379' stroke-width='0.5' stroke-opacity='0.12'/%3E%3Ccircle cx='15' cy='15' r='1' fill='%23FCE29A' fill-opacity='0.14'/%3E%3C/svg%3E"),
+        linear-gradient(145deg, rgba(68, 15, 22, 0.94) 0%, rgba(30, 6, 10, 0.97) 55%, rgba(48, 10, 15, 0.94) 100%);
+      border: 1.5px solid rgba(246, 211, 121, 0.58);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.28),
+        inset 0 0 0 3px rgba(18, 3, 6, 0.65),
+        inset 0 0 0 4px rgba(243, 203, 105, 0.2),
+        0 8px 22px rgba(0, 0, 0, 0.48);
+    }
+    .gilded-quiz-card::before,
+    .gilded-quiz-card::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      opacity: 0.85;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 20 V6 C2 3.8 3.8 2 6 2 H20' stroke='%23FCE29A' stroke-width='1.35'/%3E%3Cpath d='M6 13 C6 8.5 8.5 6 13 6' stroke='%23E5B243' stroke-width='1'/%3E%3Cpath d='M6 2 L8 4 L6 6 L4 4 Z' fill='%23FFF5CC'/%3E%3C/svg%3E");
+    }
+    .gilded-quiz-card::before { left: 5px; }
+    .gilded-quiz-card::after { right: 5px; transform: scaleX(-1); }
+
+    .quiz-tag-pill {
+      background: linear-gradient(135deg, rgba(252, 224, 139, 0.2) 0%, rgba(56, 12, 18, 0.88) 65%, rgba(217, 155, 42, 0.22) 100%);
+      border: 1px solid rgba(246, 211, 121, 0.56);
+      color: #FCE29A;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.28), 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .quiz-count-pill {
+      background: linear-gradient(145deg, rgba(46, 10, 15, 0.92), rgba(22, 4, 8, 0.96));
+      border: 1px solid rgba(245, 206, 110, 0.45);
+      color: #FFF2C2;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.2);
+    }
+    .quiz-hint-pill {
+      background: linear-gradient(135deg, rgba(252, 224, 139, 0.24) 0%, rgba(168, 112, 18, 0.26) 100%);
+      border: 1px solid rgba(248, 216, 114, 0.68);
+      color: #FFF4C8;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.35), 0 2px 6px rgba(0, 0, 0, 0.38);
+      transition: all 0.15s ease;
+    }
+    .quiz-hint-pill:hover {
+      background: linear-gradient(135deg, #FCE29A 0%, #D9A136 100%);
+      color: #2A060A;
+      border-color: #FFF7D6;
+    }
+    .quiz-hint-panel {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(251, 191, 36, 0.16) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(72, 34, 12, 0.78) 0%, rgba(36, 14, 8, 0.9) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      box-shadow: inset 3px 0 0 #FBBF24, inset 0 1px 0 rgba(255, 245, 205, 0.22);
+      color: #FEF3C7;
+    }
+
+    /* Các mục nhỏ đáp án A/B/C/D mạ vàng đồng bộ .ing-row */
+    .quiz-opt {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(252, 224, 139, 0.1) 0%, transparent 52%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 2 L24 13 L13 24 L2 13 Z' fill='none' stroke='%23F3CB69' stroke-width='0.45' stroke-opacity='0.09'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(60, 13, 20, 0.92) 0%, rgba(30, 6, 10, 0.96) 58%, rgba(46, 10, 15, 0.92) 100%);
+      border: 1px solid rgba(245, 206, 110, 0.46);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 210, 0.22),
+        inset 0 -1px 0 rgba(168, 112, 18, 0.28),
+        inset 3px 0 0 #E5B84B,
+        0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: all 0.16s ease;
+    }
+    .quiz-opt::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      opacity: 0.68;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M2 3 H20 C23 3 25 5 25 8 V26' stroke='%23F6D379' stroke-width='1.15'/%3E%3Cpath d='M21 7 L23 5 L21 3 L19 5 Z' fill='%23FFF1B8'/%3E%3Ccircle cx='6' cy='3' r='1.1' fill='%23F6D379'/%3E%3C/svg%3E");
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: #FCE29A;
+      background:
+        radial-gradient(circle at 12% 50%, rgba(252, 224, 139, 0.16) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 2 L24 13 L13 24 L2 13 Z' fill='none' stroke='%23F3CB69' stroke-width='0.5' stroke-opacity='0.12'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(84, 18, 27, 0.94) 0%, rgba(42, 8, 14, 0.98) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.36),
+        inset 3px 0 0 #FFF1BD,
+        0 4px 16px rgba(243, 203, 105, 0.22);
+    }
+
+    /* Các mục nhỏ nguyên liệu chế độ Ghép món */
+    .mix-chip {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(252, 224, 139, 0.09) 0%, transparent 52%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L22 12 L12 22 L2 12 Z' fill='none' stroke='%23F3CB69' stroke-width='0.45' stroke-opacity='0.09'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(58, 13, 19, 0.92) 0%, rgba(28, 6, 10, 0.96) 100%);
+      border: 1px solid rgba(245, 206, 110, 0.44);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 210, 0.2),
+        inset 3px 0 0 rgba(229, 184, 75, 0.8),
+        0 3px 10px rgba(0, 0, 0, 0.36);
+      color: #FFF9E6;
+      transition: all 0.15s ease;
+    }
+    .mix-chip::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      opacity: 0.55;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 3 H17 C19.5 3 21 4.5 21 7 V22' stroke='%23F6D379' stroke-width='1.15'/%3E%3C/svg%3E");
+    }
+    .mix-check-ring {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      border: 1.5px solid rgba(243, 203, 105, 0.58);
+      background: rgba(18, 4, 7, 0.68);
+      color: rgba(252, 224, 139, 0.55);
+      box-shadow: inset 0 1px 2px rgba(255, 245, 205, 0.18);
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .mix-chip.selected {
+      background:
+        radial-gradient(circle at 12% 50%, rgba(255, 244, 196, 0.22) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(168, 112, 20, 0.42) 0%, rgba(84, 34, 14, 0.72) 100%);
+      border-color: #FFF1BD;
+      color: #FFFDF5;
+      box-shadow:
+        0 0 14px rgba(243, 203, 105, 0.32),
+        inset 3px 0 0 #FFF3C4,
+        inset 0 1px 0 rgba(255, 248, 220, 0.45);
+    }
+    .mix-chip.selected .mix-check-ring {
+      background: linear-gradient(145deg, #FFF5CC 0%, #EBC054 55%, #B87E1B 100%);
+      border-color: #FFFDF5;
+      color: #2A060A;
+      box-shadow: 0 0 8px rgba(252, 224, 139, 0.55);
+    }
+    .mix-chip.res-correct {
+      background: linear-gradient(135deg, rgba(16, 128, 72, 0.42), rgba(10, 62, 38, 0.68)) !important;
+      border-color: #34D399 !important;
+      box-shadow: inset 3px 0 0 #34D399, 0 0 12px rgba(52, 211, 153, 0.28) !important;
+      color: #ECFDF5 !important;
+    }
+    .mix-chip.res-wrong {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.44), rgba(92, 16, 20, 0.68)) !important;
+      border-color: #F87171 !important;
+      box-shadow: inset 3px 0 0 #F87171 !important;
+      color: #FEF2F2 !important;
+    }
+    .mix-chip.res-missed {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.36), rgba(92, 42, 10, 0.56)) !important;
+      border-color: #FBBF24 !important;
+      border-style: dashed !important;
+      box-shadow: inset 3px 0 0 #FBBF24 !important;
+      color: #FEF3C7 !important;
+    }
+
+    /* ===== CHẾ ĐỘ ĐIỀN ĐỊNH LƯỢNG (DOSE) & NÚT HỌC MẠ VÀNG ===== */
+    .gilded-quiz-fab {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 252, 232, 0.55) 0%, transparent 55%),
+        linear-gradient(135deg, #FFF2BE 0%, #E8BC52 48%, #B87E1B 100%);
+      border: 1.5px solid #FFF7D6;
+      box-shadow:
+        0 8px 24px rgba(243, 203, 105, 0.42),
+        0 0 0 2px rgba(45, 7, 11, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .dose-line-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(252, 224, 139, 0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L22 12 L12 22 L2 12 Z' fill='none' stroke='%23F3CB69' stroke-width='0.45' stroke-opacity='0.09'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(56, 12, 18, 0.9) 0%, rgba(26, 5, 9, 0.95) 100%);
+      border: 1px solid rgba(245, 206, 110, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 210, 0.18),
+        inset 3px 0 0 rgba(229, 184, 75, 0.8),
+        0 3px 9px rgba(0, 0, 0, 0.35);
+    }
+    .dose-line-card::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      width: 15px;
+      height: 15px;
+      pointer-events: none;
+      opacity: 0.5;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 3 H17 C19.5 3 21 4.5 21 7 V22' stroke='%23F6D379' stroke-width='1.15'/%3E%3C/svg%3E");
+    }
+
+    .gilded-picker-panel {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.14) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 2 L24 13 L13 24 L2 13 Z' fill='none' stroke='%23F3CB69' stroke-width='0.45' stroke-opacity='0.1'/%3E%3C/svg%3E"),
+        linear-gradient(155deg, rgba(46, 9, 14, 0.94) 0%, rgba(20, 4, 7, 0.97) 100%);
+      border: 1.2px solid rgba(246, 211, 121, 0.52);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.24),
+        inset 0 0 0 3px rgba(15, 3, 5, 0.65),
+        inset 0 0 0 4px rgba(243, 203, 105, 0.16),
+        0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .dose-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1.5px dashed rgba(246, 211, 121, 0.72);
+      background: linear-gradient(145deg, rgba(243, 203, 105, 0.14), rgba(28, 6, 10, 0.72));
+      color: #FCE29A;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.2);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .dose-slot.active {
+      border-style: solid;
+      border-color: #FFF7D6;
+      background: linear-gradient(135deg, rgba(252, 224, 139, 0.32), rgba(186, 126, 24, 0.38));
+      color: #FFFDF5;
+      box-shadow: 0 0 14px rgba(248, 216, 114, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .dose-slot.filled {
+      border-style: solid;
+      border-color: rgba(252, 224, 139, 0.78);
+      background: linear-gradient(135deg, rgba(252, 224, 139, 0.24), rgba(168, 112, 18, 0.32));
+      color: #FFF9E6;
+    }
+    .dose-slot.ok {
+      border-style: solid !important;
+      border-color: #34D399 !important;
+      background: rgba(16, 185, 129, 0.34) !important;
+      color: #ECFDF5 !important;
+    }
+    .dose-slot.bad {
+      border-style: solid !important;
+      border-color: #F87171 !important;
+      background: rgba(239, 68, 68, 0.34) !important;
+      color: #FEF2F2 !important;
+    }
+
+    .dose-pick-btn {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.12) 0%, transparent 70%),
+        linear-gradient(145deg, rgba(72, 16, 24, 0.94), rgba(30, 6, 10, 0.97));
+      border: 1px solid rgba(245, 206, 110, 0.52);
+      color: #FFF5D2;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.24), 0 3px 8px rgba(0, 0, 0, 0.38);
+      transition: all 0.14s ease;
+    }
+    .dose-pick-btn:hover {
+      border-color: #FFF7D6;
+      background: linear-gradient(180deg, #FFF3C4 0%, #E5B84B 60%, #C68D24 100%);
+      color: #2A060A;
+      box-shadow: 0 3px 10px rgba(243, 203, 105, 0.38);
+    }
+
+    .quiz-opt.opt-correct {
+      background: linear-gradient(135deg, rgba(16, 128, 72, 0.48), rgba(10, 68, 42, 0.7)) !important;
+      border-color: #34D399 !important;
+      box-shadow: inset 3px 0 0 #34D399, 0 0 14px rgba(52, 211, 153, 0.3), inset 0 1px 0 rgba(167, 243, 208, 0.38) !important;
+      color: #FFFFFF !important;
+    }
+    .quiz-opt.opt-wrong {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.48), rgba(95, 16, 20, 0.7)) !important;
+      border-color: #F87171 !important;
+      box-shadow: inset 3px 0 0 #F87171, 0 0 12px rgba(248, 113, 113, 0.28) !important;
+    }
+    .quiz-opt-measure {
+      color: #FCE29A;
+      font-weight: 800;
+    }
+    .quiz-opt-sep {
+      color: rgba(246, 211, 121, 0.55);
+      margin: 0 5px;
+      font-size: 9px;
+      vertical-align: middle;
+    }
+
+    /* Hộp đáp án đầy đủ & hộp nguyên liệu câu hỏi ngược */
+    .quiz-recipe-reveal {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.12) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 2 L24 13 L13 24 L2 13 Z' fill='none' stroke='%23F3CB69' stroke-width='0.45' stroke-opacity='0.09'/%3E%3C/svg%3E"),
+        linear-gradient(155deg, rgba(46, 9, 14, 0.94) 0%, rgba(20, 4, 7, 0.97) 100%);
+      border: 1.2px solid rgba(246, 211, 121, 0.54);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.24),
+        inset 0 0 0 3px rgba(15, 3, 5, 0.6),
+        inset 0 0 0 4px rgba(243, 203, 105, 0.16),
+        0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Các mục nhỏ bảng tiến độ & tổng kết */
+    .mastery-item-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 50%, rgba(252, 224, 139, 0.08) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L22 12 L12 22 L2 12 Z' fill='none' stroke='%23F3CB69' stroke-width='0.45' stroke-opacity='0.09'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(56, 12, 18, 0.9) 0%, rgba(24, 5, 9, 0.96) 100%);
+      border: 1px solid rgba(245, 206, 110, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 210, 0.2),
+        inset 3px 0 0 rgba(229, 184, 75, 0.8),
+        0 3px 10px rgba(0, 0, 0, 0.36);
+    }
+    .mastery-item-card::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      width: 15px;
+      height: 15px;
+      pointer-events: none;
+      opacity: 0.55;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 3 H17 C19.5 3 21 4.5 21 7 V22' stroke='%23F6D379' stroke-width='1.15'/%3E%3C/svg%3E");
+    }
+
+    .quiz-sum-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 10px 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.26), 0 6px 14px rgba(0, 0, 0, 0.42);
+    }
+    .quiz-sum-tile.sum-ok {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.24) 0%, transparent 70%),
+        linear-gradient(160deg, rgba(16, 78, 52, 0.72) 0%, rgba(12, 34, 24, 0.94) 100%);
+      border: 1.2px solid rgba(52, 211, 153, 0.58);
+    }
+    .quiz-sum-tile.sum-bad {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(248, 113, 113, 0.24) 0%, transparent 70%),
+        linear-gradient(160deg, rgba(112, 20, 28, 0.76) 0%, rgba(36, 7, 12, 0.95) 100%);
+      border: 1.2px solid rgba(248, 113, 113, 0.58);
+    }
+    .quiz-sum-tile.sum-gold {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.24) 0%, transparent 70%),
+        linear-gradient(160deg, rgba(92, 52, 16, 0.74) 0%, rgba(36, 14, 8, 0.95) 100%);
+      border: 1.2px solid rgba(246, 211, 121, 0.64);
+    }
+
+    .quiz-wrong-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M11 2 L20 11 L11 20 L2 11 Z' fill='none' stroke='%23F87171' stroke-width='0.45' stroke-opacity='0.12'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(72, 14, 20, 0.88) 0%, rgba(28, 6, 10, 0.95) 100%);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      box-shadow: inset 3px 0 0 #F87171, inset 0 1px 0 rgba(255, 220, 220, 0.16);
+    }
+
+    /* Các nút hành động mạ vàng đồng nhất */
+    .quiz-btn-gold {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.42) 0%, transparent 58%),
+        linear-gradient(180deg, #FFF3C4 0%, #EBC054 55%, #C68D24 100%);
+      border: 1.2px solid #FFF7D6;
+      color: #2A060A;
+      box-shadow: 0 6px 18px rgba(243, 203, 105, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .quiz-btn-secondary {
+      background: linear-gradient(145deg, rgba(68, 15, 22, 0.9) 0%, rgba(28, 6, 10, 0.96) 100%);
+      border: 1px solid rgba(246, 211, 121, 0.48);
+      color: #FFF4D2;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.22), 0 3px 10px rgba(0, 0, 0, 0.38);
+    }
+    .quiz-btn-secondary:hover {
+      border-color: #FCE29A;
+      background: linear-gradient(145deg, rgba(92, 20, 30, 0.94) 0%, rgba(42, 8, 14, 0.98) 100%);
+    }
+    .quiz-btn-ruby {
+      background: linear-gradient(135deg, rgba(196, 30, 38, 0.56) 0%, rgba(102, 14, 20, 0.88) 100%);
+      border: 1px solid rgba(248, 145, 145, 0.58);
+      color: #FFEAEA;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 232, 0.25), 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+    .quiz-btn-emerald {
+      background: linear-gradient(135deg, rgba(16, 138, 82, 0.56) 0%, rgba(10, 68, 42, 0.88) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.58);
+      color: #ECFDF5;
+      box-shadow: inset 0 1px 0 rgba(209, 250, 229, 0.28), 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
 
     .card-img-frame {
       position: relative;
@@ -419,17 +1259,38 @@
     .sheet-closed { transform: translateY(100%) !important; visibility: hidden !important; }
 
     .vintage-order-sheet {
-      background: radial-gradient(circle at 50% 0%, rgba(115, 22, 30, 0.55) 0%, rgba(36, 9, 13, 0.96) 55%, #160507 100%);
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 L38 20 L20 38 L2 20 Z' fill='none' stroke='%23F3CB69' stroke-width='0.4' stroke-opacity='0.06'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 0%, rgba(132, 22, 32, 0.72) 0%, rgba(36, 8, 12, 0.97) 52%, #150406 100%);
       color: #F7EFE1;
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
-      border-top: 1.5px solid rgba(243, 203, 105, 0.35);
-      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.9), 0 0 24px rgba(243, 203, 105, 0.14);
+      border-top: 1.5px solid rgba(248, 216, 114, 0.72);
+      box-shadow:
+        0 -18px 50px rgba(0, 0, 0, 0.92),
+        0 -2px 24px rgba(243, 203, 105, 0.2),
+        inset 0 1px 0 rgba(255, 248, 220, 0.35);
     }
 
     .sheet-ticket-header {
-      background: transparent;
-      border-bottom: 1px solid rgba(243, 203, 105, 0.14);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.2) 0%, rgba(185, 28, 36, 0.22) 45%, transparent 75%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 0 L36 18 L18 36 L0 18 Z' fill='none' stroke='%23F6D379' stroke-width='0.55' stroke-opacity='0.15'/%3E%3Ccircle cx='18' cy='18' r='1.1' fill='%23FCE29A' fill-opacity='0.18'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, rgba(64, 12, 18, 0.92) 0%, rgba(34, 6, 10, 0.88) 100%);
+      border-bottom: 1px dashed rgba(246, 211, 121, 0.42);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .gilded-back-pill {
+      background: linear-gradient(135deg, rgba(252, 224, 139, 0.16) 0%, rgba(42, 8, 13, 0.88) 60%, rgba(217, 161, 54, 0.18) 100%);
+      border: 1px solid rgba(248, 216, 114, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.28), 0 3px 8px rgba(0, 0, 0, 0.4);
+    }
+    .gilded-back-pill:hover {
+      border-color: #FFF4C8;
+      background: linear-gradient(135deg, rgba(252, 224, 139, 0.28) 0%, rgba(68, 14, 21, 0.92) 100%);
     }
 
     #sheet-title {
@@ -1139,6 +2000,14 @@
 </div>
 
 
+  <!-- NỀN PHÍA SAU CÁC MỤC: GẤM ART-DECO + ĐƯỜNG RAY 2 BÊN + BOKEH & TUYẾT VÀNG -->
+  <div id="page-ambient-bg" aria-hidden="true">
+    <div class="bg-artdeco-layer"></div>
+    <div class="bg-side-rail left"></div>
+    <div class="bg-side-rail right"></div>
+    <div id="page-ambient-particles"></div>
+  </div>
+
   <!-- LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER -->
   <div id="screen-track-layer">
     <div id="rail-spark-trail" class="rail-spark-trail" aria-hidden="true"></div>
@@ -1206,78 +2075,312 @@
     <header id="main-header-box" class="header-led-wrap p-4">
 
       <div class="pine-forest-strip" aria-hidden="true">
-        <svg class="w-full h-full overflow-visible" viewBox="0 0 360 58" preserveAspectRatio="none">
+        <svg class="w-full h-full overflow-visible" viewBox="0 0 420 64" preserveAspectRatio="xMidYMax slice">
           <defs>
+            <!-- Sương vàng ấm sau rừng thông -->
+            <radialGradient id="forestGlowCenter" cx="50%" cy="85%" r="55%">
+              <stop offset="0%" stop-color="#FCE29A" stop-opacity="0.32"/>
+              <stop offset="50%" stop-color="#C4342D" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#1A0407" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Tuyết nền ánh vàng champagne -->
             <linearGradient id="snowGroundGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.85"/>
-              <stop offset="100%" stop-color="#F3CB69" stop-opacity="0.25"/>
+              <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.92"/>
+              <stop offset="55%" stop-color="#FCE29A" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#B87E1B" stop-opacity="0.15"/>
+            </linearGradient>
+            <!-- Gradient lá thông hoàng gia sâu & có khối -->
+            <linearGradient id="pineBackGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#13452E"/>
+              <stop offset="100%" stop-color="#071F14"/>
+            </linearGradient>
+            <linearGradient id="pineTopGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2D7E52"/>
+              <stop offset="55%" stop-color="#185937"/>
+              <stop offset="100%" stop-color="#0E3822"/>
+            </linearGradient>
+            <linearGradient id="pineMidGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#226B44"/>
+              <stop offset="55%" stop-color="#134A2D"/>
+              <stop offset="100%" stop-color="#0A2D1B"/>
+            </linearGradient>
+            <linearGradient id="pineBotGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1B5A38"/>
+              <stop offset="60%" stop-color="#0F3C24"/>
+              <stop offset="100%" stop-color="#072114"/>
+            </linearGradient>
+            <linearGradient id="frostCapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.96"/>
+              <stop offset="100%" stop-color="#F8E4B0" stop-opacity="0.65"/>
+            </linearGradient>
+            <linearGradient id="pineGoldRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF4C8" stop-opacity="0.68"/>
+              <stop offset="50%" stop-color="#E5B84B" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#9E6B10" stop-opacity="0.1"/>
+            </linearGradient>
+            <radialGradient id="bulbGoldHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF5C0" stop-opacity="0.95"/>
+              <stop offset="45%" stop-color="#F6C957" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#F6C957" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bulbRedHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FF7880" stop-opacity="0.95"/>
+              <stop offset="45%" stop-color="#E52932" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#E52932" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="1.4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Hào quang ấm áp phía sau tán thông -->
+          <ellipse cx="210" cy="56" rx="205" ry="34" fill="url(#forestGlowCenter)"/>
+
+          <!-- Đêm sao lấp lánh trên đỉnh rừng thông -->
+          <g fill="#FFF2BA">
+            <circle cx="24" cy="14" r="1" opacity="0.6"/>
+            <circle cx="72" cy="9" r="1.2" opacity="0.75"/>
+            <path d="M138,7 L139.1,9.7 L141.8,10.8 L139.1,11.9 L138,14.6 L136.9,11.9 L134.2,10.8 L136.9,9.7 Z" opacity="0.8" class="forest-bulb b2"/>
+            <circle cx="204" cy="6" r="1" opacity="0.65"/>
+            <path d="M276,6 L277,8.4 L279.4,9.4 L277,10.4 L276,12.8 L275,10.4 L272.6,9.4 L275,8.4 Z" opacity="0.85" class="forest-bulb"/>
+            <circle cx="348" cy="11" r="1.1" opacity="0.7"/>
+            <circle cx="394" cy="15" r="1" opacity="0.55"/>
+          </g>
+
+          <!-- Lớp thông xa mờ tạo chiều sâu -->
+          <g fill="url(#pineBackGrad)" opacity="0.82">
+            <path d="M18,28 Q12,38 5,45 Q13,44 18,45 Q23,44 31,45 Q24,38 18,28 Z M18,38 Q10,49 2,61 L34,61 Q26,49 18,38 Z"/>
+            <path d="M74,23 Q67,35 58,44 Q67,43 74,44 Q81,43 90,44 Q81,35 74,23 Z M74,35 Q65,48 54,61 L94,61 Q83,48 74,35 Z"/>
+            <path d="M136,25 Q129,36 121,44 Q129,43 136,44 Q143,43 151,44 Q143,36 136,25 Z M136,36 Q127,49 117,61 L155,61 Q145,49 136,36 Z"/>
+            <path d="M206,20 Q198,34 188,43 Q198,42 206,43 Q214,42 224,43 Q214,34 206,20 Z M206,33 Q196,47 184,61 L228,61 Q216,47 206,33 Z"/>
+            <path d="M278,24 Q271,36 263,44 Q271,43 278,44 Q285,43 293,44 Q285,36 278,24 Z M278,36 Q269,49 259,61 L297,61 Q287,49 278,36 Z"/>
+            <path d="M342,21 Q334,34 325,43 Q334,42 342,43 Q350,42 359,43 Q350,34 342,21 Z M342,34 Q332,48 321,61 L363,61 Q352,48 342,34 Z"/>
+            <path d="M398,27 Q392,37 385,45 Q392,44 398,45 Q404,44 411,45 Q404,37 398,27 Z M398,38 Q390,49 382,61 L414,61 Q406,49 398,38 Z"/>
+          </g>
+
+          <!-- Cây thông 1 (Trái) -->
+          <g transform="translate(46, 0)">
+            <rect x="-2.2" y="54" width="4.4" height="7" rx="1" fill="#4A210B"/>
+            <path d="M0,36 Q-10,46 -18,56 Q-9,53 0,55 Q9,53 18,56 Q10,46 0,36 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
+            <path d="M0,25 Q-8,35 -15,44 Q-7,41 0,43 Q7,41 15,44 Q8,35 0,25 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
+            <path d="M0,15 Q-6,24 -11,32 Q-5,30 0,31 Q5,30 11,32 Q6,24 0,15 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
+            <path d="M0,15 Q-3.5,20 -6,24 Q-2.5,22.5 0,23.5 Q2.5,22.5 6,24 Q3.5,20 0,15 Z" fill="url(#frostCapGrad)"/>
+            <path d="M-9,35 Q0,39 10,34 M-13,47 Q0,51 14,46" stroke="#FCE29A" stroke-width="0.7" fill="none" opacity="0.65"/>
+            <circle cx="-5" cy="39" r="3.6" fill="url(#bulbRedHalo)" class="forest-bulb b2"/>
+            <circle cx="-5" cy="39" r="1.4" fill="#FF4B55" class="forest-bulb b2"/>
+            <circle cx="6" cy="48" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb"/>
+            <circle cx="6" cy="48" r="1.4" fill="#FFF3BD" class="forest-bulb"/>
+          </g>
+
+          <!-- Cây thông 2 (Cao nổi bật - Trái giữa) -->
+          <g transform="translate(108, 0)">
+            <rect x="-2.6" y="54" width="5.2" height="7" rx="1" fill="#4A210B"/>
+            <path d="M0,32 Q-12,44 -21,56 Q-10,52 0,55 Q10,52 21,56 Q12,44 0,32 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,20 Q-10,32 -17,43 Q-8,40 0,42 Q8,40 17,43 Q10,32 0,20 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,9 Q-7,20 -13,29 Q-6,27 0,28 Q6,27 13,29 Q7,20 0,9 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,9 Q-4,15 -7,20 Q-3,18.5 0,19.5 Q3,18.5 7,20 Q4,15 0,9 Z" fill="url(#frostCapGrad)"/>
+            <path d="M-10,29 Q0,34 11,28 M-14,41 Q0,47 15,40 M-17,51 Q0,56 18,50" stroke="#FCE29A" stroke-width="0.75" fill="none" opacity="0.75"/>
+            <!-- Sao vàng đỉnh cây -->
+            <circle cx="0" cy="7.5" r="5.5" fill="url(#bulbGoldHalo)" class="forest-star"/>
+            <path d="M0,3.2 L1.2,6.2 L4.4,6.4 L1.9,8.4 L2.7,11.4 L0,9.6 L-2.7,11.4 L-1.9,8.4 L-4.4,6.4 L-1.2,6.2 Z" fill="#FFF2B2" filter="url(#starGlow)" class="forest-star"/>
+            <!-- Bóng đèn lấp lánh -->
+            <circle cx="5" cy="31" r="4" fill="url(#bulbRedHalo)" class="forest-bulb"/>
+            <circle cx="5" cy="31" r="1.5" fill="#FF4B55" class="forest-bulb"/>
+            <circle cx="-7" cy="43" r="4" fill="url(#bulbGoldHalo)" class="forest-bulb b3"/>
+            <circle cx="-7" cy="43" r="1.5" fill="#FFF3BD" class="forest-bulb b3"/>
+            <circle cx="8" cy="50" r="3.6" fill="url(#bulbGoldHalo)" class="forest-bulb b2"/>
+            <circle cx="8" cy="50" r="1.3" fill="#FFFDF5" class="forest-bulb b2"/>
+          </g>
+
+          <!-- Cây thông 3 (Giữa trái) -->
+          <g transform="translate(172, 0)">
+            <rect x="-2.2" y="54" width="4.4" height="7" rx="1" fill="#4A210B"/>
+            <path d="M0,36 Q-10,46 -18,56 Q-9,53 0,55 Q9,53 18,56 Q10,46 0,36 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
+            <path d="M0,25 Q-8,35 -14,44 Q-7,41 0,43 Q7,41 14,44 Q8,35 0,25 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
+            <path d="M0,16 Q-6,24 -11,32 Q-5,30 0,31 Q5,30 11,32 Q6,24 0,16 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
+            <path d="M0,16 Q-3.5,20.5 -5.8,24 Q-2.5,22.5 0,23.5 Q2.5,22.5 5.8,24 Q3.5,20.5 0,16 Z" fill="url(#frostCapGrad)"/>
+            <path d="M-9,36 Q0,40 10,35 M-13,48 Q0,52 14,47" stroke="#FCE29A" stroke-width="0.7" fill="none" opacity="0.65"/>
+            <circle cx="-4" cy="40" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb b3"/>
+            <circle cx="-4" cy="40" r="1.4" fill="#FFF3BD" class="forest-bulb b3"/>
+            <circle cx="5" cy="49" r="3.6" fill="url(#bulbRedHalo)" class="forest-bulb"/>
+            <circle cx="5" cy="49" r="1.35" fill="#FF4B55" class="forest-bulb"/>
+          </g>
+
+          <!-- Cây thông 4 (Trung tâm cao nhất - Hoàng Gia) -->
+          <g transform="translate(242, 0)">
+            <rect x="-2.8" y="54" width="5.6" height="7" rx="1" fill="#4A210B"/>
+            <path d="M0,31 Q-13,44 -22,56 Q-11,52 0,55 Q11,52 22,56 Q13,44 0,31 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.7"/>
+            <path d="M0,18 Q-10,31 -18,43 Q-9,40 0,42 Q9,40 18,43 Q10,31 0,18 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.7"/>
+            <path d="M0,7 Q-7.5,19 -13.5,29 Q-6.5,27 0,28 Q6.5,27 13.5,29 Q7.5,19 0,7 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.7"/>
+            <path d="M0,7 Q-4.2,13.5 -7.5,18.5 Q-3.2,17 0,18 Q3.2,17 7.5,18.5 Q4.2,13.5 0,7 Z" fill="url(#frostCapGrad)"/>
+            <path d="M-11,28 Q0,33.5 11.5,27.5 M-15,40 Q0,46.5 16,39.5 M-18,50 Q0,56 19,49.5" stroke="#FCE29A" stroke-width="0.8" fill="none" opacity="0.8"/>
+            <!-- Ngôi sao đỉnh rực rỡ -->
+            <circle cx="0" cy="5.5" r="6.5" fill="url(#bulbGoldHalo)" class="forest-star s2"/>
+            <path d="M0,0.8 L1.4,4.1 L4.9,4.3 L2.1,6.5 L3,9.8 L0,7.8 L-3,9.8 L-2.1,6.5 L-4.9,4.3 L-1.4,4.1 Z" fill="#FFF5C8" filter="url(#starGlow)" class="forest-star s2"/>
+            <!-- Bóng đèn & quả châu -->
+            <circle cx="-6" cy="31" r="4" fill="url(#bulbRedHalo)" class="forest-bulb b2"/>
+            <circle cx="-6" cy="31" r="1.5" fill="#FF4B55" class="forest-bulb b2"/>
+            <circle cx="7" cy="38" r="4.2" fill="url(#bulbGoldHalo)" class="forest-bulb"/>
+            <circle cx="7" cy="38" r="1.6" fill="#FFF3BD" class="forest-bulb"/>
+            <circle cx="-4" cy="48" r="4" fill="url(#bulbRedHalo)" class="forest-bulb b3"/>
+            <circle cx="-4" cy="48" r="1.5" fill="#FF4B55" class="forest-bulb b3"/>
+            <circle cx="10" cy="50" r="3.6" fill="url(#bulbGoldHalo)" class="forest-bulb b2"/>
+            <circle cx="10" cy="50" r="1.35" fill="#FFFDF5" class="forest-bulb b2"/>
+          </g>
+
+          <!-- Cây thông 5 (Phải giữa) -->
+          <g transform="translate(310, 0)">
+            <rect x="-2.2" y="54" width="4.4" height="7" rx="1" fill="#4A210B"/>
+            <path d="M0,34 Q-11,45 -19,56 Q-9,53 0,55 Q9,53 19,56 Q11,45 0,34 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,22 Q-9,33 -15,43 Q-7,40 0,42 Q7,40 15,43 Q9,33 0,22 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,12 Q-6.5,21 -11.5,30 Q-5.5,28 0,29 Q5.5,28 11.5,30 Q6.5,21 0,12 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,12 Q-3.8,17.5 -6.5,21.5 Q-2.8,20 0,21 Q2.8,20 6.5,21.5 Q3.8,17.5 0,12 Z" fill="url(#frostCapGrad)"/>
+            <path d="M-9.5,32 Q0,37 10.5,31.5 M-14,45 Q0,50 15,44.5" stroke="#FCE29A" stroke-width="0.72" fill="none" opacity="0.7"/>
+            <circle cx="4" cy="35" r="3.8" fill="url(#bulbRedHalo)" class="forest-bulb b3"/>
+            <circle cx="4" cy="35" r="1.45" fill="#FF4B55" class="forest-bulb b3"/>
+            <circle cx="-6" cy="46" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb"/>
+            <circle cx="-6" cy="46" r="1.45" fill="#FFF3BD" class="forest-bulb"/>
+          </g>
+
+          <!-- Cây thông 6 (Phải ngoài) -->
+          <g transform="translate(372, 0)">
+            <rect x="-2.4" y="54" width="4.8" height="7" rx="1" fill="#4A210B"/>
+            <path d="M0,33 Q-11,45 -19,56 Q-9,52 0,55 Q9,52 19,56 Q11,45 0,33 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,21 Q-9,33 -16,43 Q-8,40 0,42 Q8,40 16,43 Q9,33 0,21 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,10 Q-6.5,20 -12,29 Q-5.5,27 0,28 Q5.5,27 12,29 Q6.5,20 0,10 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
+            <path d="M0,10 Q-3.8,15.5 -6.5,20 Q-2.8,18.5 0,19.5 Q2.8,18.5 6.5,20 Q3.8,15.5 0,10 Z" fill="url(#frostCapGrad)"/>
+            <path d="M-10,30 Q0,35 10.5,29.5 M-14,43 Q0,48 15,42.5" stroke="#FCE29A" stroke-width="0.72" fill="none" opacity="0.72"/>
+            <!-- Ngôi sao đỉnh -->
+            <circle cx="0" cy="8.5" r="5" fill="url(#bulbGoldHalo)" class="forest-star s3"/>
+            <path d="M0,4.8 L1.1,7.3 L3.8,7.5 L1.7,9.2 L2.4,11.8 L0,10.3 L-2.4,11.8 L-1.7,9.2 L-3.8,7.5 L-1.1,7.3 Z" fill="#FFF2B2" filter="url(#starGlow)" class="forest-star s3"/>
+            <circle cx="-5" cy="34" r="3.8" fill="url(#bulbRedHalo)" class="forest-bulb"/>
+            <circle cx="-5" cy="34" r="1.4" fill="#FF4B55" class="forest-bulb"/>
+            <circle cx="6" cy="45" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb b2"/>
+            <circle cx="6" cy="45" r="1.4" fill="#FFF3BD" class="forest-bulb b2"/>
+          </g>
+
+          <!-- Dải tuyết ánh kim ôm sát đỉnh viền Header -->
+          <path d="M0,62 Q52,53 112,59 Q175,51 242,59 Q312,51 372,58 Q400,56 420,62 L420,64 L0,64 Z" fill="url(#snowGroundGrad)" opacity="0.72"/>
+          <path d="M12,62 Q95,55 210,59 Q325,54 408,62" stroke="#FFF4C8" stroke-width="0.8" fill="none" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <!-- LỚP TUYẾT XỐP TỰ NHIÊN & NHŨ BĂNG TRONG SUỐT VIỀN TRÊN HEADER -->
+      <div class="header-snow-drip" aria-hidden="true">
+        <svg class="w-full h-full" viewBox="0 0 460 28" preserveAspectRatio="xMidYMin slice">
+          <defs>
+            <!-- Bộ lọc tạo hạt tuyết xốp mịn tự nhiên (không bị trơn nhựa như sơn) -->
+            <filter id="snowPowderGrain" x="-5%" y="-15%" width="110%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.22 0.35" numOctaves="3" seed="11" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+              <feGaussianBlur in="displaced" stdDeviation="0.28"/>
+            </filter>
+            <filter id="frostSoftMist" x="-5%" y="-20%" width="110%" height="160%">
+              <feGaussianBlur stdDeviation="1.9"/>
+            </filter>
+
+            <!-- Tuyết xốp nhiều lớp bắt ánh đèn vàng ấm của quán -->
+            <linearGradient id="snowBankBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+              <stop offset="60%" stop-color="#F2EDE8" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#D8CFC8" stop-opacity="0.65"/>
+            </linearGradient>
+            <linearGradient id="snowBankFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="52%" stop-color="#FCFBF9"/>
+              <stop offset="84%" stop-color="#EAE4DF"/>
+              <stop offset="100%" stop-color="#CFC5BE" stop-opacity="0.82"/>
+            </linearGradient>
+            <!-- Nhũ băng pha lê trong suốt -->
+            <linearGradient id="crystalIcicle" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+              <stop offset="45%" stop-color="#EEF5FF" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
             </linearGradient>
           </defs>
-          <path d="M0,56 Q48,47 96,54 Q152,46 210,55 Q275,45 360,56 L360,58 L0,58 Z" fill="url(#snowGroundGrad)" opacity="0.55"/>
-          <g fill="#0A3622" opacity="0.9">
-            <polygon points="18,22 7,44 29,44"/><polygon points="18,32 5,56 31,56"/>
-            <polygon points="68,18 55,42 81,42"/><polygon points="68,29 52,56 84,56"/>
-            <polygon points="124,20 112,43 136,43"/><polygon points="124,31 110,56 138,56"/>
-            <polygon points="182,16 168,41 196,41"/><polygon points="182,28 165,56 199,56"/>
-            <polygon points="242,21 230,43 254,43"/><polygon points="242,31 227,56 257,56"/>
-            <polygon points="298,17 285,41 311,41"/><polygon points="298,28 282,56 314,56"/>
-            <polygon points="342,22 331,44 353,44"/><polygon points="342,32 329,56 355,56"/>
+
+          <!-- 1. Lớp sương giá mờ hòa quyện vào viền vàng bên dưới (xóa viền cắt cứng) -->
+          <path filter="url(#frostSoftMist)" opacity="0.45" fill="#FFF8EE"
+            d="M0,7 Q58,12 118,9.5 T238,11 T358,9.5 T460,8 L460,2 L0,2 Z"/>
+
+          <!-- 2. Nhũ băng pha lê mảnh trong suốt rủ tự nhiên (không đối xứng, sắc mảnh như băng thật) -->
+          <g fill="url(#crystalIcicle)">
+            <!-- Cụm nhũ băng trái -->
+            <polygon points="54,8.5 58.2,8.5 56.1,18.5"/>
+            <polygon points="59,8.5 61.8,8.5 60.4,14.2"/>
+            <line x1="55.7" y1="9" x2="56" y2="16.5" stroke="#FFFFFF" stroke-width="0.55" opacity="0.75"/>
+
+            <!-- Cụm nhũ băng lệch tâm trái -->
+            <polygon points="154,9 157.4,9 155.7,16.4"/>
+            <polygon points="158.2,9 162.8,9 160.3,22.2"/>
+            <polygon points="163.4,9 166,9 164.6,14.5"/>
+            <line x1="159.9" y1="9.5" x2="160.2" y2="19.8" stroke="#FFFFFF" stroke-width="0.6" opacity="0.8"/>
+
+            <!-- Cụm nhũ băng phải giữa -->
+            <polygon points="286,8.8 290.5,8.8 288.1,20.4"/>
+            <polygon points="291.2,8.8 294,8.8 292.5,15.2"/>
+            <line x1="287.8" y1="9.5" x2="288" y2="18.2" stroke="#FFFFFF" stroke-width="0.55" opacity="0.75"/>
+
+            <!-- Cụm nhũ băng góc phải -->
+            <polygon points="388,8.5 391.2,8.5 389.6,15"/>
+            <polygon points="392,8.5 396.2,8.5 393.9,19.2"/>
+            <line x1="393.6" y1="9.2" x2="393.8" y2="17" stroke="#FFFFFF" stroke-width="0.55" opacity="0.75"/>
           </g>
-          <g transform="translate(38, 0)">
-            <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
-            <polygon points="0,12 -11,30 11,30" fill="#15803D"/>
-            <polygon points="0,22 -14,42 14,42" fill="#166534"/>
-            <polygon points="0,33 -17,53 17,53" fill="#14532D"/>
-            <polygon points="0,12 -5,20 5,20" fill="#FFFDF8" opacity="0.88"/>
-            <circle cx="-4" cy="36" r="1.4" fill="#FF3B42"/>
-            <circle cx="5" cy="44" r="1.4" fill="#F3CB69"/>
+
+          <!-- 3. Lớp đệm tuyết xốp phía sau tạo độ dày tự nhiên -->
+          <path filter="url(#snowPowderGrain)" fill="url(#snowBankBack)" d="
+            M -4,2
+            L 464,2
+            L 464,8.2
+            C 442,10.2 422,8.4 398,11.4
+            C 374,14.2 356,9.2 328,10.4
+            C 298,11.8 284,13.6 258,10.6
+            C 230,7.8 206,13.2 174,11.8
+            C 146,10.5 132,14.2 104,10.8
+            C 76,7.8 54,12.6 28,10.2
+            C 12,8.8 2,9.2 -4,8
+            Z"/>
+
+          <!-- 4. Lớp mô tuyết xốp trắng mịn phía trước (gợn đồi tuyết bất đối xứng mềm mại) -->
+          <path filter="url(#snowPowderGrain)" fill="url(#snowBankFront)" d="
+            M -4,3.5
+            C 24,1.2 52,0.8 84,2.8
+            C 118,4.6 146,0.6 186,2.2
+            C 224,3.8 256,0.5 296,2.4
+            C 336,4.2 374,0.8 416,2.5
+            C 438,3.4 452,3.8 464,4.5
+            L 464,7.4
+            C 446,8.8 426,7.2 402,9.8
+            C 382,11.8 364,7.8 338,8.8
+            C 312,9.8 296,12.2 272,9.6
+            C 244,6.8 218,11.4 188,10.2
+            C 158,9 144,12.4 116,9.4
+            C 88,6.6 64,11.2 36,9
+            C 16,7.5 4,8.2 -4,7.2
+            Z"/>
+
+          <!-- 5. Ánh kim tinh thể tuyết li ti phản chiếu đèn Giáng Sinh -->
+          <g fill="#FFFFFF" opacity="0.9">
+            <circle cx="42" cy="5.2" r="0.7"/>
+            <circle cx="96" cy="4.4" r="0.8"/>
+            <circle cx="134" cy="6.5" r="0.65"/>
+            <circle cx="178" cy="4.8" r="0.85"/>
+            <circle cx="226" cy="5.8" r="0.7"/>
+            <circle cx="278" cy="4.6" r="0.8"/>
+            <circle cx="324" cy="6.1" r="0.65"/>
+            <circle cx="368" cy="4.5" r="0.8"/>
+            <circle cx="412" cy="5.5" r="0.7"/>
           </g>
-          <g transform="translate(94, 0)">
-            <rect x="-2.2" y="51" width="4.4" height="6" fill="#451A03"/>
-            <polygon points="0,6 -12,26 12,26" fill="#16A34A"/>
-            <polygon points="0,17 -15,39 15,39" fill="#15803D"/>
-            <polygon points="0,29 -18,53 18,53" fill="#166534"/>
-            <polygon points="0,6 -5.5,15 5.5,15" fill="#FFFDF8" opacity="0.9"/>
-            <circle cx="0" cy="4.5" r="2.2" fill="#F3CB69"/>
-            <circle cx="4" cy="28" r="1.5" fill="#FF3B42"/>
-            <circle cx="-6" cy="43" r="1.5" fill="#FFFDF8"/>
-          </g>
-          <g transform="translate(152, 0)">
-            <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
-            <polygon points="0,14 -11,31 11,31" fill="#15803D"/>
-            <polygon points="0,24 -14,43 14,43" fill="#166534"/>
-            <polygon points="0,34 -16,53 16,53" fill="#14532D"/>
-            <polygon points="0,14 -5,21 5,21" fill="#FFFDF8" opacity="0.85"/>
-            <circle cx="-3" cy="38" r="1.4" fill="#F3CB69"/>
-          </g>
-          <g transform="translate(212, 0)">
-            <rect x="-2.2" y="51" width="4.4" height="6" fill="#451A03"/>
-            <polygon points="0,5 -13,26 13,26" fill="#22C55E"/>
-            <polygon points="0,16 -16,39 16,39" fill="#15803D"/>
-            <polygon points="0,28 -19,53 19,53" fill="#166534"/>
-            <polygon points="0,5 -6,14 6,14" fill="#FFFDF8" opacity="0.92"/>
-            <circle cx="0" cy="3.5" r="2.4" fill="#FFFDF8"/>
-            <circle cx="-5" cy="29" r="1.5" fill="#FF3B42"/>
-            <circle cx="6" cy="35" r="1.5" fill="#F3CB69"/>
-            <circle cx="-3" cy="46" r="1.5" fill="#FF3B42"/>
-          </g>
-          <g transform="translate(270, 0)">
-            <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
-            <polygon points="0,11 -11,29 11,29" fill="#16A34A"/>
-            <polygon points="0,21 -14,41 14,41" fill="#15803D"/>
-            <polygon points="0,32 -17,53 17,53" fill="#14532D"/>
-            <polygon points="0,11 -5,19 5,19" fill="#FFFDF8" opacity="0.88"/>
-            <circle cx="4" cy="34" r="1.4" fill="#FF3B42"/>
-            <circle cx="-5" cy="45" r="1.4" fill="#F3CB69"/>
-          </g>
-          <g transform="translate(322, 0)">
-            <rect x="-2" y="51" width="4" height="6" fill="#451A03"/>
-            <polygon points="0,8 -11,27 11,27" fill="#15803D"/>
-            <polygon points="0,19 -14,40 14,40" fill="#166534"/>
-            <polygon points="0,30 -16,53 16,53" fill="#14532D"/>
-            <polygon points="0,8 -5,16 5,16" fill="#FFFDF8" opacity="0.9"/>
-            <circle cx="0" cy="6.5" r="2" fill="#F3CB69"/>
-            <circle cx="-4" cy="33" r="1.4" fill="#FF3B42"/>
+          <g fill="#FFF2B8" opacity="0.75">
+            <circle cx="68" cy="5.8" r="0.65"/>
+            <circle cx="160" cy="7.2" r="0.7"/>
+            <circle cx="252" cy="5.2" r="0.7"/>
+            <circle cx="348" cy="5.4" r="0.65"/>
+            <circle cx="394" cy="6.8" r="0.7"/>
           </g>
         </svg>
       </div>
@@ -1395,7 +2498,7 @@
       </div>
 
       <div id="recipe-search-wrap" class="relative z-10 w-full snow-cap-search">
-        <input type="text" id="search-input" onkeyup="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
+        <input type="text" id="search-input" oninput="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
           class="gilded-search-input w-full pl-11 pr-14 py-2.5 rounded-full text-[#FFF9E6] placeholder-[#F7EFE1]/50 text-sm focus:outline-none transition-all">
         <span class="gilded-search-icon w-7 h-7 rounded-full flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1422,7 +2525,7 @@
   </div>
 
   <!-- DANH SÁCH MÓN -->
-  <main id="recipe-main" class="px-3.5 pt-3 max-w-4xl mx-auto">
+  <main id="recipe-main" class="relative z-10 px-3.5 pt-3 max-w-4xl mx-auto">
     <div id="recipe-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3">
       <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="dragon fruit rose spritz vang no" onclick="showDetail('Dragon Fruit Rose Spritz', 'Cocktail', 'Build / Top up', ['50-60ml Nước ép thanh long đỏ', '15ml Siro hoa hồng', '15ml Nước chanh tươi', 'Top up Vang nổ'], 'Cho đá vào ly. Rót nước ép thanh long, siro và chanh khuấy nhẹ. Top up vang nổ.', 'Lát thanh long đỏ và hoa hồng bóp nát rắc lên')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
@@ -1808,163 +2911,400 @@
     </div>
   </main>
 
-  <!-- NÚT NỔI: HỌC CÔNG THỨC -->
+  <!-- NÚT NỔI: HỌC CÔNG THỨC MẠ VÀNG + TIẾN ĐỘ -->
   <div class="fixed left-4 bottom-5 z-30 flex items-center gap-2">
     <button id="quiz-game-fab" type="button" onclick="openQuizGame()"
-      class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#F3CB69] to-[#C8942E] border border-[#FFF9E6]/65 text-[#2D070B] text-xs font-extrabold shadow-[0_6px_20px_rgba(243,203,105,0.35)] active:scale-95 transition-all">
+      class="gilded-quiz-fab flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-[#2D070B] text-xs font-extrabold active:scale-95 transition-all">
       <span class="text-base leading-none">🧠</span>
-      <span> Học công thức </span>
+      <span>Học công thức</span>
+      <span id="fab-mastery-pill" class="px-1.5 py-0.5 rounded-full bg-[#2D070B]/90 text-[#FCE29A] text-[10px] font-extrabold leading-none">0/0</span>
     </button>
   </div>
 
-  <!-- OVERLAY MINI-GAME QUIZ TỔNG HỢP -->
-  <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-md max-h-[92vh] flex flex-col rounded-3xl bg-gradient-to-b from-[#3A0C12] via-[#22070B] to-[#140406] border border-[#F3CB69]/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden">
-      <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#F3CB69]/20 shrink-0">
-        <div class="min-w-0">
-          <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#F3CB69]/80 whitespace-nowrap">Đào tạo Bar • The Train 1881</span>
-          <h3 class="font-serif font-bold text-lg text-[#F8D872] leading-tight">Quiz Kiểm Tra Toàn Bộ</h3>
+  <!-- OVERLAY BÀI KIỂM TRA & LUYỆN CÔNG THỨC NÂNG CẤP -->
+  <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div class="gilded-quiz-shell w-full max-w-md max-h-[93vh] flex flex-col rounded-3xl overflow-hidden">
+      <span class="gilded-corner-ornament tl !top-2 !left-2 !w-4 !h-4 z-20 opacity-85"></span>
+      <span class="gilded-corner-ornament tr !top-2 !right-2 !w-4 !h-4 z-20 opacity-85"></span>
+      <span class="gilded-corner-ornament bl !bottom-2 !left-2 !w-4 !h-4 z-20 opacity-85"></span>
+      <span class="gilded-corner-ornament br !bottom-2 !right-2 !w-4 !h-4 z-20 opacity-85"></span>
+
+      <!-- Header mạ vàng hoàng gia -->
+      <div class="quiz-header-bar flex items-center justify-between gap-2 px-4 py-3 shrink-0 z-10">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 420 64" preserveAspectRatio="xMidYMin slice" fill="none">
+          <path d="M95,64 A115,54 0 0,1 325,64" stroke="#FCE29A" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
+          <path d="M130,64 A80,38 0 0,1 290,64" stroke="#E5B84B" stroke-width="0.6"/>
+        </svg>
+        <div class="min-w-0 relative z-10">
+          <span class="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#FCE29A]/85 whitespace-nowrap">✦ Học viện Bar • The Train 1881 ✦</span>
+          <h3 class="gilded-heading-text font-serif font-bold text-base sm:text-lg leading-tight truncate">Học &amp; Kiểm Tra Công Thức</h3>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="flex flex-col items-end gap-1">
+        <div class="flex items-center gap-1.5 shrink-0 relative z-10">
+          <button id="quiz-sound-btn" type="button" onclick="toggleQuizSound()" title="Bật/tắt âm thanh"
+            class="quiz-hdr-btn w-7 h-7 rounded-full text-xs flex items-center justify-center active:scale-95">
+            🔊
+          </button>
+          <button id="quiz-mastery-btn" type="button" onclick="openMasteryDashboard()" title="Bảng tiến độ thành thạo"
+            class="quiz-hdr-mastery px-2.5 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap active:scale-95">
+            📊 <span id="quiz-mastery-mini">0/0</span>
+          </button>
+          <div class="flex flex-col items-end gap-0.5">
             <button id="quiz-finish-btn" type="button" onclick="finishQuizGame()"
-              class="px-3 py-1 rounded-full bg-red-600/25 hover:bg-red-600/45 border border-red-400/50 text-red-200 text-[11px] font-extrabold whitespace-nowrap active:scale-95 transition-all">
+              class="quiz-hdr-finish px-2.5 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap active:scale-95">
               Kết thúc
             </button>
             <div id="quiz-live-time"
-                 class="text-right text-[10px] leading-tight font-mono text-[#F3CB69]/90 tabular-nums whitespace-nowrap">
+                 class="text-right text-[9px] leading-tight font-mono text-[#FCE29A]/90 tabular-nums whitespace-nowrap">
             </div>
           </div>
           <button type="button" onclick="closeQuizGame()"
-            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-[#F3CB69]/40 text-[#F3CB69] text-lg font-bold flex items-center justify-center shrink-0 active:scale-95">
+            class="quiz-hdr-btn w-7 h-7 rounded-full text-base font-bold flex items-center justify-center shrink-0 active:scale-95">
             &times;
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-4 gap-1 px-4 py-2.5 bg-black/35 text-[11px] font-bold text-center border-b border-[#F3CB69]/15 shrink-0">
-        <div class="text-[#F7EFE1]/85">Câu: <span id="quiz-progress" class="text-[#F3CB69]">0/0</span></div>
-        <div class="text-emerald-300">Đúng: <span id="quiz-correct">0</span></div>
-        <div class="text-red-300">Sai: <span id="quiz-wrong">0</span></div>
-        <div class="text-[#F7EFE1]">Chuỗi: <span id="quiz-streak" class="text-[#F3CB69]">0</span>🔥</div>
+      <!-- HUD 4 ô chỉ số mạ vàng + Thanh tiến độ -->
+      <div id="quiz-hud-strip" class="quiz-hud-strip shrink-0 relative z-10">
+        <div class="grid grid-cols-4 gap-1.5 px-3 py-2 text-center">
+          <div class="quiz-hud-tile">
+            <span class="quiz-hud-lbl text-[#F3CB69]">Câu hỏi</span>
+            <span id="quiz-progress" class="quiz-hud-val text-[#FFF5CC]">0/0</span>
+          </div>
+          <div class="quiz-hud-tile hud-ok">
+            <span class="quiz-hud-lbl text-emerald-300">Đúng</span>
+            <span id="quiz-correct" class="quiz-hud-val text-emerald-200">0</span>
+          </div>
+          <div class="quiz-hud-tile hud-bad">
+            <span class="quiz-hud-lbl text-red-300">Sai</span>
+            <span id="quiz-wrong" class="quiz-hud-val text-red-200">0</span>
+          </div>
+          <div class="quiz-hud-tile hud-streak">
+            <span class="quiz-hud-lbl text-amber-300">Chuỗi</span>
+            <span class="quiz-hud-val text-[#FCE29A]"><span id="quiz-streak">0</span>🔥</span>
+          </div>
+        </div>
+        <div class="quiz-progress-track">
+          <div id="quiz-progress-bar" class="quiz-progress-fill w-0 transition-all duration-300"></div>
+        </div>
+        <!-- Thanh đếm giờ khi bật Thi nhanh -->
+        <div id="quiz-timer-wrap" class="hidden px-3.5 py-1.5 flex items-center gap-2 bg-red-950/60 border-t border-[#F3CB69]/20">
+          <span class="text-[10px] font-extrabold text-[#FCE29A] shrink-0">⏱️ <span id="quiz-timer-text">20s</span></span>
+          <div class="flex-1 h-1.5 rounded-full bg-black/60 overflow-hidden">
+            <div id="quiz-timer-bar" class="h-full w-full bg-gradient-to-r from-emerald-400 via-[#FCE29A] to-red-500 transition-all duration-100"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Bộ lọc chủ đề & chế độ học -->
-      <div class="px-3.5 py-2 bg-black/25 border-b border-[#F3CB69]/15 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" data-quiz-filter="all" onclick="setQuizFilter('all')"
-            class="quiz-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition active:scale-95 bg-[#F3CB69] text-[#2D070B] border-[#F3CB69]">
-            Tất cả
-          </button>
-          <button type="button" data-quiz-filter="recipe" onclick="setQuizFilter('recipe')"
-            class="quiz-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition active:scale-95 bg-white/5 text-[#F7EFE1]/80 border-[#F3CB69]/30">
-            📖 Công thức
-          </button>
-          <button type="button" data-quiz-filter="bottle" onclick="setQuizFilter('bottle')"
-            class="quiz-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition active:scale-95 bg-white/5 text-[#F7EFE1]/80 border-[#F3CB69]/30">
-            🍾 Chai rượu
-          </button>
-          <button type="button" data-quiz-filter="drink" onclick="setQuizFilter('drink')"
-            class="quiz-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition active:scale-95 bg-white/5 text-[#F7EFE1]/80 border-[#F3CB69]/30">
-            🍸 Ly món
-          </button>
-        </div>
-        <button id="quiz-mode-toggle" type="button" onclick="toggleQuizStudyMode()"
-          class="shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border border-[#F3CB69]/50 bg-[#5A0E17] text-[#F3CB69] active:scale-95 transition">
-          🗂️ Flashcard
+      <!-- Khay 4 Chế độ học & kiểm tra mạ vàng -->
+      <div id="quiz-mode-tabs" class="quiz-mode-tray grid grid-cols-4 gap-1.5 px-3 py-2 shrink-0 relative z-10">
+        <button type="button" data-study-mode="quiz" onclick="setQuizStudyMode('quiz')" class="quiz-mode-tab active:scale-95">
+          <span class="mode-ico">📝</span>
+          <span class="mode-lbl">Trắc nghiệm</span>
+        </button>
+        <button type="button" data-study-mode="mix" onclick="setQuizStudyMode('mix')" class="quiz-mode-tab active:scale-95">
+          <span class="mode-ico">🧪</span>
+          <span class="mode-lbl">Ghép món</span>
+        </button>
+        <button type="button" data-study-mode="dose" onclick="setQuizStudyMode('dose')" class="quiz-mode-tab active:scale-95">
+          <span class="mode-ico">✍️</span>
+          <span class="mode-lbl">Định lượng</span>
+        </button>
+        <button type="button" data-study-mode="flashcard" onclick="setQuizStudyMode('flashcard')" class="quiz-mode-tab active:scale-95">
+          <span class="mode-ico">🗂️</span>
+          <span class="mode-lbl">Flashcard</span>
         </button>
       </div>
 
-      <div id="quiz-play-view" class="p-5 overflow-y-auto no-scrollbar flex-1">
-        <div class="text-center mb-4">
-          <span id="quiz-cat" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F3CB69]/15 text-[#F3CB69] border border-[#F3CB69]/35 mb-2">
-            COCKTAIL
-          </span>
-          <p id="quiz-prompt" class="text-xs text-[#F7EFE1]/75 mb-1.5">Công thức chuẩn của món này gồm những gì?</p>
+      <!-- Bộ lọc cho Trắc nghiệm -->
+      <div id="quiz-filter-bar" class="quiz-subbar px-3 py-2 flex items-center gap-1.5 shrink-0 overflow-x-auto no-scrollbar relative z-10">
+        <button type="button" data-quiz-filter="all" onclick="setQuizFilter('all')" class="quiz-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">Tất cả</button>
+        <button type="button" data-quiz-filter="recipe" onclick="setQuizFilter('recipe')" class="quiz-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">📖 Công thức</button>
+        <button type="button" data-quiz-filter="reverse" onclick="setQuizFilter('reverse')" class="quiz-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🔁 Đoán tên</button>
+        <button type="button" data-quiz-filter="weak" onclick="setQuizFilter('weak')" class="quiz-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">⚠️ Món yếu</button>
+        <button type="button" data-quiz-filter="bottle" onclick="setQuizFilter('bottle')" class="quiz-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🍾 Chai rượu</button>
+        <button type="button" data-quiz-filter="drink" onclick="setQuizFilter('drink')" class="quiz-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🍸 Ly món</button>
+        <select id="quiz-limit-select" onchange="setQuizLimit(this.value)" aria-label="Số câu hỏi"
+          class="quiz-select-pill shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold focus:outline-none">
+          <option value="0" class="bg-[#1C0508]">Tất cả câu</option>
+          <option value="10" class="bg-[#1C0508]">10 câu</option>
+          <option value="15" class="bg-[#1C0508]">Đề 15 câu</option>
+          <option value="20" class="bg-[#1C0508]">20 câu</option>
+          <option value="30" class="bg-[#1C0508]">30 câu</option>
+        </select>
+        <button id="quiz-speed-btn" type="button" onclick="toggleQuizSpeedMode()"
+          class="quiz-speed-pill shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold active:scale-95 transition">
+          ⏱️ 20s
+        </button>
+      </div>
 
-          <div id="quiz-media-wrap" class="hidden w-44 h-44 mx-auto my-2.5 rounded-2xl bg-black/45 border border-[#F3CB69]/35 overflow-hidden p-2 flex items-center justify-center">
+      <!-- Bộ lọc danh mục món cho Ghép món, Định lượng & Flashcard -->
+      <div id="quiz-cat-bar" class="quiz-subbar hidden px-3 py-2 flex items-center gap-1.5 shrink-0 overflow-x-auto no-scrollbar relative z-10">
+        <button type="button" data-drink-cat="All" onclick="setQuizDrinkCat('All')" class="quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">Tất cả món</button>
+        <button type="button" data-drink-cat="Weak" onclick="setQuizDrinkCat('Weak')" class="quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">⚠️ Chưa thuộc</button>
+        <button type="button" data-drink-cat="Cocktail" onclick="setQuizDrinkCat('Cocktail')" class="quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🍸 Cocktail</button>
+        <button type="button" data-drink-cat="Mocktail" onclick="setQuizDrinkCat('Mocktail')" class="quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🍹 Mocktail</button>
+        <button type="button" data-drink-cat="Alcoholic" onclick="setQuizDrinkCat('Alcoholic')" class="quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🥃 Alcoholic</button>
+        <button type="button" data-drink-cat="Beer" onclick="setQuizDrinkCat('Beer')" class="quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🍺 Beer</button>
+        <button type="button" data-drink-cat="Shots" onclick="setQuizDrinkCat('Shots')" class="quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">🔥 Shots</button>
+      </div>
+
+      <!-- 1. CHẾ ĐỘ TRẮC NGHIỆM -->
+      <div id="quiz-play-view" class="p-3.5 overflow-y-auto no-scrollbar flex-1 relative z-10">
+        <div class="gilded-quiz-card rounded-2xl px-4 py-3.5 text-center mb-3">
+          <div class="flex items-center justify-between gap-2 mb-2 relative z-10">
+            <span id="quiz-cat" class="quiz-tag-pill inline-block text-[9.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+              COCKTAIL
+            </span>
+            <button id="quiz-hint-btn" type="button" onclick="showQuizHint()"
+              class="quiz-hint-pill hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold active:scale-95">
+              💡 Gợi ý
+            </button>
+          </div>
+          <p id="quiz-prompt" class="text-[11.5px] text-[#F7EFE1]/85 mb-1 relative z-10">Công thức đầy đủ của món này gồm những gì?</p>
+
+          <div id="quiz-media-wrap" class="hidden w-36 h-36 mx-auto my-2 rounded-2xl bg-black/50 border border-[#F3CB69]/50 overflow-hidden p-2 flex items-center justify-center shadow-inner relative z-10">
             <img id="quiz-media-img" src="" alt="Hình câu hỏi" class="w-full h-full object-contain rounded-lg">
           </div>
 
-          <h4 id="quiz-question" class="font-serif italic font-bold text-2xl text-[#FFF9E6]">--</h4>
+          <h4 id="quiz-question" class="gilded-heading-text font-serif italic font-bold text-xl sm:text-2xl leading-snug relative z-10">--</h4>
+          <div id="quiz-reverse-ings" class="quiz-recipe-reveal hidden mt-2.5 text-left space-y-1.5 p-3 rounded-xl text-[12px] text-[#FFF9E6] relative z-10"></div>
+          <div id="quiz-hint-box" class="quiz-hint-panel hidden mt-2.5 px-3 py-2 rounded-xl text-[11px] font-semibold text-left relative z-10"></div>
         </div>
 
-        <div id="quiz-options" class="space-y-2.5"></div>
+        <div id="quiz-options" class="space-y-2"></div>
 
-        <div id="quiz-feedback" class="hidden mt-4 p-3 rounded-xl text-xs font-semibold text-center border"></div>
+        <div id="quiz-feedback" class="hidden mt-3.5 p-3 rounded-xl text-xs font-bold text-center border"></div>
 
-        <div id="quiz-full-recipe-box" class="hidden mt-3 p-3.5 rounded-xl bg-black/40 border border-[#F3CB69]/35 text-left space-y-2"></div>
+        <div id="quiz-full-recipe-box" class="quiz-recipe-reveal hidden mt-3 p-3.5 rounded-2xl text-left space-y-2"></div>
 
         <button id="quiz-next-btn" type="button" onclick="nextQuizQuestion()"
-          class="hidden w-full mt-4 py-3 rounded-xl bg-gradient-to-r from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] text-sm font-extrabold uppercase tracking-wider shadow-lg active:scale-[0.98] transition-all">
+          class="quiz-btn-gold hidden w-full mt-3.5 py-3 rounded-xl text-sm font-extrabold uppercase tracking-wider active:scale-[0.98] transition-all">
           Câu tiếp theo →
         </button>
       </div>
 
-      <!-- CHẾ ĐỘ FLASHCARD HỌC THUỘC CÔNG THỨC -->
-      <div id="quiz-flashcard-view" class="hidden p-5 overflow-y-auto no-scrollbar flex-1 flex flex-col justify-between gap-4">
-        <div class="rounded-2xl bg-black/40 border border-[#F3CB69]/40 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span id="fc-cat" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F3CB69]/15 text-[#F3CB69] border border-[#F3CB69]/35">COCKTAIL</span>
-            <span id="fc-progress" class="text-[11px] font-bold text-[#F3CB69]/85">1/1</span>
+      <!-- 2. CHẾ ĐỘ GHÉP CÔNG THỨC (MIX LAB) -->
+      <div id="quiz-mix-view" class="hidden p-3.5 overflow-y-auto no-scrollbar flex-1 relative z-10">
+        <div class="gilded-quiz-card rounded-2xl px-4 py-3.5 text-center mb-3">
+          <div class="flex items-center justify-between gap-2 mb-2 relative z-10">
+            <span id="mix-cat" class="quiz-tag-pill inline-block text-[9.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">COCKTAIL</span>
+            <div class="flex items-center gap-1.5">
+              <span id="mix-count-badge" class="quiz-count-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0/0</span>
+              <button id="mix-hint-btn" type="button" onclick="showMixHint()"
+                class="quiz-hint-pill px-2.5 py-0.5 rounded-full text-[10px] font-extrabold active:scale-95">
+                💡 Gợi ý
+              </button>
+            </div>
           </div>
-          <div class="text-center py-2">
-            <p class="text-[11px] text-[#F7EFE1]/65 mb-1">Hãy nhẩm lại công thức đầy đủ của món:</p>
-            <h4 id="fc-title" class="font-serif italic font-bold text-2xl text-[#FFF9E6]">--</h4>
+          <p id="mix-subtitle" class="text-[11px] text-[#F7EFE1]/85 mb-1 relative z-10">Chạm chọn đúng toàn bộ nguyên liệu &amp; định lượng của món:</p>
+          <h4 id="mix-title" class="gilded-heading-text font-serif italic font-bold text-2xl leading-snug relative z-10">--</h4>
+          <div id="mix-hint-box" class="quiz-hint-panel hidden mt-2.5 px-3 py-2 rounded-xl text-[11px] font-semibold text-left relative z-10"></div>
+        </div>
+
+        <div id="mix-chips-grid" class="grid grid-cols-1 gap-2 mb-3"></div>
+
+        <div id="mix-actions" class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="clearMixSelection()"
+            class="quiz-btn-secondary col-span-1 py-2.5 rounded-xl text-xs font-bold active:scale-95 transition">
+            ↺ Bỏ chọn
+          </button>
+          <button type="button" onclick="checkMixAnswer()"
+            class="quiz-btn-gold col-span-2 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider active:scale-95 transition">
+            ✓ Kiểm tra công thức
+          </button>
+        </div>
+
+        <div id="mix-feedback" class="hidden mt-3 p-3 rounded-xl text-xs font-bold text-center border"></div>
+        <div id="mix-full-recipe-box" class="quiz-recipe-reveal hidden mt-3 p-3.5 rounded-2xl text-left space-y-2"></div>
+
+        <button id="mix-next-btn" type="button" onclick="nextMixQuestion()"
+          class="quiz-btn-gold hidden w-full mt-3.5 py-3 rounded-xl text-sm font-extrabold uppercase tracking-wider active:scale-[0.98] transition-all">
+          Món tiếp theo →
+        </button>
+      </div>
+
+      <!-- 3. CHẾ ĐỘ ĐIỀN ĐỊNH LƯỢNG (ML / DASH) -->
+      <div id="quiz-dose-view" class="hidden p-3.5 overflow-y-auto no-scrollbar flex-1 relative z-10">
+        <div class="gilded-quiz-card rounded-2xl px-4 py-3.5 text-center mb-3">
+          <div class="flex items-center justify-between gap-2 mb-2 relative z-10">
+            <span id="dose-cat" class="quiz-tag-pill inline-block text-[9.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">ĐIỀN ĐỊNH LƯỢNG</span>
+            <div class="flex items-center gap-1.5">
+              <span id="dose-count-badge" class="quiz-count-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0/0</span>
+              <button id="dose-hint-btn" type="button" onclick="showDoseHint()"
+                class="quiz-hint-pill px-2.5 py-0.5 rounded-full text-[10px] font-extrabold active:scale-95">
+                💡 Gợi ý
+              </button>
+            </div>
+          </div>
+          <p class="text-[11px] text-[#F7EFE1]/85 mb-1 relative z-10">Chạm ô trống rồi chọn đúng định lượng chuẩn của món:</p>
+          <h4 id="dose-title" class="gilded-heading-text font-serif italic font-bold text-2xl leading-snug relative z-10">--</h4>
+          <div id="dose-hint-box" class="quiz-hint-panel hidden mt-2.5 px-3 py-2 rounded-xl text-[11px] font-semibold text-left relative z-10"></div>
+        </div>
+
+        <div id="dose-lines" class="space-y-2 mb-3"></div>
+
+        <!-- Bảng chọn nhanh định lượng mạ vàng cho ô đang chọn -->
+        <div id="dose-picker-wrap" class="gilded-picker-panel p-3.5 rounded-2xl mb-3">
+          <div id="dose-picker-label" class="text-[10.5px] font-bold text-[#FCE29A] mb-2">❖ Chọn định lượng cho ô đang sáng:</div>
+          <div id="dose-picker-grid" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <div id="dose-actions" class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="clearDoseSelection()"
+            class="quiz-btn-secondary col-span-1 py-2.5 rounded-xl text-xs font-bold active:scale-95 transition">
+            ↺ Xóa ô
+          </button>
+          <button type="button" onclick="checkDoseAnswer()"
+            class="quiz-btn-gold col-span-2 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider active:scale-95 transition">
+            ✓ Chấm định lượng
+          </button>
+        </div>
+
+        <div id="dose-feedback" class="hidden mt-3 p-3 rounded-xl text-xs font-bold text-center border"></div>
+        <div id="dose-full-recipe-box" class="quiz-recipe-reveal hidden mt-3 p-3.5 rounded-2xl text-left space-y-2"></div>
+
+        <button id="dose-next-btn" type="button" onclick="nextDoseQuestion()"
+          class="quiz-btn-gold hidden w-full mt-3.5 py-3 rounded-xl text-sm font-extrabold uppercase tracking-wider active:scale-[0.98] transition-all">
+          Món tiếp theo →
+        </button>
+      </div>
+
+      <!-- 4. CHẾ ĐỘ FLASHCARD HỌC THUỘC CÔNG THỨC -->
+      <div id="quiz-flashcard-view" class="hidden p-3.5 overflow-y-auto no-scrollbar flex-1 flex flex-col justify-between gap-3 relative z-10">
+        <div class="gilded-quiz-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 relative z-10">
+            <div class="flex items-center gap-1.5">
+              <span id="fc-cat" class="quiz-tag-pill inline-block text-[9.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">COCKTAIL</span>
+              <span id="fc-mastery-tag" class="quiz-count-pill inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full">⏳ Mới</span>
+            </div>
+            <span id="fc-progress" class="quiz-count-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">1/1</span>
+          </div>
+          <div class="text-center py-2 relative z-10">
+            <p class="text-[11px] text-[#F7EFE1]/75 mb-1">Hãy nhẩm lại công thức đầy đủ của món:</p>
+            <h4 id="fc-title" class="gilded-heading-text font-serif italic font-bold text-2xl">--</h4>
+            <div class="gilded-flourish-rule">
+              <span class="text-[9px] text-[#F8D872] tracking-[0.25em] leading-none">✦ ❖ ✦</span>
+            </div>
+            <div id="fc-img-wrap" class="hidden mt-2 flex justify-center">
+              <div class="card-img-frame inline-block">
+                <img id="fc-img" src="" alt="Ảnh món" class="w-24 h-24 rounded-lg object-cover bg-black/30">
+              </div>
+            </div>
           </div>
           <button id="fc-reveal-btn" type="button" onclick="revealFlashcard()"
-            class="w-full py-2.5 rounded-xl bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 border border-[#F3CB69]/50 text-[#F3CB69] text-xs font-extrabold uppercase tracking-wider active:scale-[0.98] transition">
+            class="quiz-btn-gold w-full py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider active:scale-[0.98] transition relative z-10">
             👁️ Lật xem đáp án đầy đủ
           </button>
-          <div id="fc-answer-box" class="hidden pt-2 border-t border-[#F3CB69]/20 space-y-2.5 text-xs text-[#F7EFE1]"></div>
+          <div id="fc-answer-box" class="quiz-recipe-reveal hidden p-3.5 rounded-xl space-y-2 text-xs text-[#F7EFE1] relative z-10"></div>
         </div>
         <div id="fc-actions" class="hidden grid grid-cols-2 gap-2.5">
           <button type="button" onclick="rateFlashcard(false)"
-            class="py-3 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-400/45 text-red-200 text-xs font-extrabold active:scale-95 transition">
+            class="quiz-btn-ruby py-3 rounded-xl text-xs font-extrabold active:scale-95 transition">
             ↻ Cần ôn lại
           </button>
           <button type="button" onclick="rateFlashcard(true)"
-            class="py-3 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold active:scale-95 transition">
+            class="quiz-btn-emerald py-3 rounded-xl text-xs font-extrabold active:scale-95 transition">
             ✓ Đã thuộc
           </button>
         </div>
       </div>
 
-      <div id="quiz-summary-view" class="hidden p-6 text-center overflow-y-auto">
-        <div class="text-4xl mb-2" id="quiz-sum-emoji">🏆</div>
-        <h4 class="font-serif font-bold text-2xl text-[#F8D872] mb-1">Kết quả bài kiểm tra</h4>
-        <p id="quiz-sum-rank" class="text-xs font-semibold text-[#F7EFE1]/80 mb-5">--</p>
-
-        <div class="grid grid-cols-3 gap-2.5 mb-5">
-          <div class="p-3 rounded-2xl bg-emerald-600/20 border border-emerald-400/40">
-            <div class="text-[10px] font-bold uppercase text-emerald-300">Đúng</div>
-            <div id="quiz-sum-correct" class="text-2xl font-extrabold text-emerald-200">0</div>
+      <!-- 5. BẢNG TIẾN ĐỘ THÀNH THẠO 54 MÓN (MASTERY DASHBOARD) -->
+      <div id="quiz-mastery-view" class="hidden p-3.5 overflow-y-auto no-scrollbar flex-1 space-y-3 relative z-10">
+        <div class="gilded-quiz-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 relative z-10">
+            <div class="flex items-center gap-2.5">
+              <span id="mastery-rank-emoji" class="w-11 h-11 rounded-2xl quiz-count-pill flex items-center justify-center text-2xl leading-none shrink-0">🎓</span>
+              <div>
+                <div class="text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#F3CB69]/80">Cấp bậc nhân viên Bar</div>
+                <div id="mastery-rank-title" class="gilded-heading-text font-serif font-bold text-lg leading-tight">Tập sự 1881</div>
+              </div>
+            </div>
+            <button type="button" onclick="resetMasteryData()" title="Đặt lại toàn bộ tiến độ"
+              class="quiz-hdr-btn px-2.5 py-1 rounded-full text-[10px] font-bold active:scale-95">
+              ↺ Đặt lại
+            </button>
           </div>
-          <div class="p-3 rounded-2xl bg-red-600/20 border border-red-400/40">
-            <div class="text-[10px] font-bold uppercase text-red-300">Sai</div>
-            <div id="quiz-sum-wrong" class="text-2xl font-extrabold text-red-200">0</div>
+          <div class="flex items-center justify-between text-xs font-bold relative z-10">
+            <span class="text-[#F7EFE1]/85">Độ thành thạo toàn menu</span>
+            <span id="mastery-overall-text" class="text-[#FCE29A]">0/0 món (0%)</span>
           </div>
-          <div class="p-3 rounded-2xl bg-[#F3CB69]/15 border border-[#F3CB69]/40">
-            <div class="text-[10px] font-bold uppercase text-[#F3CB69]">Tỷ lệ</div>
-            <div id="quiz-sum-percent" class="text-2xl font-extrabold text-[#FFF9E6]">0%</div>
+          <div class="h-2.5 rounded-full bg-black/55 border border-[#F3CB69]/35 overflow-hidden relative z-10">
+            <div id="mastery-overall-bar" class="h-full w-0 bg-gradient-to-r from-[#C8942E] via-[#FCE29A] to-emerald-400 transition-all duration-300"></div>
           </div>
+          <div id="mastery-cat-bars" class="grid grid-cols-2 gap-2 pt-1 relative z-10"></div>
         </div>
 
-        <p id="quiz-sum-detail" class="text-xs text-[#F7EFE1]/70 mb-5"></p>
+        <button id="mastery-drill-btn" type="button" onclick="startWeakDrinksDrill()"
+          class="quiz-btn-gold w-full py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider active:scale-[0.98] transition">
+          🎯 Luyện ngay các món chưa thuộc / hay sai
+        </button>
+
+        <div>
+          <div class="flex items-center gap-1.5 mb-2.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-mfilter="all" onclick="setMasteryListFilter('all')" class="mastery-fbtn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">Tất cả</button>
+            <button type="button" data-mfilter="weak" onclick="setMasteryListFilter('weak')" class="mastery-fbtn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">⚠️ Hay sai</button>
+            <button type="button" data-mfilter="unlearned" onclick="setMasteryListFilter('unlearned')" class="mastery-fbtn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">⏳ Chưa thuộc</button>
+            <button type="button" data-mfilter="mastered" onclick="setMasteryListFilter('mastered')" class="mastery-fbtn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95">👑 Đã thuộc</button>
+          </div>
+          <div id="mastery-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- MÀN HÌNH TỔNG KẾT NÂNG CẤP -->
+      <div id="quiz-summary-view" class="hidden p-4 text-center overflow-y-auto no-scrollbar relative z-10">
+        <div class="gilded-quiz-card rounded-2xl p-4 mb-3">
+          <div class="text-4xl mb-1.5 relative z-10" id="quiz-sum-emoji">🏆</div>
+          <h4 class="gilded-heading-text font-serif font-bold text-2xl mb-1 relative z-10">Kết quả bài kiểm tra</h4>
+          <p id="quiz-sum-rank" class="text-xs font-semibold text-[#F7EFE1]/85 mb-3 relative z-10">--</p>
+
+          <div class="grid grid-cols-3 gap-2 mb-3 relative z-10">
+            <div class="quiz-sum-tile sum-ok">
+              <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-300">Đúng</div>
+              <div id="quiz-sum-correct" class="text-2xl font-extrabold text-emerald-200">0</div>
+            </div>
+            <div class="quiz-sum-tile sum-bad">
+              <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-red-300">Sai</div>
+              <div id="quiz-sum-wrong" class="text-2xl font-extrabold text-red-200">0</div>
+            </div>
+            <div class="quiz-sum-tile sum-gold">
+              <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#FCE29A]">Tỷ lệ</div>
+              <div id="quiz-sum-percent" class="text-2xl font-extrabold text-[#FFF9E6]">0%</div>
+            </div>
+          </div>
+
+          <div id="quiz-sum-meta" class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-bold text-[#FCE29A] mb-2 relative z-10"></div>
+          <p id="quiz-sum-detail" class="text-[11.5px] text-[#F7EFE1]/75 relative z-10"></p>
+        </div>
+
+        <!-- Xem lại nhanh danh sách câu sai kèm công thức đầy đủ -->
+        <div id="quiz-wrong-review-wrap" class="hidden mb-3.5 text-left">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="text-[#F8D872] text-xs">❖</span>
+            <span class="gilded-heading-text text-[11px] font-extrabold uppercase tracking-wider">Xem lại câu vừa sai</span>
+            <span class="gilded-divider-line"></span>
+          </div>
+          <div id="quiz-wrong-review-list" class="max-h-44 overflow-y-auto no-scrollbar space-y-2 pr-0.5"></div>
+        </div>
 
         <div class="flex flex-col gap-2">
           <button id="quiz-retry-wrong-btn" type="button" onclick="retryWrongQuizQuestions()"
-            class="hidden w-full py-2.5 rounded-xl bg-red-600/25 hover:bg-red-600/40 border border-red-400/50 text-red-100 text-xs font-extrabold uppercase tracking-wider active:scale-95 transition">
+            class="quiz-btn-ruby hidden w-full py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider active:scale-95 transition">
             🔁 Ôn lại các câu vừa sai
+          </button>
+          <button type="button" onclick="openMasteryDashboard()"
+            class="quiz-btn-secondary w-full py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider active:scale-95 transition">
+            📊 Xem bảng tiến độ thành thạo
           </button>
           <div class="flex gap-2.5">
             <button type="button" onclick="closeQuizGame()"
-              class="flex-1 py-3 rounded-xl bg-white/10 border border-[#F3CB69]/35 text-sm font-bold text-[#F7EFE1]">
+              class="quiz-btn-secondary flex-1 py-3 rounded-xl text-sm font-bold active:scale-95 transition">
               Đóng
             </button>
             <button type="button" onclick="openQuizGame()"
-              class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#FCE08B] via-[#E5B84B] to-[#C8942E] text-[#2D070B] text-sm font-extrabold uppercase tracking-wider shadow-lg active:scale-95">
-              Làm lại bài mới
+              class="quiz-btn-gold flex-1 py-3 rounded-xl text-sm font-extrabold uppercase tracking-wider active:scale-95 transition">
+              Làm bài mới
             </button>
           </div>
         </div>
@@ -1976,18 +3316,53 @@
   <div id="sheet-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSheet()"></div>
   <div id="recipe-sheet" class="vintage-order-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[94vh] flex flex-col overflow-hidden">
 
-    <div class="sheet-ticket-header relative pt-3 px-5 pb-3 shrink-0 z-10">
-      <div class="flex justify-center mb-2">
-        <div class="w-12 h-1 bg-[#F3CB69]/30 rounded-full"></div>
+    <div class="sheet-ticket-header relative pt-2.5 px-4 pb-3 shrink-0 z-10">
+      <!-- Hoa văn góc mạ vàng hai bên đỉnh phiếu -->
+      <span class="gilded-corner-ornament tl !top-2.5 !left-2.5 !w-5 !h-5 opacity-85"></span>
+      <span class="gilded-corner-ornament tr !top-2.5 !right-2.5 !w-5 !h-5 opacity-85"></span>
+
+      <!-- Họa tiết vòm cung đồng tâm Art-Deco chìm ở tâm Header -->
+      <svg class="absolute inset-x-0 top-0 w-full h-full pointer-events-none opacity-30" viewBox="0 0 420 86" preserveAspectRatio="xMidYMin slice" fill="none">
+        <path d="M90,86 A120,76 0 0,1 330,86" stroke="#FCE29A" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
+        <path d="M120,86 A90,56 0 0,1 300,86" stroke="#E5B84B" stroke-width="0.6"/>
+        <line x1="28" y1="43" x2="112" y2="43" stroke="#F6D379" stroke-width="0.5" opacity="0.5"/>
+        <line x1="308" y1="43" x2="392" y2="43" stroke="#F6D379" stroke-width="0.5" opacity="0.5"/>
+      </svg>
+
+      <!-- Thanh kéo mạ vàng đính sao -->
+      <div class="relative z-10 flex items-center justify-center gap-2 mb-2">
+        <span class="text-[8px] text-[#FCE29A]/70 leading-none">✦</span>
+        <div class="w-12 h-1 rounded-full bg-gradient-to-r from-[#B87E1B] via-[#FFF1BD] to-[#B87E1B] shadow-[0_0_8px_rgba(248,216,114,0.5)]"></div>
+        <span class="text-[8px] text-[#FCE29A]/70 leading-none">✦</span>
       </div>
-      <p class="text-center text-[10px] font-bold tracking-[0.22em] text-[#F7EFE1]/55 uppercase mb-1.5">
-        THE TRAIN 1881 • SỔ TAY PHA CHẾ
-      </p>
-      <div class="flex items-center justify-between gap-3">
-        <button type="button" onclick="closeSheet()" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#F3CB69] hover:text-[#FFF9E6] transition-colors shrink-0">
-          <span>‹</span> <span>Quay lại</span>
+
+      <!-- Bố cục 3 phần cân đối: Nút Quay lại mạ vàng • Huy hiệu Trung tâm • Con tem 1881 + dấu mộc -->
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <button type="button" onclick="closeSheet()" class="gilded-back-pill inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-xs font-extrabold text-[#FCE29A] hover:text-[#FFFDF8] active:scale-95 transition-all shrink-0">
+          <span class="gilded-step-num w-4 h-4 rounded-full flex items-center justify-center text-[11px] leading-none font-black">‹</span>
+          <span>Quay lại</span>
         </button>
-        <div class="w-14 h-12 flex items-center justify-center relative select-none shrink-0 -rotate-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]" aria-label="The Train 1881 Postage Stamp">
+
+        <div class="text-center min-w-0 flex-1 px-1 select-none">
+          <div class="flex items-center justify-center gap-1.5 text-[9px] text-[#FCE29A]/85 leading-none mb-0.5">
+            <span>──</span><span>⚜</span><span>──</span>
+          </div>
+          <div class="gilded-heading-text font-serif font-bold text-sm sm:text-base tracking-[0.14em] uppercase leading-tight truncate">
+            THE TRAIN 1881
+          </div>
+          <p class="text-[8.5px] font-extrabold tracking-[0.22em] text-[#F3CB69]/80 uppercase mt-0.5 truncate">
+            ✦ Sổ Tay Pha Chế ✦
+          </p>
+        </div>
+
+        <div class="relative flex items-center justify-center shrink-0">
+          <!-- Dấu mộc bưu điện mạ vàng chìm phía sau tem -->
+          <svg class="absolute -left-5 top-1/2 -translate-y-1/2 w-11 h-11 pointer-events-none opacity-45" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="19" stroke="#FCE29A" stroke-width="1" stroke-dasharray="2.5 2"/>
+            <circle cx="24" cy="24" r="14.5" stroke="#E5B84B" stroke-width="0.7"/>
+            <path d="M2,19 Q9,16 16,19 T30,19 M2,24 Q9,21 16,24 T30,24 M2,29 Q9,26 16,29 T30,29" stroke="#FCE29A" stroke-width="0.8"/>
+          </svg>
+          <div class="w-14 h-12 flex items-center justify-center relative select-none shrink-0 -rotate-3 drop-shadow-[0_3px_8px_rgba(0,0,0,0.65)]" aria-label="The Train 1881 Postage Stamp">
           <svg viewBox="0 0 88 74" class="w-full h-full overflow-visible">
             <defs>
               <mask id="postageStampMask">
@@ -2046,6 +3421,7 @@
               <rect x="9" y="9" width="70" height="56" fill="none" stroke="#1E293B" stroke-width="1.4"/>
             </g>
           </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -2519,6 +3895,7 @@
         const shortBadge = badgeText.includes('BEER') ? 'BEER' : badgeText;
 
         card.innerHTML = `
+          <div class="card-sunburst-bg" aria-hidden="true"></div>
           <div class="card-corner-decor corner-tl"></div>
           <div class="card-corner-decor corner-tr"></div>
           <div class="card-corner-decor corner-bl"></div>
@@ -2526,24 +3903,25 @@
           <div class="notch-right"></div>
 
           <div class="flex flex-col h-full relative z-10">
-            <div class="flex justify-center mb-3">
+            <div class="flex justify-center mb-2.5">
               <div class="card-img-frame">
                 <img src="${imgSrc}" alt="${name}" loading="lazy" decoding="async"
                   onerror="this.onerror=null;this.src='bird.jpg';"
                   class="w-16 h-16 rounded-lg object-cover bg-black/30">
               </div>
             </div>
+            <div class="card-ticket-seam"></div>
             <div class="flex items-center gap-1.5 mb-1.5">
-              <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#F3CB69] to-[#C68928] text-[#2D070B] text-[9px] font-extrabold tracking-wide leading-none shrink-0 border border-[#FFF9E6]/50">NO.${ticketNo}</span>
-              <span class="text-[8.5px] font-extrabold tracking-wider text-[#F3CB69]/80 uppercase truncate">🎫 ${classLabel} • ${shortBadge}</span>
+              <span class="px-2 py-0.5 rounded-full bg-gradient-to-b from-[#FFF1BD] via-[#E5B84B] to-[#B87E1B] text-[#2D070B] text-[9px] font-extrabold tracking-wide leading-none shrink-0 border border-[#FFF7D6]/60 shadow-sm">NO.${ticketNo}</span>
+              <span class="text-[8.5px] font-extrabold tracking-wider text-[#F6D379]/90 uppercase truncate">🎫 ${classLabel} • ${shortBadge}</span>
             </div>
             <h3 class="font-serif italic font-bold text-[15px] gold-glow-name leading-snug line-clamp-2 mb-2">${name}</h3>
-            <div class="mt-auto flex items-center justify-between">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#F3CB69]/25 text-[10px] font-medium text-[#F7EFE1]/90 max-w-full truncate">
-                <span class="text-[#F3CB69]">⚡</span>
+            <div class="mt-auto flex items-center justify-between gap-1">
+              <span class="gilded-bottle-btn inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold max-w-full truncate">
+                <span class="text-[#FFF1BD]">⚡</span>
                 <span class="truncate">${method}</span>
               </span>
-              <span class="text-[9px] opacity-25">⚜</span>
+              <span class="text-[11px] text-[#F3CB69]/55 shrink-0">⚜</span>
             </div>
           </div>
         `;
@@ -2755,7 +4133,66 @@
       document.getElementById('drink-modal-img').src = '';
     }
 
+    function initAmbientBackdrop() {
+      const container = document.getElementById('page-ambient-particles');
+      if (!container || container.childElementCount > 0) return;
+
+      // 1. Các quầng ánh sáng bokeh ấm kiểu phòng bar Giáng Sinh
+      const bokehColors = [
+        'radial-gradient(circle, rgba(252,224,139,0.55) 0%, rgba(217,155,42,0.12) 55%, transparent 75%)',
+        'radial-gradient(circle, rgba(229,41,50,0.45) 0%, rgba(139,17,21,0.12) 55%, transparent 75%)',
+        'radial-gradient(circle, rgba(34,197,94,0.34) 0%, rgba(21,128,61,0.1) 55%, transparent 75%)',
+        'radial-gradient(circle, rgba(255,244,204,0.48) 0%, rgba(243,203,105,0.1) 55%, transparent 75%)'
+      ];
+      for (let i = 0; i < 10; i++) {
+        const orb = document.createElement('span');
+        orb.className = 'ambient-bokeh';
+        const size = 48 + Math.random() * 88;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.left = `${(i * 11 + Math.random() * 9) % 94}%`;
+        orb.style.top = `${(i * 13 + Math.random() * 14) % 92}%`;
+        orb.style.background = bokehColors[i % bokehColors.length];
+        orb.style.setProperty('--bx', `${(Math.random() - 0.5) * 34}px`);
+        orb.style.setProperty('--by', `${(Math.random() - 0.5) * 34}px`);
+        orb.style.setProperty('--b-min', (0.12 + Math.random() * 0.1).toFixed(2));
+        orb.style.setProperty('--b-max', (0.28 + Math.random() * 0.18).toFixed(2));
+        orb.style.animationDuration = `${4.5 + Math.random() * 5}s`;
+        orb.style.animationDelay = `${-Math.random() * 5}s`;
+        container.appendChild(orb);
+      }
+
+      // 2. Các ngôi sao 4 cánh lấp lánh
+      for (let i = 0; i < 14; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'ambient-sparkle';
+        sp.textContent = '✦';
+        sp.style.left = `${4 + Math.random() * 92}%`;
+        sp.style.top = `${6 + Math.random() * 88}%`;
+        sp.style.fontSize = `${8 + Math.random() * 7}px`;
+        sp.style.animationDuration = `${2.2 + Math.random() * 2.8}s`;
+        sp.style.animationDelay = `${-Math.random() * 3}s`;
+        container.appendChild(sp);
+      }
+
+      // 3. Tuyết ánh kim rơi nhẹ xuyên nền
+      for (let i = 0; i < 20; i++) {
+        const fl = document.createElement('span');
+        fl.className = 'ambient-snow';
+        const s = 2.5 + Math.random() * 3.5;
+        fl.style.width = `${s}px`;
+        fl.style.height = `${s}px`;
+        fl.style.left = `${Math.random() * 100}%`;
+        fl.style.setProperty('--sx', `${(Math.random() - 0.5) * 54}px`);
+        fl.style.setProperty('--s-op', (0.35 + Math.random() * 0.45).toFixed(2));
+        fl.style.animationDuration = `${8 + Math.random() * 10}s`;
+        fl.style.animationDelay = `${-Math.random() * 14}s`;
+        container.appendChild(fl);
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      initAmbientBackdrop();
       upgradeCardsUI();
       filterItems();
       updateScreenTrainPath();
@@ -2766,9 +4203,10 @@
   </script>
 
 
-  <!-- MINI-GAME QUIZ & HỌC CÔNG THỨC TỔNG HỢP -->
+  <!-- MINI-GAME QUIZ & HỌC CÔNG THỨC NÂNG CẤP -->
   <script>
     (function () {
+      const MASTERY_STORAGE_KEY = 'train1881_mastery_v1';
       let quizPool = [];
       let wrongQuestions = [];
       let totalQuestions = 0;
@@ -2776,15 +4214,141 @@
       let correctCount = 0;
       let wrongCount = 0;
       let streak = 0;
+      let maxStreak = 0;
+      let sessionStartTs = Date.now();
       let currentQ = null;
       let locked = false;
-      let activeFilter = 'all'; // 'all' | 'recipe' | 'bottle' | 'drink'
-      let studyMode = 'quiz';   // 'quiz' | 'flashcard'
 
+      let activeFilter = 'all'; // 'all' | 'recipe' | 'reverse' | 'weak' | 'bottle' | 'drink'
+      let studyMode = 'quiz';   // 'quiz' | 'mix' | 'dose' | 'flashcard' | 'mastery'
+      let drinkCatFilter = 'All';
+      let masteryListFilter = 'all'; // 'all' | 'weak' | 'unlearned' | 'mastered'
+      let questionLimit = 0;    // 0 = all
+      let speedMode = false;
+      let soundEnabled = true;
+      const SPEED_SECONDS = 20;
+      let timerInterval = null;
+      let timerRemaining = SPEED_SECONDS;
+
+      // Mix Lab state
+      let mixPool = [];
+      let currentMixRecipe = null;
+      let mixSelected = new Set();
+      let mixLocked = false;
+
+      // Dose Fill-in-the-ml state
+      let dosePool = [];
+      let currentDoseRecipe = null;
+      let doseItems = []; // { raw, amount, label, isBlank, userVal, options }
+      let activeDoseBlankIdx = -1;
+      let doseLocked = false;
+
+      // Flashcard state
       let flashcardDeck = [];
       let flashcardTotal = 0;
       let flashcardLearned = 0;
       let currentCard = null;
+
+      // ===== ÂM THANH PHẢN HỒI NHẸ (WEB AUDIO API - KHÔNG CẦN FILE) =====
+      let audioCtx = null;
+      function playQuizTone(type) {
+        if (!soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          if (type === 'correct') {
+            const base = 523.25 + Math.min(streak, 6) * 28;
+            [base, base * 1.25].forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.065);
+              gain.gain.setValueAtTime(0.08, now + i * 0.065);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.18);
+              osc.connect(gain); gain.connect(audioCtx.destination);
+              osc.start(now + i * 0.065); osc.stop(now + i * 0.065 + 0.2);
+            });
+          } else if (type === 'wrong') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.linearRampToValueAtTime(150, now + 0.16);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 0.22);
+          } else if (type === 'fanfare') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.09);
+              gain.gain.setValueAtTime(0.08, now + i * 0.09);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
+              osc.connect(gain); gain.connect(audioCtx.destination);
+              osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.3);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // ===== LƯU & ĐỌC ĐỘ THÀNH THẠO TỪNG MÓN (LOCALSTORAGE) =====
+      function loadMasteryMap() {
+        try {
+          const raw = localStorage.getItem(MASTERY_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveMasteryMap(map) {
+        try {
+          localStorage.setItem(MASTERY_STORAGE_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function recordDrinkMastery(drinkName, isCorrect) {
+        if (!drinkName) return;
+        const map = loadMasteryMap();
+        const cur = map[drinkName] || { ok: 0, wrong: 0, level: 0 };
+        if (isCorrect) {
+          cur.ok += 1;
+          cur.level = Math.min(3, cur.level + 1);
+        } else {
+          cur.wrong += 1;
+          cur.level = Math.max(0, cur.level - 1);
+        }
+        map[drinkName] = cur;
+        saveMasteryMap(map);
+        refreshMasteryBadges();
+      }
+
+      function getDrinkMasteryStatus(drinkName, map) {
+        const st = (map || loadMasteryMap())[drinkName] || { ok: 0, wrong: 0, level: 0 };
+        if (st.level >= 2) return { key: 'mastered', label: '👑 Đã thuộc', cls: 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/45', st };
+        if (st.wrong > st.ok && st.wrong > 0) return { key: 'weak', label: `⚠️ Hay sai (${st.wrong})`, cls: 'bg-red-500/20 text-red-200 border border-red-400/45', st };
+        if (st.level === 1) return { key: 'learning', label: '✨ Đang nhớ', cls: 'bg-amber-500/20 text-amber-200 border border-amber-400/45', st };
+        return { key: 'unlearned', label: '⏳ Chưa thuộc', cls: 'bg-white/10 text-[#F7EFE1]/75 border border-[#F3CB69]/25', st };
+      }
+
+      function refreshMasteryBadges() {
+        const all = extractRecipeItems('All');
+        const map = loadMasteryMap();
+        let mastered = 0;
+        all.forEach(r => {
+          if ((map[r.name]?.level || 0) >= 2) mastered++;
+        });
+        const label = `${mastered}/${all.length}`;
+        const fabPill = document.getElementById('fab-mastery-pill');
+        const mini = document.getElementById('quiz-mastery-mini');
+        if (fabPill) fabPill.textContent = label;
+        if (mini) mini.textContent = label;
+      }
 
       function shuffle(arr) {
         const a = [...arr];
@@ -2807,14 +4371,59 @@
           .replace(/"/g, '&quot;');
       }
 
-      function extractRecipeItems() {
+      function formatDuration(ms) {
+        const sec = Math.max(1, Math.round(ms / 1000));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return m > 0 ? `${m}p ${String(s).padStart(2, '0')}s` : `${s}s`;
+      }
+
+      function stopQuestionTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startQuestionTimer(onExpire) {
+        stopQuestionTimer();
+        const wrap = document.getElementById('quiz-timer-wrap');
+        const bar = document.getElementById('quiz-timer-bar');
+        const txt = document.getElementById('quiz-timer-text');
+        if (!speedMode || studyMode !== 'quiz') {
+          if (wrap) wrap.classList.add('hidden');
+          return;
+        }
+        timerRemaining = SPEED_SECONDS;
+        if (wrap) wrap.classList.remove('hidden');
+        if (txt) txt.textContent = `${timerRemaining}s`;
+        if (bar) bar.style.width = '100%';
+        const startAt = Date.now();
+        timerInterval = setInterval(() => {
+          const elapsed = (Date.now() - startAt) / 1000;
+          const left = Math.max(0, SPEED_SECONDS - elapsed);
+          timerRemaining = Math.ceil(left);
+          if (txt) txt.textContent = `${timerRemaining}s`;
+          if (bar) bar.style.width = `${Math.max(0, (left / SPEED_SECONDS) * 100)}%`;
+          if (left <= 0) {
+            stopQuestionTimer();
+            if (typeof onExpire === 'function') onExpire();
+          }
+        }, 100);
+      }
+
+      function extractRecipeItems(catFilter = 'All') {
+        const map = catFilter === 'Weak' ? loadMasteryMap() : null;
         const recipeItems = [];
         document.querySelectorAll('.drink-card').forEach(card => {
+          const cardCat = card.getAttribute('data-cat') || '';
+          if (catFilter !== 'All' && catFilter !== 'Weak' && !cardCat.includes(catFilter)) return;
           const raw = card.getAttribute('onclick') || '';
           const m = raw.match(/showDetail\('([^']+)',\s*'([^']+)',\s*'([^']+)',\s*(\[[^\]]+\]),\s*'([^']*)',\s*'([^']*)'\)/);
           if (!m) return;
           try {
             const name = m[1];
+            if (catFilter === 'Weak' && (map[name]?.level || 0) >= 2) return;
             const cat = m[2];
             const method = m[3];
             const ingredients = Function('return ' + m[4])();
@@ -2828,22 +4437,27 @@
                 ingredients,
                 instructions,
                 garnish,
+                img: (typeof drinkImages !== 'undefined' && drinkImages[name]) ? drinkImages[name] : 'bird.jpg',
                 fullIng: ingredients.join(' • ')
               });
             }
           } catch (e) {}
         });
+        if (catFilter === 'Weak' && recipeItems.length === 0) {
+          return extractRecipeItems('All');
+        }
         return recipeItems;
       }
 
       function buildAllQuestions(filterType = activeFilter) {
-        const recipeItems = extractRecipeItems();
+        const allRecipes = extractRecipeItems('All');
+        const targetRecipes = filterType === 'weak' ? extractRecipeItems('Weak') : allRecipes;
         const pool = [];
 
-        if (filterType === 'all' || filterType === 'recipe') {
-          recipeItems.forEach(item => {
-            const sameCat = recipeItems.filter(x => x.name !== item.name && x.cat === item.cat);
-            const otherCat = recipeItems.filter(x => x.name !== item.name && x.cat !== item.cat);
+        if (filterType === 'all' || filterType === 'recipe' || filterType === 'weak') {
+          targetRecipes.forEach(item => {
+            const sameCat = allRecipes.filter(x => x.name !== item.name && x.cat === item.cat);
+            const otherCat = allRecipes.filter(x => x.name !== item.name && x.cat !== item.cat);
             const distractors = [...shuffle(sameCat), ...shuffle(otherCat)]
               .filter(x => x.fullIng !== item.fullIng)
               .slice(0, 3)
@@ -2851,13 +4465,35 @@
             if (distractors.length === 3) {
               pool.push({
                 type: 'recipe',
-                badge: `CÔNG THỨC • ${item.cat.toUpperCase()}`,
+                badge: `${filterType === 'weak' ? 'ÔN MÓN YẾU' : 'CÔNG THỨC'} • ${item.cat.toUpperCase()}`,
                 prompt: 'Công thức đầy đủ của món này gồm những gì?',
                 question: item.name,
                 img: null,
                 recipe: item,
                 correctText: item.fullIng,
                 options: shuffle([item.fullIng, ...distractors])
+              });
+            }
+          });
+        }
+
+        if (filterType === 'reverse') {
+          allRecipes.forEach(item => {
+            const sameCat = allRecipes.filter(x => x.name !== item.name && x.cat === item.cat);
+            const otherCat = allRecipes.filter(x => x.name !== item.name && x.cat !== item.cat);
+            const distractors = [...shuffle(sameCat), ...shuffle(otherCat)]
+              .slice(0, 3)
+              .map(x => x.name);
+            if (distractors.length === 3) {
+              pool.push({
+                type: 'reverse',
+                badge: `ĐỌC CÔNG THỨC ĐOÁN TÊN • ${item.cat.toUpperCase()}`,
+                prompt: 'Công thức đầy đủ bên dưới là của món nào?',
+                question: '',
+                img: null,
+                recipe: item,
+                correctText: item.name,
+                options: shuffle([item.name, ...distractors])
               });
             }
           });
@@ -2906,7 +4542,10 @@
           });
         }
 
-        return shuffle(pool);
+        const shuffled = shuffle(pool);
+        return (questionLimit > 0 && shuffled.length > questionLimit)
+          ? shuffled.slice(0, questionLimit)
+          : shuffled;
       }
 
       function buildFullRecipeDetailHtml(recipe) {
@@ -2915,52 +4554,99 @@
           ? getDrinkMeta(recipe.name, recipe.cat, recipe.method)
           : null;
         const ingListHtml = recipe.ingredients
-          .map((ing, i) => `<li class="flex items-start gap-2"><span class="text-[#F3CB69] font-extrabold">${i + 1}.</span><span>${escHtml(ing)}</span></li>`)
+          .map((ing, i) => `<li class="flex items-start gap-2"><span class="gilded-step-num w-4 h-4 rounded-full text-[9px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${highlightIngredientQty(ing)}</span></li>`)
           .join('');
         return `
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#F3CB69]/20">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F3CB69]">📖 Chi tiết công thức</span>
-            <span class="text-[10.5px] font-bold text-[#F7EFE1]/85">Phương pháp: <b class="text-[#F8D872]">${escHtml(recipe.method)}</b>${meta ? ` • ${escHtml(meta.glass)}` : ''}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#F3CB69]/30">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FCE29A]">❖ Đáp án đầy đủ: ${escHtml(recipe.name)}</span>
+            <span class="quiz-count-pill px-2 py-0.5 rounded-full text-[10px] font-bold">⚡ <b class="text-[#FCE29A]">${escHtml(recipe.method)}</b>${meta ? ` • ${escHtml(meta.glass)}` : ''}</span>
           </div>
-          <ul class="space-y-1 text-[12px] text-[#FFF9E6] leading-relaxed">${ingListHtml}</ul>
-          ${recipe.instructions ? `<p class="text-[11px] text-[#F7EFE1]/80 pt-1"><b class="text-[#F3CB69]">Cách làm:</b> ${escHtml(recipe.instructions)}</p>` : ''}
-          ${recipe.garnish ? `<p class="text-[11px] text-[#F7EFE1]/80"><b class="text-[#F3CB69]">Trang trí:</b> ${escHtml(recipe.garnish)}</p>` : ''}
+          <ul class="space-y-1.5 text-[12px] text-[#FFF9E6] leading-relaxed">${ingListHtml}</ul>
+          ${recipe.instructions ? `<p class="text-[11px] text-[#F7EFE1]/85 pt-1.5 border-t border-[#F3CB69]/20"><b class="text-[#FCE29A]">Cách làm:</b> ${escHtml(recipe.instructions)}</p>` : ''}
+          ${recipe.garnish ? `<p class="text-[11px] text-[#F7EFE1]/85"><b class="text-[#FCE29A]">Trang trí:</b> ${escHtml(recipe.garnish)}</p>` : ''}
         `;
       }
 
+      function highlightIngredientQty(raw) {
+        const s = String(raw || '').trim();
+        const m = s.match(/^((?:\d+(?:[.,\/-]\d+)?\s*(?:ml|g|dash|quả|thìa|miếng|ấn|nhánh|lát|lon|viên))|(?:Top up|Nửa quả|Vài nhánh))\s+(.+)$/i);
+        if (!m) return escHtml(s);
+        return `<span class="quiz-opt-measure">${escHtml(m[1])}</span> ${escHtml(m[2])}`;
+      }
+
+      function formatRecipeOptionHtml(optText, idx) {
+        const letter = String.fromCharCode(65 + idx);
+        const parts = optText.split(' • ').filter(Boolean);
+        const bodyHtml = parts.map(highlightIngredientQty).join('<span class="quiz-opt-sep">✦</span>');
+        return `
+          <div class="flex items-start gap-2.5 relative z-10 pr-2">
+            <span class="gilded-step-num w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${letter}</span>
+            <div class="text-[12.5px] leading-relaxed text-[#FFF9E6] flex-1">${bodyHtml}</div>
+          </div>
+        `;
+      }
+
+      function hideAllQuizViews() {
+        ['quiz-play-view', 'quiz-mix-view', 'quiz-dose-view', 'quiz-flashcard-view', 'quiz-mastery-view', 'quiz-summary-view'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+      }
+
       function updateHud() {
+        let cur = answeredCount;
+        let tot = totalQuestions;
         if (studyMode === 'flashcard') {
+          cur = flashcardLearned;
+          tot = flashcardTotal;
           document.getElementById('quiz-progress').textContent = `${flashcardLearned}/${flashcardTotal}`;
           document.getElementById('quiz-correct').textContent = String(flashcardLearned);
           document.getElementById('quiz-wrong').textContent = String(Math.max(0, flashcardDeck.length));
           document.getElementById('quiz-streak').textContent = String(streak);
-          return;
+        } else {
+          document.getElementById('quiz-progress').textContent = `${answeredCount}/${totalQuestions}`;
+          document.getElementById('quiz-correct').textContent = String(correctCount);
+          document.getElementById('quiz-wrong').textContent = String(wrongCount);
+          document.getElementById('quiz-streak').textContent = String(streak);
         }
-        document.getElementById('quiz-progress').textContent = `${answeredCount}/${totalQuestions}`;
-        document.getElementById('quiz-correct').textContent = String(correctCount);
-        document.getElementById('quiz-wrong').textContent = String(wrongCount);
-        document.getElementById('quiz-streak').textContent = String(streak);
+        const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : 0;
+        const bar = document.getElementById('quiz-progress-bar');
+        if (bar) bar.style.width = `${pct}%`;
       }
 
-      function updateFilterButtonsUI() {
-        document.querySelectorAll('.quiz-filter-btn').forEach(btn => {
-          const isActive = btn.dataset.quizFilter === activeFilter;
-          btn.className = isActive
-            ? 'quiz-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition active:scale-95 bg-[#F3CB69] text-[#2D070B] border-[#F3CB69]'
-            : 'quiz-filter-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition active:scale-95 bg-white/5 text-[#F7EFE1]/80 border-[#F3CB69]/30';
+      function updateControlsUI() {
+        const isMastery = studyMode === 'mastery';
+        document.getElementById('quiz-hud-strip').classList.toggle('hidden', isMastery);
+        document.getElementById('quiz-filter-bar').classList.toggle('hidden', studyMode !== 'quiz');
+        document.getElementById('quiz-cat-bar').classList.toggle('hidden', studyMode === 'quiz' || isMastery);
+
+        document.querySelectorAll('.quiz-mode-tab').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.studyMode === studyMode);
         });
-        const modeBtn = document.getElementById('quiz-mode-toggle');
-        if (modeBtn) {
-          modeBtn.textContent = studyMode === 'flashcard' ? '📝 Trắc nghiệm' : '🗂️ Flashcard';
-          modeBtn.className = studyMode === 'flashcard'
-            ? 'shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border border-[#F3CB69] bg-[#F3CB69] text-[#2D070B] active:scale-95 transition'
-            : 'shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border border-[#F3CB69]/50 bg-[#5A0E17] text-[#F3CB69] active:scale-95 transition';
+
+        document.querySelectorAll('.quiz-filter-btn').forEach(btn => {
+          const active = btn.dataset.quizFilter === activeFilter;
+          btn.className = `quiz-filter-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95 ${active ? 'quiz-pill-active' : 'quiz-pill-idle'}`;
+        });
+
+        document.querySelectorAll('.quiz-cat-btn').forEach(btn => {
+          const active = btn.dataset.drinkCat === drinkCatFilter;
+          btn.className = `quiz-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95 ${active ? 'quiz-pill-active' : 'quiz-pill-idle'}`;
+        });
+
+        const speedBtn = document.getElementById('quiz-speed-btn');
+        if (speedBtn) {
+          speedBtn.classList.toggle('is-on', speedMode);
         }
+        const soundBtn = document.getElementById('quiz-sound-btn');
+        if (soundBtn) soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
       }
 
+      // ===== 1. TRẮC NGHIỆM =====
       function startQuizSession(customPool = null) {
+        stopQuestionTimer();
         studyMode = 'quiz';
-        updateFilterButtonsUI();
+        updateControlsUI();
         quizPool = customPool ? shuffle(customPool) : buildAllQuestions(activeFilter);
         wrongQuestions = [];
         totalQuestions = quizPool.length;
@@ -2968,11 +4654,12 @@
         correctCount = 0;
         wrongCount = 0;
         streak = 0;
+        maxStreak = 0;
+        sessionStartTs = Date.now();
         locked = false;
 
-        document.getElementById('quiz-flashcard-view').classList.add('hidden');
+        hideAllQuizViews();
         document.getElementById('quiz-play-view').classList.remove('hidden');
-        document.getElementById('quiz-summary-view').classList.add('hidden');
         document.getElementById('quiz-finish-btn').classList.remove('hidden');
         document.getElementById('quiz-game-modal').classList.remove('hidden');
 
@@ -2980,16 +4667,427 @@
         nextQuizQuestion();
       }
 
+      // ===== 2. MIX LAB (GHÉP CÔNG THỨC) =====
+      function startMixSession(customRecipes = null) {
+        stopQuestionTimer();
+        document.getElementById('quiz-timer-wrap').classList.add('hidden');
+        studyMode = 'mix';
+        updateControlsUI();
+        const items = customRecipes || extractRecipeItems(drinkCatFilter).filter(r => r.ingredients.length >= 2);
+        mixPool = shuffle(items);
+        wrongQuestions = [];
+        totalQuestions = mixPool.length;
+        answeredCount = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        streak = 0;
+        maxStreak = 0;
+        sessionStartTs = Date.now();
+
+        hideAllQuizViews();
+        document.getElementById('quiz-mix-view').classList.remove('hidden');
+        document.getElementById('quiz-finish-btn').classList.remove('hidden');
+        document.getElementById('quiz-game-modal').classList.remove('hidden');
+
+        updateHud();
+        nextMixQuestion();
+      }
+
+      window.nextMixQuestion = function () {
+        if (mixPool.length === 0) {
+          finishQuizGame();
+          return;
+        }
+        mixLocked = false;
+        mixSelected = new Set();
+        currentMixRecipe = mixPool.pop();
+
+        document.getElementById('mix-cat').textContent = `GHÉP CÔNG THỨC • ${currentMixRecipe.cat.toUpperCase()}`;
+        document.getElementById('mix-title').textContent = currentMixRecipe.name;
+        document.getElementById('mix-subtitle').textContent = `Chọn đúng ${currentMixRecipe.ingredients.length} nguyên liệu & định lượng chuẩn của món:`;
+        document.getElementById('mix-hint-box').classList.add('hidden');
+        document.getElementById('mix-hint-box').innerHTML = '';
+        document.getElementById('mix-feedback').classList.add('hidden');
+        document.getElementById('mix-full-recipe-box').classList.add('hidden');
+        document.getElementById('mix-full-recipe-box').innerHTML = '';
+        document.getElementById('mix-next-btn').classList.add('hidden');
+        document.getElementById('mix-actions').classList.remove('hidden');
+
+        const allRecipes = extractRecipeItems('All');
+        const realSet = new Set(currentMixRecipe.ingredients);
+        const distractorPool = [];
+        allRecipes.forEach(r => {
+          if (r.name === currentMixRecipe.name) return;
+          r.ingredients.forEach(ing => {
+            if (!realSet.has(ing) && !distractorPool.includes(ing)) {
+              distractorPool.push(ing);
+            }
+          });
+        });
+        const distractorCount = Math.min(5, Math.max(3, 8 - currentMixRecipe.ingredients.length));
+        const chips = shuffle([...currentMixRecipe.ingredients, ...shuffle(distractorPool).slice(0, distractorCount)]);
+
+        const grid = document.getElementById('mix-chips-grid');
+        grid.innerHTML = '';
+        chips.forEach(ingText => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.ing = ingText;
+          btn.className = 'mix-chip w-full text-left px-3.5 py-2.5 rounded-xl text-[12.5px] font-semibold flex items-center justify-between gap-2.5 active:scale-[0.99]';
+          btn.innerHTML = `<span class="mix-ing-label relative z-10 flex-1 leading-snug">${highlightIngredientQty(ingText)}</span><span class="mix-check-ring mix-check-mark relative z-10">○</span>`;
+          btn.onclick = () => {
+            if (mixLocked) return;
+            if (mixSelected.has(ingText)) {
+              mixSelected.delete(ingText);
+              btn.classList.remove('selected');
+              btn.querySelector('.mix-check-mark').textContent = '○';
+            } else {
+              mixSelected.add(ingText);
+              btn.classList.add('selected');
+              btn.querySelector('.mix-check-mark').textContent = '✓';
+            }
+            document.getElementById('mix-count-badge').textContent = `${mixSelected.size}/${currentMixRecipe.ingredients.length}`;
+            document.getElementById('mix-feedback').classList.add('hidden');
+          };
+          grid.appendChild(btn);
+        });
+        document.getElementById('mix-count-badge').textContent = `0/${currentMixRecipe.ingredients.length}`;
+      };
+
+      window.clearMixSelection = function () {
+        if (mixLocked || !currentMixRecipe) return;
+        mixSelected.clear();
+        document.querySelectorAll('#mix-chips-grid .mix-chip').forEach(btn => {
+          btn.classList.remove('selected');
+          btn.querySelector('.mix-check-mark').textContent = '○';
+        });
+        document.getElementById('mix-count-badge').textContent = `0/${currentMixRecipe.ingredients.length}`;
+      };
+
+      window.showMixHint = function () {
+        if (!currentMixRecipe) return;
+        const box = document.getElementById('mix-hint-box');
+        box.innerHTML = `💡 <b>Gợi ý:</b> Phương pháp <b>${escHtml(currentMixRecipe.method)}</b> • Có <b>${currentMixRecipe.ingredients.length}</b> nguyên liệu • Bắt đầu với <b>${escHtml(currentMixRecipe.ingredients[0])}</b>`;
+        box.classList.remove('hidden');
+      };
+
+      window.checkMixAnswer = function () {
+        if (mixLocked || !currentMixRecipe) return;
+        if (mixSelected.size === 0) {
+          const fb = document.getElementById('mix-feedback');
+          fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold text-center border bg-amber-600/20 border-amber-400/50 text-amber-200';
+          fb.textContent = '⚠️ Hãy chạm chọn ít nhất 1 nguyên liệu trước khi kiểm tra nhé!';
+          fb.classList.remove('hidden');
+          return;
+        }
+        mixLocked = true;
+        answeredCount += 1;
+
+        const realSet = new Set(currentMixRecipe.ingredients);
+        let rightPicked = 0;
+        let wrongPicked = 0;
+
+        document.querySelectorAll('#mix-chips-grid .mix-chip').forEach(btn => {
+          const ing = btn.dataset.ing;
+          const isReal = realSet.has(ing);
+          const isPicked = mixSelected.has(ing);
+          const mark = btn.querySelector('.mix-check-mark');
+          btn.disabled = true;
+          if (isReal && isPicked) {
+            rightPicked++;
+            btn.classList.add('res-correct');
+            mark.textContent = '✓';
+          } else if (!isReal && isPicked) {
+            wrongPicked++;
+            btn.classList.add('res-wrong');
+            mark.textContent = '✕';
+          } else if (isReal && !isPicked) {
+            btn.classList.add('res-missed');
+            mark.textContent = '!';
+            const lbl = btn.querySelector('.mix-ing-label');
+            if (lbl) lbl.innerHTML += ' <span class="text-amber-300 text-[10.5px] font-extrabold">(Thiếu)</span>';
+          }
+        });
+
+        const isPerfect = rightPicked === currentMixRecipe.ingredients.length && wrongPicked === 0;
+        recordDrinkMastery(currentMixRecipe.name, isPerfect);
+        playQuizTone(isPerfect ? 'correct' : 'wrong');
+
+        const fb = document.getElementById('mix-feedback');
+        if (isPerfect) {
+          correctCount += 1;
+          streak += 1;
+          if (streak > maxStreak) maxStreak = streak;
+          fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold text-center border bg-emerald-600/20 border-emerald-400/50 text-emerald-200';
+          fb.textContent = streak >= 3 ? `✅ Chuẩn 100%! Chuỗi ${streak} món liên tiếp 🔥` : '✅ Pha chuẩn 100% không thiếu 1 giọt!';
+        } else {
+          wrongCount += 1;
+          streak = 0;
+          wrongQuestions.push({
+            type: 'mix',
+            question: currentMixRecipe.name,
+            correctText: currentMixRecipe.fullIng,
+            recipe: currentMixRecipe
+          });
+          fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold text-center border bg-red-600/20 border-red-400/50 text-red-200';
+          fb.textContent = `❌ Đúng ${rightPicked}/${currentMixRecipe.ingredients.length}${wrongPicked > 0 ? ` • Chọn nhầm ${wrongPicked}` : ''}. Xem lại đáp án đầy đủ bên dưới nhé!`;
+        }
+        fb.classList.remove('hidden');
+
+        const fullBox = document.getElementById('mix-full-recipe-box');
+        fullBox.innerHTML = buildFullRecipeDetailHtml(currentMixRecipe);
+        fullBox.classList.remove('hidden');
+
+        document.getElementById('mix-actions').classList.add('hidden');
+        const nextBtn = document.getElementById('mix-next-btn');
+        nextBtn.textContent = mixPool.length > 0 ? 'Món tiếp theo →' : 'Xem kết quả tổng kết →';
+        nextBtn.classList.remove('hidden');
+        updateHud();
+      };
+
+      // ===== 3. CHẾ ĐỘ ĐIỀN ĐỊNH LƯỢNG (ML / DASH) =====
+      const DOSE_REGEX = /^(\d+(?:[.,\/-]\d+)?\s*(?:ml|g|dash|quả|thìa|miếng|ấn|nhánh|lát|lon|viên))\s+(.+)$/i;
+
+      function generateDoseOptions(correctAmount) {
+        const lower = correctAmount.toLowerCase();
+        const opts = new Set([correctAmount]);
+        if (lower.includes('ml')) {
+          const commonMl = ['5ml', '10ml', '15ml', '20ml', '25ml', '30ml', '40ml', '45ml', '50ml', '60ml', '80ml', '100ml', '50-60ml', '15-20ml'];
+          shuffle(commonMl).forEach(v => { if (opts.size < 6) opts.add(v); });
+        } else if (lower.includes('dash')) {
+          ['1 dash', '2 dash', '3 dash', '4 dash', '5ml', '10ml'].forEach(v => { if (opts.size < 6) opts.add(v); });
+        } else if (lower.includes('quả')) {
+          ['1/2 quả', '1 quả', '2 quả', '1/4 quả', '3 lát', '15ml'].forEach(v => { if (opts.size < 6) opts.add(v); });
+        } else {
+          ['1 thìa', '2 thìa', '1 lát', '2 lát', '1 nhánh', '15ml', '30ml'].forEach(v => { if (opts.size < 6) opts.add(v); });
+        }
+        return shuffle(Array.from(opts));
+      }
+
+      function startDoseSession(customRecipes = null) {
+        stopQuestionTimer();
+        document.getElementById('quiz-timer-wrap').classList.add('hidden');
+        studyMode = 'dose';
+        updateControlsUI();
+        const items = (customRecipes || extractRecipeItems(drinkCatFilter)).filter(r =>
+          r.ingredients.some(ing => DOSE_REGEX.test(ing.trim()))
+        );
+        dosePool = shuffle(items);
+        wrongQuestions = [];
+        totalQuestions = dosePool.length;
+        answeredCount = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        streak = 0;
+        maxStreak = 0;
+        sessionStartTs = Date.now();
+
+        hideAllQuizViews();
+        document.getElementById('quiz-dose-view').classList.remove('hidden');
+        document.getElementById('quiz-finish-btn').classList.remove('hidden');
+        document.getElementById('quiz-game-modal').classList.remove('hidden');
+
+        updateHud();
+        nextDoseQuestion();
+      }
+
+      function renderDoseUI() {
+        const linesBox = document.getElementById('dose-lines');
+        linesBox.innerHTML = '';
+        let totalBlanks = 0;
+        let filledBlanks = 0;
+
+        doseItems.forEach((it, idx) => {
+          const row = document.createElement('div');
+          row.className = 'dose-line-card flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[12.5px]';
+          if (it.isBlank) {
+            totalBlanks++;
+            if (it.userVal) filledBlanks++;
+            const isActive = !doseLocked && idx === activeDoseBlankIdx;
+            let slotCls = 'dose-slot shrink-0';
+            if (doseLocked) {
+              slotCls += it.userVal === it.amount ? ' ok' : ' bad';
+            } else if (isActive) {
+              slotCls += ' active';
+            } else if (it.userVal) {
+              slotCls += ' filled';
+            }
+            const slotBtn = document.createElement('button');
+            slotBtn.type = 'button';
+            slotBtn.className = slotCls;
+            slotBtn.textContent = it.userVal || '___';
+            slotBtn.onclick = () => {
+              if (doseLocked) return;
+              activeDoseBlankIdx = idx;
+              renderDoseUI();
+            };
+            row.appendChild(slotBtn);
+
+            const txt = document.createElement('span');
+            txt.className = 'text-[#FFF9E6] font-semibold flex-1 leading-snug';
+            txt.innerHTML = escHtml(it.label) + (doseLocked && it.userVal !== it.amount
+              ? ` <span class="text-emerald-300 font-extrabold text-[11px]">(Đúng: ${escHtml(it.amount)})</span>`
+              : '');
+            row.appendChild(txt);
+          } else {
+            row.innerHTML = `<span class="text-[#FCE29A] font-bold text-[10px] shrink-0">✦</span><span class="text-[#F7EFE1]/90 leading-snug relative z-10">${highlightIngredientQty(it.raw)}</span>`;
+          }
+          linesBox.appendChild(row);
+        });
+
+        document.getElementById('dose-count-badge').textContent = `${filledBlanks}/${totalBlanks}`;
+
+        const pickerWrap = document.getElementById('dose-picker-wrap');
+        const pickerLabel = document.getElementById('dose-picker-label');
+        const pickerGrid = document.getElementById('dose-picker-grid');
+        if (doseLocked || activeDoseBlankIdx < 0 || !doseItems[activeDoseBlankIdx]) {
+          pickerWrap.classList.add('hidden');
+          return;
+        }
+        pickerWrap.classList.remove('hidden');
+        const curBlank = doseItems[activeDoseBlankIdx];
+        pickerLabel.innerHTML = `❖ Chọn định lượng cho: <span class="text-[#FFF9E6]">${escHtml(curBlank.label)}</span>`;
+        pickerGrid.innerHTML = '';
+        curBlank.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dose-pick-btn py-2 px-2 rounded-xl text-xs font-extrabold active:scale-95';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            if (doseLocked) return;
+            curBlank.userVal = opt;
+            // Tự động chuyển sang ô trống tiếp theo
+            const nextEmpty = doseItems.findIndex((x, i) => x.isBlank && !x.userVal && i > activeDoseBlankIdx);
+            const firstEmpty = doseItems.findIndex(x => x.isBlank && !x.userVal);
+            if (nextEmpty >= 0) activeDoseBlankIdx = nextEmpty;
+            else if (firstEmpty >= 0) activeDoseBlankIdx = firstEmpty;
+            document.getElementById('dose-feedback').classList.add('hidden');
+            renderDoseUI();
+          };
+          pickerGrid.appendChild(btn);
+        });
+      }
+
+      window.nextDoseQuestion = function () {
+        if (dosePool.length === 0) {
+          finishQuizGame();
+          return;
+        }
+        doseLocked = false;
+        currentDoseRecipe = dosePool.pop();
+
+        document.getElementById('dose-cat').textContent = `ĐIỀN ĐỊNH LƯỢNG • ${currentDoseRecipe.cat.toUpperCase()}`;
+        document.getElementById('dose-title').textContent = currentDoseRecipe.name;
+        document.getElementById('dose-hint-box').classList.add('hidden');
+        document.getElementById('dose-hint-box').innerHTML = '';
+        document.getElementById('dose-feedback').classList.add('hidden');
+        document.getElementById('dose-full-recipe-box').classList.add('hidden');
+        document.getElementById('dose-full-recipe-box').innerHTML = '';
+        document.getElementById('dose-next-btn').classList.add('hidden');
+        document.getElementById('dose-actions').classList.remove('hidden');
+
+        const parsed = currentDoseRecipe.ingredients.map((raw, idx) => {
+          const m = raw.trim().match(DOSE_REGEX);
+          return m
+            ? { idx, raw, amount: m[1].trim(), label: m[2].trim(), canBlank: true }
+            : { idx, raw, amount: '', label: raw, canBlank: false };
+        });
+        const blankable = shuffle(parsed.filter(x => x.canBlank)).slice(0, 3).map(x => x.idx);
+        const blankSet = new Set(blankable);
+
+        doseItems = parsed.map(x => ({
+          ...x,
+          isBlank: blankSet.has(x.idx),
+          userVal: '',
+          options: blankSet.has(x.idx) ? generateDoseOptions(x.amount) : []
+        }));
+        activeDoseBlankIdx = doseItems.findIndex(x => x.isBlank);
+        renderDoseUI();
+      };
+
+      window.clearDoseSelection = function () {
+        if (doseLocked) return;
+        doseItems.forEach(x => { if (x.isBlank) x.userVal = ''; });
+        activeDoseBlankIdx = doseItems.findIndex(x => x.isBlank);
+        renderDoseUI();
+      };
+
+      window.showDoseHint = function () {
+        if (!currentDoseRecipe) return;
+        const blank = doseItems[activeDoseBlankIdx] || doseItems.find(x => x.isBlank && !x.userVal);
+        const box = document.getElementById('dose-hint-box');
+        if (blank) {
+          box.innerHTML = `💡 <b>Gợi ý:</b> Định lượng của <b>${escHtml(blank.label)}</b> là <b>${escHtml(blank.amount)}</b> • Phương pháp: <b>${escHtml(currentDoseRecipe.method)}</b>`;
+          box.classList.remove('hidden');
+        }
+      };
+
+      window.checkDoseAnswer = function () {
+        if (doseLocked || !currentDoseRecipe) return;
+        const blanks = doseItems.filter(x => x.isBlank);
+        if (blanks.length === 0) return;
+        if (blanks.every(x => !x.userVal)) {
+          const fb = document.getElementById('dose-feedback');
+          fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold text-center border bg-amber-600/20 border-amber-400/50 text-amber-200';
+          fb.textContent = '⚠️ Hãy chạm vào ô trống và chọn định lượng trước khi chấm nhé!';
+          fb.classList.remove('hidden');
+          return;
+        }
+        doseLocked = true;
+        answeredCount += 1;
+
+        const rightCount = blanks.filter(x => x.userVal === x.amount).length;
+        const isPerfect = rightCount === blanks.length;
+        recordDrinkMastery(currentDoseRecipe.name, isPerfect);
+        playQuizTone(isPerfect ? 'correct' : 'wrong');
+
+        const fb = document.getElementById('dose-feedback');
+        if (isPerfect) {
+          correctCount += 1;
+          streak += 1;
+          if (streak > maxStreak) maxStreak = streak;
+          fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold text-center border bg-emerald-600/20 border-emerald-400/50 text-emerald-200';
+          fb.textContent = streak >= 3 ? `✅ Chính xác từng ml! Chuỗi ${streak} món 🔥` : '✅ Chuẩn định lượng 100%!';
+        } else {
+          wrongCount += 1;
+          streak = 0;
+          wrongQuestions.push({
+            type: 'dose',
+            question: currentDoseRecipe.name,
+            correctText: currentDoseRecipe.fullIng,
+            recipe: currentDoseRecipe
+          });
+          fb.className = 'mt-3 p-3 rounded-xl text-xs font-bold text-center border bg-red-600/20 border-red-400/50 text-red-200';
+          fb.textContent = `❌ Đúng ${rightCount}/${blanks.length} định lượng. Xem đáp án đầy đủ bên dưới nhé!`;
+        }
+        fb.classList.remove('hidden');
+
+        const fullBox = document.getElementById('dose-full-recipe-box');
+        fullBox.innerHTML = buildFullRecipeDetailHtml(currentDoseRecipe);
+        fullBox.classList.remove('hidden');
+
+        document.getElementById('dose-actions').classList.add('hidden');
+        const nextBtn = document.getElementById('dose-next-btn');
+        nextBtn.textContent = dosePool.length > 0 ? 'Món tiếp theo →' : 'Xem kết quả tổng kết →';
+        nextBtn.classList.remove('hidden');
+        renderDoseUI();
+        updateHud();
+      };
+
+      // ===== 4. FLASHCARD =====
       function startFlashcardSession() {
+        stopQuestionTimer();
+        document.getElementById('quiz-timer-wrap').classList.add('hidden');
         studyMode = 'flashcard';
-        updateFilterButtonsUI();
-        flashcardDeck = shuffle(extractRecipeItems());
+        updateControlsUI();
+        flashcardDeck = shuffle(extractRecipeItems(drinkCatFilter));
         flashcardTotal = flashcardDeck.length;
         flashcardLearned = 0;
         streak = 0;
+        maxStreak = 0;
+        sessionStartTs = Date.now();
 
-        document.getElementById('quiz-play-view').classList.add('hidden');
-        document.getElementById('quiz-summary-view').classList.add('hidden');
+        hideAllQuizViews();
         document.getElementById('quiz-flashcard-view').classList.remove('hidden');
         document.getElementById('quiz-finish-btn').classList.add('hidden');
         document.getElementById('quiz-game-modal').classList.remove('hidden');
@@ -3000,21 +5098,31 @@
 
       function showNextFlashcard() {
         if (flashcardDeck.length === 0) {
-          document.getElementById('quiz-flashcard-view').classList.add('hidden');
+          playQuizTone('fanfare');
+          hideAllQuizViews();
           document.getElementById('quiz-sum-emoji').textContent = '🎓';
           document.getElementById('quiz-sum-rank').textContent = 'Hoàn thành toàn bộ thẻ học công thức!';
           document.getElementById('quiz-sum-correct').textContent = String(flashcardLearned);
           document.getElementById('quiz-sum-wrong').textContent = '0';
           document.getElementById('quiz-sum-percent').textContent = '100%';
+          document.getElementById('quiz-sum-meta').innerHTML = `<span>⏱️ ${formatDuration(Date.now() - sessionStartTs)}</span> • <span>🔥 Chuỗi dài nhất: ${maxStreak}</span>`;
           document.getElementById('quiz-sum-detail').textContent = `Bạn đã ôn thuộc ${flashcardLearned}/${flashcardTotal} công thức pha chế.`;
+          document.getElementById('quiz-wrong-review-wrap').classList.add('hidden');
           document.getElementById('quiz-retry-wrong-btn').classList.add('hidden');
           document.getElementById('quiz-summary-view').classList.remove('hidden');
           return;
         }
         currentCard = flashcardDeck[0];
+        const status = getDrinkMasteryStatus(currentCard.name);
         document.getElementById('fc-cat').textContent = currentCard.cat.toUpperCase();
+        const tagEl = document.getElementById('fc-mastery-tag');
+        if (tagEl) {
+          tagEl.textContent = status.label;
+          tagEl.className = `inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full ${status.cls}`;
+        }
         document.getElementById('fc-progress').textContent = `Còn ${flashcardDeck.length} thẻ`;
         document.getElementById('fc-title').textContent = currentCard.name;
+        document.getElementById('fc-img-wrap').classList.add('hidden');
         document.getElementById('fc-reveal-btn').classList.remove('hidden');
         document.getElementById('fc-answer-box').classList.add('hidden');
         document.getElementById('fc-answer-box').innerHTML = '';
@@ -3024,6 +5132,12 @@
       window.revealFlashcard = function () {
         if (!currentCard) return;
         document.getElementById('fc-reveal-btn').classList.add('hidden');
+        const imgEl = document.getElementById('fc-img');
+        if (imgEl && currentCard.img) {
+          imgEl.onerror = function () { this.onerror = null; this.src = 'bird.jpg'; };
+          imgEl.src = currentCard.img;
+          document.getElementById('fc-img-wrap').classList.remove('hidden');
+        }
         const box = document.getElementById('fc-answer-box');
         box.innerHTML = buildFullRecipeDetailHtml(currentCard);
         box.classList.remove('hidden');
@@ -3033,9 +5147,12 @@
       window.rateFlashcard = function (known) {
         if (!currentCard) return;
         const card = flashcardDeck.shift();
+        recordDrinkMastery(card.name, known);
+        playQuizTone(known ? 'correct' : 'wrong');
         if (known) {
           flashcardLearned += 1;
           streak += 1;
+          if (streak > maxStreak) maxStreak = streak;
         } else {
           streak = 0;
           flashcardDeck.push(card);
@@ -3044,33 +5161,239 @@
         showNextFlashcard();
       };
 
+      // ===== 5. BẢNG TIẾN ĐỘ THÀNH THẠO (MASTERY DASHBOARD) =====
+      function renderMasteryDashboard() {
+        const all = extractRecipeItems('All');
+        const map = loadMasteryMap();
+        let mastered = 0;
+        const catTotals = {};
+        const catDone = {};
+
+        all.forEach(r => {
+          const c = r.cat || 'Khác';
+          catTotals[c] = (catTotals[c] || 0) + 1;
+          if ((map[r.name]?.level || 0) >= 2) {
+            mastered++;
+            catDone[c] = (catDone[c] || 0) + 1;
+          }
+        });
+
+        const pct = all.length > 0 ? Math.round((mastered / all.length) * 100) : 0;
+        let rankEmoji = '🌱', rankTitle = 'Tập sự quầy Bar';
+        if (pct >= 90) { rankEmoji = '👑'; rankTitle = 'Bậc thầy The Train 1881'; }
+        else if (pct >= 70) { rankEmoji = '🏆'; rankTitle = 'Senior Bartender'; }
+        else if (pct >= 45) { rankEmoji = '🍸'; rankTitle = 'Bartender chính thức'; }
+        else if (pct >= 20) { rankEmoji = '🔥'; rankTitle = 'Phụ Bar triển vọng'; }
+
+        document.getElementById('mastery-rank-emoji').textContent = rankEmoji;
+        document.getElementById('mastery-rank-title').textContent = rankTitle;
+        document.getElementById('mastery-overall-text').textContent = `${mastered}/${all.length} món (${pct}%)`;
+        document.getElementById('mastery-overall-bar').style.width = `${pct}%`;
+
+        const catBars = document.getElementById('mastery-cat-bars');
+        catBars.innerHTML = Object.keys(catTotals).map(c => {
+          const d = catDone[c] || 0;
+          const t = catTotals[c];
+          const cp = Math.round((d / t) * 100);
+          return `
+            <div class="mastery-item-card p-2.5 rounded-xl">
+              <div class="flex items-center justify-between text-[10px] font-bold mb-1.5 relative z-10">
+                <span class="text-[#FFF6DD] truncate">${escHtml(c)}</span>
+                <span class="text-[#FCE29A] font-extrabold">${d}/${t}</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-black/50 border border-[#F3CB69]/20 overflow-hidden relative z-10">
+                <div class="h-full bg-gradient-to-r from-[#C8942E] via-[#F3CB69] to-[#FFF2BE]" style="width:${cp}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.mastery-fbtn').forEach(btn => {
+          const active = btn.dataset.mfilter === masteryListFilter;
+          btn.className = `mastery-fbtn shrink-0 px-2.5 py-1 rounded-full text-[10px] transition active:scale-95 ${active ? 'quiz-pill-active' : 'quiz-pill-idle'}`;
+        });
+
+        const filtered = all.filter(r => {
+          const st = getDrinkMasteryStatus(r.name, map);
+          if (masteryListFilter === 'weak') return st.key === 'weak';
+          if (masteryListFilter === 'unlearned') return st.key !== 'mastered';
+          if (masteryListFilter === 'mastered') return st.key === 'mastered';
+          return true;
+        });
+
+        const listBox = document.getElementById('mastery-list');
+        if (filtered.length === 0) {
+          listBox.innerHTML = `<div class="mastery-item-card p-4 text-center text-xs text-[#F7EFE1]/75 rounded-xl">Không có món nào trong mục này!</div>`;
+        } else {
+          listBox.innerHTML = filtered.map(r => {
+            const st = getDrinkMasteryStatus(r.name, map);
+            const fullIngHtml = r.ingredients.map(highlightIngredientQty).join('<span class="quiz-opt-sep">✦</span>');
+            return `
+              <div class="mastery-item-card p-3 rounded-xl space-y-1.5">
+                <div class="flex items-center justify-between gap-2 relative z-10">
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-[#FFF9E6] truncate">${escHtml(r.name)}</div>
+                    <div class="text-[10px] text-[#F3CB69]/85">${escHtml(r.cat)} • ⚡ ${escHtml(r.method)}</div>
+                  </div>
+                  <span class="shrink-0 text-[9.5px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.label}</span>
+                </div>
+                <div class="text-[11.5px] text-[#F7EFE1]/90 leading-relaxed relative z-10">${fullIngHtml}</div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const unlearnedCount = all.length - mastered;
+        const drillBtn = document.getElementById('mastery-drill-btn');
+        if (drillBtn) {
+          drillBtn.textContent = unlearnedCount > 0
+            ? `🎯 Luyện ngay ${unlearnedCount} món chưa thuộc / hay sai`
+            : '👑 Bạn đã thuộc hết menu! Ôn luyện tổng hợp';
+        }
+      }
+
+      window.openMasteryDashboard = function () {
+        stopQuestionTimer();
+        studyMode = 'mastery';
+        updateControlsUI();
+        hideAllQuizViews();
+        document.getElementById('quiz-finish-btn').classList.add('hidden');
+        document.getElementById('quiz-mastery-view').classList.remove('hidden');
+        document.getElementById('quiz-game-modal').classList.remove('hidden');
+        renderMasteryDashboard();
+      };
+
+      window.setMasteryListFilter = function (f) {
+        masteryListFilter = f;
+        renderMasteryDashboard();
+      };
+
+      window.startWeakDrinksDrill = function () {
+        activeFilter = 'weak';
+        startQuizSession();
+      };
+
+      window.resetMasteryData = function () {
+        if (!confirm('Bạn có chắc muốn đặt lại toàn bộ tiến độ học công thức?')) return;
+        saveMasteryMap({});
+        refreshMasteryBadges();
+        renderMasteryDashboard();
+      };
+
+      window.toggleQuizSound = function () {
+        soundEnabled = !soundEnabled;
+        updateControlsUI();
+        if (soundEnabled) playQuizTone('correct');
+      };
+
+      // ===== CHUYỂN CHẾ ĐỘ & BỘ LỌC =====
+      window.setQuizStudyMode = function (mode) {
+        if (mode === 'mix') startMixSession();
+        else if (mode === 'dose') startDoseSession();
+        else if (mode === 'flashcard') startFlashcardSession();
+        else startQuizSession();
+      };
+
       window.setQuizFilter = function (filterType) {
         activeFilter = filterType;
         startQuizSession();
       };
 
-      window.toggleQuizStudyMode = function () {
-        if (studyMode === 'quiz') {
-          startFlashcardSession();
-        } else {
-          startQuizSession();
+      window.setQuizDrinkCat = function (cat) {
+        drinkCatFilter = cat;
+        if (studyMode === 'mix') startMixSession();
+        else if (studyMode === 'dose') startDoseSession();
+        else startFlashcardSession();
+      };
+
+      window.setQuizLimit = function (val) {
+        questionLimit = parseInt(val, 10) || 0;
+        startQuizSession();
+      };
+
+      window.toggleQuizSpeedMode = function () {
+        speedMode = !speedMode;
+        updateControlsUI();
+        if (studyMode === 'quiz' && !locked && currentQ) {
+          startQuestionTimer(() => handleQuizTimeout());
+        } else if (!speedMode) {
+          stopQuestionTimer();
+          document.getElementById('quiz-timer-wrap').classList.add('hidden');
         }
+      };
+
+      window.showQuizHint = function () {
+        if (!currentQ || !currentQ.recipe) return;
+        const r = currentQ.recipe;
+        const box = document.getElementById('quiz-hint-box');
+        if (currentQ.type === 'reverse') {
+          box.innerHTML = `💡 <b>Gợi ý:</b> Thuộc nhóm <b>${escHtml(r.cat)}</b> • Phương pháp <b>${escHtml(r.method)}</b>${r.garnish ? ` • Trang trí: ${escHtml(r.garnish)}` : ''}`;
+        } else {
+          box.innerHTML = `💡 <b>Gợi ý:</b> Phương pháp <b>${escHtml(r.method)}</b> • Gồm <b>${r.ingredients.length}</b> nguyên liệu • Bắt đầu bằng <b>${escHtml(r.ingredients[0])}</b>`;
+        }
+        box.classList.remove('hidden');
       };
 
       window.retryWrongQuizQuestions = function () {
         if (wrongQuestions.length === 0) return;
-        startQuizSession(wrongQuestions);
+        if (studyMode === 'mix') {
+          const missedRecipes = wrongQuestions.map(w => w.recipe).filter(Boolean);
+          if (missedRecipes.length > 0) startMixSession(missedRecipes);
+        } else if (studyMode === 'dose') {
+          const missedRecipes = wrongQuestions.map(w => w.recipe).filter(Boolean);
+          if (missedRecipes.length > 0) startDoseSession(missedRecipes);
+        } else {
+          startQuizSession(wrongQuestions);
+        }
       };
 
       window.openQuizGame = function () {
-        startQuizSession();
+        refreshMasteryBadges();
+        if (studyMode === 'mix') startMixSession();
+        else if (studyMode === 'dose') startDoseSession();
+        else if (studyMode === 'flashcard') startFlashcardSession();
+        else startQuizSession();
       };
 
       window.closeQuizGame = function () {
+        stopQuestionTimer();
         document.getElementById('quiz-game-modal').classList.add('hidden');
       };
 
+      function handleQuizTimeout() {
+        if (locked || !currentQ) return;
+        locked = true;
+        answeredCount += 1;
+        wrongCount += 1;
+        streak = 0;
+        if (currentQ.recipe) recordDrinkMastery(currentQ.recipe.name, false);
+        playQuizTone('wrong');
+        wrongQuestions.push({ ...currentQ, options: shuffle(currentQ.options) });
+
+        document.querySelectorAll('.quiz-opt').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.answer === currentQ.correctText) {
+            b.classList.add('opt-correct');
+          }
+        });
+        const feedback = document.getElementById('quiz-feedback');
+        feedback.className = 'mt-3.5 p-3 rounded-xl text-xs font-bold text-center border bg-amber-600/20 border-amber-400/50 text-amber-200';
+        feedback.textContent = '⏱️ Hết giờ! Xem đáp án tô xanh & chi tiết công thức bên dưới nhé.';
+        feedback.classList.remove('hidden');
+
+        if (currentQ.recipe) {
+          const fullBox = document.getElementById('quiz-full-recipe-box');
+          fullBox.innerHTML = buildFullRecipeDetailHtml(currentQ.recipe);
+          fullBox.classList.remove('hidden');
+        }
+        updateHud();
+        const nextBtn = document.getElementById('quiz-next-btn');
+        nextBtn.textContent = quizPool.length > 0 ? 'Câu tiếp theo →' : 'Xem kết quả tổng kết →';
+        nextBtn.classList.remove('hidden');
+      }
+
       window.nextQuizQuestion = function () {
+        stopQuestionTimer();
         if (quizPool.length === 0) {
           finishQuizGame();
           return;
@@ -3081,10 +5404,17 @@
         const feedback = document.getElementById('quiz-feedback');
         const fullBox = document.getElementById('quiz-full-recipe-box');
         const nextBtn = document.getElementById('quiz-next-btn');
+        const hintBtn = document.getElementById('quiz-hint-btn');
+        const hintBox = document.getElementById('quiz-hint-box');
+        const revIngs = document.getElementById('quiz-reverse-ings');
+
         feedback.classList.add('hidden');
         fullBox.classList.add('hidden');
         fullBox.innerHTML = '';
         nextBtn.classList.add('hidden');
+        hintBox.classList.add('hidden');
+        hintBox.innerHTML = '';
+        hintBtn.classList.toggle('hidden', !currentQ.recipe);
 
         document.getElementById('quiz-cat').textContent = currentQ.badge;
         document.getElementById('quiz-prompt').textContent = currentQ.prompt;
@@ -3093,7 +5423,15 @@
         const mediaImg = document.getElementById('quiz-media-img');
         const qTextEl = document.getElementById('quiz-question');
 
-        if (currentQ.img) {
+        if (currentQ.type === 'reverse' && currentQ.recipe) {
+          mediaWrap.classList.add('hidden');
+          qTextEl.classList.add('hidden');
+          revIngs.innerHTML = currentQ.recipe.ingredients
+            .map((ing, i) => `<div class="flex items-start gap-2"><span class="gilded-step-num w-4 h-4 rounded-full text-[9px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${highlightIngredientQty(ing)}</span></div>`)
+            .join('');
+          revIngs.classList.remove('hidden');
+        } else if (currentQ.img) {
+          revIngs.classList.add('hidden');
           mediaImg.onerror = function () {
             this.onerror = null;
             if (quizPool.length > 0) {
@@ -3110,6 +5448,7 @@
           mediaWrap.classList.remove('hidden');
           qTextEl.classList.add('hidden');
         } else {
+          revIngs.classList.add('hidden');
           mediaWrap.classList.add('hidden');
           mediaImg.src = '';
           qTextEl.textContent = currentQ.question;
@@ -3122,17 +5461,25 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.dataset.answer = optText;
-          btn.className = 'quiz-opt w-full text-left px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-[#F3CB69]/30 text-[12px] font-medium text-[#F7EFE1] leading-relaxed whitespace-normal break-words transition-all active:scale-[0.99]';
-          btn.innerHTML = `<span class="font-extrabold text-[#F3CB69] mr-1.5">${String.fromCharCode(65 + idx)}.</span> ${escHtml(optText)}`;
+          btn.className = 'quiz-opt w-full text-left px-3.5 py-2.5 rounded-xl text-[12.5px] font-medium text-[#FFF9E6] leading-relaxed whitespace-normal break-words active:scale-[0.99]';
+          btn.innerHTML = currentQ.type === 'recipe'
+            ? formatRecipeOptionHtml(optText, idx)
+            : `<div class="flex items-center gap-2.5 relative z-10 pr-2"><span class="gilded-step-num w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span><span class="font-bold text-[#FFF9E6]">${escHtml(optText)}</span></div>`;
           btn.onclick = () => selectQuizAnswer(btn, optText === currentQ.correctText);
           optBox.appendChild(btn);
         });
+
+        startQuestionTimer(() => handleQuizTimeout());
       };
 
       function selectQuizAnswer(btn, isCorrect) {
         if (locked) return;
+        stopQuestionTimer();
         locked = true;
         answeredCount += 1;
+
+        if (currentQ.recipe) recordDrinkMastery(currentQ.recipe.name, isCorrect);
+        playQuizTone(isCorrect ? 'correct' : 'wrong');
 
         const feedback = document.getElementById('quiz-feedback');
         const fullBox = document.getElementById('quiz-full-recipe-box');
@@ -3141,25 +5488,26 @@
         document.querySelectorAll('.quiz-opt').forEach(b => {
           b.disabled = true;
           if (b.dataset.answer === currentQ.correctText) {
-            b.classList.add('!bg-emerald-600/35', '!border-emerald-400', '!text-white');
+            b.classList.add('opt-correct');
           }
         });
 
         if (isCorrect) {
           correctCount += 1;
           streak += 1;
-          feedback.className = 'mt-4 p-3 rounded-xl text-xs font-bold text-center border bg-emerald-600/20 border-emerald-400/50 text-emerald-200';
+          if (streak > maxStreak) maxStreak = streak;
+          feedback.className = 'mt-3.5 p-3 rounded-xl text-xs font-bold text-center border bg-emerald-600/20 border-emerald-400/50 text-emerald-200';
           feedback.textContent = streak >= 3 ? `✅ Chuẩn bài! Chuỗi ${streak} câu liên tiếp 🔥` : '✅ Chính xác!';
         } else {
           wrongCount += 1;
           streak = 0;
           wrongQuestions.push({ ...currentQ, options: shuffle(currentQ.options) });
-          btn.classList.add('!bg-red-600/35', '!border-red-400');
-          feedback.className = 'mt-4 p-3 rounded-xl text-xs font-bold text-center border bg-red-600/20 border-red-400/50 text-red-200';
+          btn.classList.add('opt-wrong');
+          feedback.className = 'mt-3.5 p-3 rounded-xl text-xs font-bold text-center border bg-red-600/20 border-red-400/50 text-red-200';
           feedback.textContent = '❌ Chưa đúng! Xem đáp án tô xanh & chi tiết công thức bên dưới nhé.';
         }
 
-        if (currentQ.type === 'recipe' && currentQ.recipe) {
+        if (currentQ.recipe) {
           fullBox.innerHTML = buildFullRecipeDetailHtml(currentQ.recipe);
           fullBox.classList.remove('hidden');
         }
@@ -3170,8 +5518,19 @@
       }
 
       window.finishQuizGame = function () {
+        stopQuestionTimer();
         const done = correctCount + wrongCount;
         const pct = done > 0 ? Math.round((correctCount / done) * 100) : 0;
+        if (done > 0 && pct >= 70) playQuizTone('fanfare');
+
+        let bestPct = 0;
+        try {
+          bestPct = parseInt(localStorage.getItem('train1881_quiz_best_pct') || '0', 10);
+          if (done >= 5 && pct > bestPct) {
+            bestPct = pct;
+            localStorage.setItem('train1881_quiz_best_pct', String(bestPct));
+          }
+        } catch (e) {}
 
         let emoji = '💪';
         let rank = 'Cần ôn tập thêm sổ tay nhé!';
@@ -3184,7 +5543,32 @@
         document.getElementById('quiz-sum-correct').textContent = String(correctCount);
         document.getElementById('quiz-sum-wrong').textContent = String(wrongCount);
         document.getElementById('quiz-sum-percent').textContent = `${pct}%`;
-        document.getElementById('quiz-sum-detail').textContent = `Đã làm ${done}/${totalQuestions} câu hỏi (không trùng lặp).`;
+        document.getElementById('quiz-sum-meta').innerHTML = `
+          <span class="quiz-count-pill px-2.5 py-0.5 rounded-full">⏱️ ${formatDuration(Date.now() - sessionStartTs)}</span>
+          <span class="quiz-count-pill px-2.5 py-0.5 rounded-full">🔥 Chuỗi tối đa: ${maxStreak}</span>
+          ${bestPct > 0 ? `<span class="quiz-tag-pill px-2.5 py-0.5 rounded-full">👑 Kỷ lục: ${bestPct}%</span>` : ''}
+        `;
+        document.getElementById('quiz-sum-detail').textContent = `Đã hoàn thành ${done}/${totalQuestions} câu hỏi.`;
+
+        const wrongWrap = document.getElementById('quiz-wrong-review-wrap');
+        const wrongList = document.getElementById('quiz-wrong-review-list');
+        if (wrongQuestions.length > 0) {
+          wrongList.innerHTML = wrongQuestions.map(w => {
+            const title = w.recipe ? w.recipe.name : (w.question || w.badge);
+            const ansHtml = w.recipe
+              ? w.recipe.ingredients.map(highlightIngredientQty).join('<span class="quiz-opt-sep">✦</span>')
+              : escHtml(w.correctText);
+            return `
+              <div class="quiz-wrong-card p-3 rounded-xl text-[11.5px]">
+                <div class="font-extrabold text-[#FCE29A] mb-1">✦ ${escHtml(title)}</div>
+                <div class="text-[#FFF9E6]/90 leading-relaxed">${ansHtml}</div>
+              </div>
+            `;
+          }).join('');
+          wrongWrap.classList.remove('hidden');
+        } else {
+          wrongWrap.classList.add('hidden');
+        }
 
         const retryBtn = document.getElementById('quiz-retry-wrong-btn');
         if (retryBtn) {
@@ -3196,11 +5580,42 @@
           }
         }
 
-        document.getElementById('quiz-play-view').classList.add('hidden');
-        document.getElementById('quiz-flashcard-view').classList.add('hidden');
+        document.getElementById('quiz-timer-wrap').classList.add('hidden');
+        hideAllQuizViews();
         document.getElementById('quiz-summary-view').classList.remove('hidden');
         document.getElementById('quiz-finish-btn').classList.add('hidden');
       };
+
+      // Phím tắt cho máy tính (1-4 / A-D chọn đáp án, Enter chuyển câu / lật thẻ)
+      window.addEventListener('keydown', (ev) => {
+        const modal = document.getElementById('quiz-game-modal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const k = ev.key.toLowerCase();
+        const playView = document.getElementById('quiz-play-view');
+        const fcView = document.getElementById('quiz-flashcard-view');
+        if (studyMode === 'quiz' && playView && !playView.classList.contains('hidden')) {
+          if (!locked && ['1', '2', '3', '4', 'a', 'b', 'c', 'd'].includes(k)) {
+            const idx = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 }[k];
+            const opts = document.querySelectorAll('#quiz-options .quiz-opt');
+            if (opts[idx]) opts[idx].click();
+          } else if (locked && (ev.key === 'Enter' || ev.key === ' ')) {
+            ev.preventDefault();
+            nextQuizQuestion();
+          }
+        } else if (studyMode === 'flashcard' && fcView && !fcView.classList.contains('hidden')) {
+          if (ev.key === ' ' || ev.key === 'Enter') {
+            const rev = document.getElementById('fc-reveal-btn');
+            if (rev && !rev.classList.contains('hidden')) {
+              ev.preventDefault();
+              revealFlashcard();
+            }
+          }
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', refreshMasteryBadges);
     })();
     
     function updateQuizLiveTime() {
