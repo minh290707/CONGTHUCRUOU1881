@@ -166,8 +166,17 @@
       top: 0;
       z-index: 30;
       padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
-      padding-bottom: 6px;
-      background: linear-gradient(180deg, rgba(24, 5, 9, 0.9) 0%, rgba(20, 4, 8, 0.74) 76%, rgba(18, 4, 7, 0) 100%);
+      padding-bottom: 8px;
+      padding-left: 12px;
+      padding-right: 12px;
+      background: linear-gradient(180deg, rgba(24, 5, 9, 0.92) 0%, rgba(20, 4, 8, 0.76) 76%, rgba(18, 4, 7, 0) 100%);
+    }
+    @media (min-width: 768px) {
+      .sticky-top-shield {
+        padding-top: 74px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
     }
 
     .pine-forest-strip {
@@ -178,7 +187,12 @@
       height: 62px;
       pointer-events: none;
       z-index: 12;
-      overflow: visible;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .pine-forest-strip {
+        height: 70px;
+      }
     }
 
     /* Lớp tuyết xốp tự nhiên & băng trong suốt rủ nhẹ trên viền Header */
@@ -230,7 +244,9 @@
       -webkit-backdrop-filter: blur(22px);
       border: 1.5px solid rgba(246, 211, 121, 0.72);
       border-radius: 24px;
-      margin: 0 12px;
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
       box-shadow:
         0 16px 38px rgba(0, 0, 0, 0.8),
         0 0 22px rgba(243, 203, 105, 0.2),
@@ -2072,10 +2088,10 @@
 
   <!-- LỚP CHE KÍN KHOẢNG HỞ ĐỈNH MÀN HÌNH + RỪNG CÂY THÔNG + HEADER -->
   <div id="sticky-header-shield" class="sticky-top-shield">
-    <header id="main-header-box" class="header-led-wrap p-4">
+    <header id="main-header-box" class="header-led-wrap p-3.5 sm:p-4 md:px-5 md:py-4">
 
       <div class="pine-forest-strip" aria-hidden="true">
-        <svg class="w-full h-full overflow-visible" viewBox="0 0 420 64" preserveAspectRatio="xMidYMax slice">
+        <svg class="w-full h-full" viewBox="0 0 1260 64" preserveAspectRatio="xMidYMax slice">
           <defs>
             <!-- Sương vàng ấm sau rừng thông -->
             <radialGradient id="forestGlowCenter" cx="50%" cy="85%" r="55%">
@@ -2136,6 +2152,9 @@
               </feMerge>
             </filter>
           </defs>
+
+          <!-- Cụm rừng thông chuẩn (420px) tự nhân 3 ngang đều cho cả Điện thoại, iPad & Máy tính -->
+          <g id="pineForestUnit">
 
           <!-- Hào quang ấm áp phía sau tán thông -->
           <ellipse cx="210" cy="56" rx="205" ry="34" fill="url(#forestGlowCenter)"/>
@@ -2266,12 +2285,15 @@
           <!-- Dải tuyết ánh kim ôm sát đỉnh viền Header -->
           <path d="M0,62 Q52,53 112,59 Q175,51 242,59 Q312,51 372,58 Q400,56 420,62 L420,64 L0,64 Z" fill="url(#snowGroundGrad)" opacity="0.72"/>
           <path d="M12,62 Q95,55 210,59 Q325,54 408,62" stroke="#FFF4C8" stroke-width="0.8" fill="none" opacity="0.55"/>
+          </g>
+          <use href="#pineForestUnit" x="420" y="0"/>
+          <use href="#pineForestUnit" x="840" y="0"/>
         </svg>
       </div>
 
       <!-- LỚP TUYẾT XỐP TỰ NHIÊN & NHŨ BĂNG TRONG SUỐT VIỀN TRÊN HEADER -->
       <div class="header-snow-drip" aria-hidden="true">
-        <svg class="w-full h-full" viewBox="0 0 460 28" preserveAspectRatio="xMidYMin slice">
+        <svg class="w-full h-full" viewBox="0 0 1380 28" preserveAspectRatio="xMidYMin slice">
           <defs>
             <!-- Bộ lọc tạo hạt tuyết xốp mịn tự nhiên (không bị trơn nhựa như sơn) -->
             <filter id="snowPowderGrain" x="-5%" y="-15%" width="110%" height="140%">
@@ -2304,6 +2326,7 @@
           </defs>
 
           <!-- 1. Lớp sương giá mờ hòa quyện vào viền vàng bên dưới (xóa viền cắt cứng) -->
+          <g id="snowDripUnit">
           <path filter="url(#frostSoftMist)" opacity="0.45" fill="#FFF8EE"
             d="M0,7 Q58,12 118,9.5 T238,11 T358,9.5 T460,8 L460,2 L0,2 Z"/>
 
@@ -2382,6 +2405,9 @@
             <circle cx="348" cy="5.4" r="0.65"/>
             <circle cx="394" cy="6.8" r="0.7"/>
           </g>
+          </g>
+          <use href="#snowDripUnit" x="460" y="0"/>
+          <use href="#snowDripUnit" x="920" y="0"/>
         </svg>
       </div>
 
@@ -2465,8 +2491,8 @@
       <span class="gilded-corner-ornament bl !bottom-2 !left-2 !w-5 !h-5 z-20"></span>
       <span class="gilded-corner-ornament br !bottom-2 !right-2 !w-5 !h-5 z-20"></span>
 
-      <div class="relative z-10 flex items-center justify-between gap-3 mb-3.5 pb-3 border-b border-[#F3CB69]/20">
-        <div class="flex items-center gap-3 min-w-0 flex-1">
+      <div class="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 mb-3 pb-3 border-b border-[#F3CB69]/20">
+        <div class="flex items-center gap-3 min-w-0 flex-1 lg:flex-none">
           <div class="relative shrink-0 p-0.5 rounded-full bg-gradient-to-br from-[#F3CB69] via-[#C68928] to-[#7A1118] shadow-[0_0_16px_rgba(243,203,105,0.3)]">
             <svg class="w-8 h-8 -top-3.5 -left-2.5 absolute z-20 -rotate-12 drop-shadow" viewBox="0 0 40 40" fill="none">
               <path d="M8,26 C11,12 24,8 33,14 C28,17 25,22 26,27 Z" fill="#E52932"/>
@@ -2489,7 +2515,20 @@
           </div>
         </div>
 
-        <div class="shrink-0 relative z-20 flex flex-col items-end">
+        <!-- Ô tìm kiếm: xuống dòng trên Điện thoại, nằm gọn ở giữa Header trên iPad/PC -->
+        <div id="recipe-search-wrap" class="relative z-10 w-full order-3 lg:order-2 lg:flex-1 lg:max-w-md xl:max-w-lg snow-cap-search">
+          <input type="text" id="search-input" oninput="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
+            class="gilded-search-input w-full pl-11 pr-14 py-2.5 rounded-full text-[#FFF9E6] placeholder-[#F7EFE1]/50 text-sm focus:outline-none transition-all">
+          <span class="gilded-search-icon w-7 h-7 rounded-full flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </span>
+          <span class="pointer-events-none select-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-extrabold tracking-widest text-[#F3CB69]/55">✦</span>
+          <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#2D070B] px-2 py-0.5 rounded-full bg-gradient-to-b from-[#FCE29A] to-[#C8942E] shadow">✕</button>
+        </div>
+
+        <div class="shrink-0 relative z-20 flex flex-col items-end order-2 lg:order-3">
           <span class="text-[8.5px] font-bold uppercase tracking-[0.16em] text-[#F3CB69]/75 mb-0.5 mr-1">MENU</span>
           <span id="recipe-count" class="text-xs font-extrabold bg-gradient-to-r from-[#5A0E17] to-[#2B060B] text-[#F3CB69] px-3.5 py-1 rounded-xl border border-[#F3CB69]/60 shadow-[0_2px_12px_rgba(243,203,105,0.2)] whitespace-nowrap">
             -- món
@@ -2497,19 +2536,7 @@
         </div>
       </div>
 
-      <div id="recipe-search-wrap" class="relative z-10 w-full snow-cap-search">
-        <input type="text" id="search-input" oninput="filterItems()" placeholder="Tìm tên món, rượu nền, nguyên liệu..."
-          class="gilded-search-input w-full pl-11 pr-14 py-2.5 rounded-full text-[#FFF9E6] placeholder-[#F7EFE1]/50 text-sm focus:outline-none transition-all">
-        <span class="gilded-search-icon w-7 h-7 rounded-full flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-        </span>
-        <span class="pointer-events-none select-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-extrabold tracking-widest text-[#F3CB69]/55">✦</span>
-        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#2D070B] px-2 py-0.5 rounded-full bg-gradient-to-b from-[#FCE29A] to-[#C8942E] shadow">✕</button>
-      </div>
-
-      <div id="recipe-filter-wrap" class="gilded-filter-tray relative z-10 grid grid-cols-3 gap-1.5 p-2 mt-3 rounded-2xl text-[11px] font-bold">
+      <div id="recipe-filter-wrap" class="gilded-filter-tray relative z-10 grid grid-cols-3 md:grid-cols-6 gap-1.5 sm:gap-2 p-2 rounded-2xl text-[11px] font-bold">
         <span class="gilded-corner-ornament tl !w-3.5 !h-3.5 opacity-80"></span>
         <span class="gilded-corner-ornament tr !w-3.5 !h-3.5 opacity-80"></span>
         <span class="gilded-corner-ornament bl !w-3.5 !h-3.5 opacity-80"></span>
@@ -2524,9 +2551,9 @@
     </header>
   </div>
 
-  <!-- DANH SÁCH MÓN -->
-  <main id="recipe-main" class="relative z-10 px-3.5 pt-3 max-w-4xl mx-auto">
-    <div id="recipe-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3">
+  <!-- DANH SÁCH MÓN (ĐỒNG BỘ CHIỀU RỘNG 1152PX VỚI HEADER TRÊN IPAD & PC) -->
+  <main id="recipe-main" class="relative z-10 px-3 sm:px-5 pt-3 max-w-6xl mx-auto">
+    <div id="recipe-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-3.5 lg:gap-4">
       <div class="drink-card railway-ticket-card cursor-pointer" data-cat="Cocktail" data-search="dragon fruit rose spritz vang no" onclick="showDetail('Dragon Fruit Rose Spritz', 'Cocktail', 'Build / Top up', ['50-60ml Nước ép thanh long đỏ', '15ml Siro hoa hồng', '15ml Nước chanh tươi', 'Top up Vang nổ'], 'Cho đá vào ly. Rót nước ép thanh long, siro và chanh khuấy nhẹ. Top up vang nổ.', 'Lát thanh long đỏ và hoa hồng bóp nát rắc lên')">
         <div class="flex justify-between mb-1"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-train-red/20 text-train-red border border-train-red/30">Cocktail</span></div>
         <h3 class="font-serif font-bold text-lg text-train-cream">Dragon Fruit Rose Spritz</h3>
@@ -2912,9 +2939,9 @@
   </main>
 
   <!-- NÚT NỔI: HỌC CÔNG THỨC MẠ VÀNG + TIẾN ĐỘ -->
-  <div class="fixed left-4 bottom-5 z-30 flex items-center gap-2">
+  <div class="fixed left-4 sm:left-6 bottom-5 sm:bottom-6 z-30 flex items-center gap-2">
     <button id="quiz-game-fab" type="button" onclick="openQuizGame()"
-      class="gilded-quiz-fab flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-[#2D070B] text-xs font-extrabold active:scale-95 transition-all">
+      class="gilded-quiz-fab flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full text-[#2D070B] text-xs sm:text-[13px] font-extrabold active:scale-95 transition-all">
       <span class="text-base leading-none">🧠</span>
       <span>Học công thức</span>
       <span id="fab-mastery-pill" class="px-1.5 py-0.5 rounded-full bg-[#2D070B]/90 text-[#FCE29A] text-[10px] font-extrabold leading-none">0/0</span>
@@ -2922,8 +2949,8 @@
   </div>
 
   <!-- OVERLAY BÀI KIỂM TRA & LUYỆN CÔNG THỨC NÂNG CẤP -->
-  <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-    <div class="gilded-quiz-shell w-full max-w-md max-h-[93vh] flex flex-col rounded-3xl overflow-hidden">
+  <div id="quiz-game-modal" class="fixed inset-0 z-[75] hidden bg-[#120709]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="gilded-quiz-shell w-full max-w-md sm:max-w-xl lg:max-w-2xl max-h-[93vh] flex flex-col rounded-3xl overflow-hidden">
       <span class="gilded-corner-ornament tl !top-2 !left-2 !w-4 !h-4 z-20 opacity-85"></span>
       <span class="gilded-corner-ornament tr !top-2 !right-2 !w-4 !h-4 z-20 opacity-85"></span>
       <span class="gilded-corner-ornament bl !bottom-2 !left-2 !w-4 !h-4 z-20 opacity-85"></span>
@@ -3102,7 +3129,7 @@
           <div id="mix-hint-box" class="quiz-hint-panel hidden mt-2.5 px-3 py-2 rounded-xl text-[11px] font-semibold text-left relative z-10"></div>
         </div>
 
-        <div id="mix-chips-grid" class="grid grid-cols-1 gap-2 mb-3"></div>
+        <div id="mix-chips-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3"></div>
 
         <div id="mix-actions" class="grid grid-cols-3 gap-2">
           <button type="button" onclick="clearMixSelection()"
@@ -3147,7 +3174,7 @@
         <!-- Bảng chọn nhanh định lượng mạ vàng cho ô đang chọn -->
         <div id="dose-picker-wrap" class="gilded-picker-panel p-3.5 rounded-2xl mb-3">
           <div id="dose-picker-label" class="text-[10.5px] font-bold text-[#FCE29A] mb-2">❖ Chọn định lượng cho ô đang sáng:</div>
-          <div id="dose-picker-grid" class="grid grid-cols-3 gap-1.5"></div>
+          <div id="dose-picker-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
         </div>
 
         <div id="dose-actions" class="grid grid-cols-3 gap-2">
@@ -3233,7 +3260,7 @@
           <div class="h-2.5 rounded-full bg-black/55 border border-[#F3CB69]/35 overflow-hidden relative z-10">
             <div id="mastery-overall-bar" class="h-full w-0 bg-gradient-to-r from-[#C8942E] via-[#FCE29A] to-emerald-400 transition-all duration-300"></div>
           </div>
-          <div id="mastery-cat-bars" class="grid grid-cols-2 gap-2 pt-1 relative z-10"></div>
+          <div id="mastery-cat-bars" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 relative z-10"></div>
         </div>
 
         <button id="mastery-drill-btn" type="button" onclick="startWeakDrinksDrill()"
@@ -3314,7 +3341,7 @@
 
   <!-- MODAL CHI TIẾT ĐỎ RƯỢU VANG TỐI -->
   <div id="sheet-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSheet()"></div>
-  <div id="recipe-sheet" class="vintage-order-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[94vh] flex flex-col overflow-hidden">
+  <div id="recipe-sheet" class="vintage-order-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl lg:max-w-3xl mx-auto sheet-closed transition-transform duration-300 max-h-[94vh] flex flex-col overflow-hidden">
 
     <div class="sheet-ticket-header relative pt-2.5 px-4 pb-3 shrink-0 z-10">
       <!-- Hoa văn góc mạ vàng hai bên đỉnh phiếu -->
