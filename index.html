@@ -1740,9 +1740,15 @@
   width: 100%;
   min-height: 36px;
   margin-bottom: 6px;
-  animation: trainRun 2.8s linear infinite, trainChug 0.25s ease-in-out infinite alternate;
+  animation: trainRun 2.8s linear infinite;
 }
 
+.splash-train svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: trainChug 0.25s ease-in-out infinite alternate;
+}
 
 @keyframes trainRun {
   0%   { transform: translateX(-120%); }
@@ -1750,15 +1756,14 @@
 }
 
 @keyframes trainChug {
-  0%   { margin-top: 0; }
-  100% { margin-top: -2px; }
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
 }
-
 
 .splash-smoke {
   position: absolute;
   top: -8px;
-  left: 50%;
+  left: 80%;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1766,12 +1771,16 @@
   animation: splashSmoke 1.4s infinite ease-out;
 }
 
+.splash-smoke.s2 {
+  animation-delay: 0.7s;
+}
+
 .splash-headlight {
   position: absolute;
-  bottom: 8px;
-  right: 34%;
-  width: 14px;
-  height: 14px;
+  bottom: 10px;
+  right: 4%;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: radial-gradient(circle, #fff8d6 0%, rgba(255, 217, 125, 0) 70%);
 }
@@ -1782,25 +1791,65 @@
 }
 
 .splash-rail {
+  position: relative;
   width: 100%;
-  height: 6px;
-  background: rgba(255, 217, 125, 0.2);
+  height: 7px;
+  background: rgba(255, 217, 125, 0.16);
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid rgba(255, 217, 125, 0.28);
+  border: 1px solid rgba(255, 217, 125, 0.32);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 217, 125, 0.15);
 }
 
 .splash-rail-bar {
-  width: 45%;
+  position: relative;
+  width: 0%;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #b81d24, #ffd97d, #fff5d6);
-  animation: splashRail 1.4s infinite ease-in-out;
+  overflow: hidden;
+  background: linear-gradient(90deg, #b81d24 0%, #e09f3e 45%, #ffd97d 80%, #fff6d9 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(255, 217, 125, 0.85), 0 0 4px rgba(255, 245, 214, 0.9);
+  animation: splashRailFlow 1.2s linear infinite;
 }
 
-@keyframes splashRail {
+.splash-rail-bar::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(35%, -50%);
+  background: radial-gradient(circle, #ffffff 0%, #ffe699 55%, transparent 100%);
+  box-shadow: 0 0 8px 2px rgba(255, 235, 165, 0.95);
+}
+
+.splash-rail-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 35%,
+    rgba(255, 252, 235, 0.9) 55%,
+    rgba(255, 255, 255, 0.18) 75%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: splashRailShimmer 1.05s ease-in-out infinite;
+}
+
+@keyframes splashRailFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes splashRailShimmer {
   0% { transform: translateX(-100%); }
-  100% { transform: translateX(240%); }
+  100% { transform: translateX(180%); }
 }
 
     /* === NỀN GIÁNG SINH MỚI (BOKEH + CÀNH THÔNG + BỤI SAO) === */
@@ -2009,8 +2058,9 @@
           <circle cx="80" cy="24.5" r="2.8" fill="#e6c98a"/>
         </svg>
       </div>
-      <div class="splash-rail"></div>
-      <div class="splash-rail-bar" id="splash-bar"></div>
+      <div class="splash-rail">
+        <div class="splash-rail-bar" id="splash-bar"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -5766,9 +5816,11 @@
   setTimeout(() => {
     const start = performance.now();
     function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      if (bar) bar.style.width = (progress * 100) + '%';
-      if (progress < 1) {
+      const raw = Math.min((now - start) / duration, 1);
+      // Ease-out mượt mà từ 0% đến 100%
+      const eased = 1 - Math.pow(1 - raw, 2.2);
+      if (bar) bar.style.width = (eased * 100).toFixed(2) + '%';
+      if (raw < 1) {
         requestAnimationFrame(step);
       } else {
         setTimeout(() => {
