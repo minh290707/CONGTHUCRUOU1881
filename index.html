@@ -278,93 +278,6 @@
       transition: transform 0.25s ease;
     }
 
-    #screen-track-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 36;
-      overflow: hidden;
-    }
-
-    .rail-spark-trail {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 52px;
-      height: 5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent 0%, rgba(243, 203, 105, 0.6) 45%, #FFFDF8 100%);
-      box-shadow: 0 0 10px #F3CB69, 0 0 18px rgba(255, 190, 60, 0.9);
-      offset-rotate: auto 0deg;
-      offset-anchor: 50% 50%;
-      pointer-events: none;
-      z-index: 37;
-      animation: orbitScreenTrain 22s linear infinite;
-    }
-
-    .train-car-unit {
-      position: absolute;
-      top: 0;
-      left: 0;
-      offset-rotate: auto 0deg;
-      offset-anchor: 50% 12%;
-      pointer-events: auto;
-      cursor: pointer;
-      z-index: 42;
-      filter: drop-shadow(0 0 6px rgba(243, 203, 105, 0.9)) drop-shadow(0 0 10px rgba(229, 41, 50, 0.7));
-      animation: orbitScreenTrain 22s linear infinite;
-      transition: filter 0.2s ease;
-    }
-
-    .train-car-unit svg { transform: scaleY(-1); }
-
-    .train-car-unit.train-honk {
-      filter: drop-shadow(0 0 12px #FFFDF8) drop-shadow(0 0 18px #F3CB69) brightness(1.35) !important;
-    }
-
-    .train-car-unit.train-honk svg {
-      animation: trainShake 0.45s ease-in-out;
-    }
-
-    @keyframes trainShake {
-      0%, 100% { transform: scaleY(-1) translateY(0) rotate(0deg); }
-      20% { transform: scaleY(-1) translateY(-2.5px) rotate(-4deg); }
-      40% { transform: scaleY(-1) translateY(0.5px) rotate(4deg); }
-      60% { transform: scaleY(-1) translateY(-2px) rotate(-3deg); }
-      80% { transform: scaleY(-1) translateY(0) rotate(2deg); }
-    }
-
-    .cargo-sway {
-      transform-origin: bottom center;
-      animation: cargoInertia 1.8s ease-in-out infinite;
-    }
-
-    @keyframes cargoInertia {
-      0%, 100% { transform: rotate(-5deg); }
-      50% { transform: rotate(5deg); }
-    }
-
-    .train-smoke-puff {
-      position: fixed;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255, 253, 248, 0.95) 0%, rgba(243, 203, 105, 0.55) 55%, rgba(255, 255, 255, 0) 100%);
-      box-shadow: 0 0 6px rgba(255, 253, 248, 0.65);
-      pointer-events: none;
-      z-index: 43;
-      transform: translate(-50%, -50%) scale(0.45);
-      animation: smokeTrailFade 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes smokeTrailFade {
-      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.95; }
-      100% { transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px))) scale(2.4); opacity: 0; }
-    }
-
-    @keyframes orbitScreenTrain {
-      0% { offset-distance: 0%; }
-      100% { offset-distance: 100%; }
-    }
-
     /* ===== THANH TÌM KIẾM & KHAY DANH MỤC MẠ VÀNG ===== */
     .snow-cap-search {
       position: relative;
@@ -2072,68 +1985,6 @@
     <div class="bg-side-rail left"></div>
     <div class="bg-side-rail right"></div>
     <div id="page-ambient-particles"></div>
-  </div>
-
-  <!-- LỚP ĐOÀN TÀU CHẠY HẠ THẤP NGAY TRÊN VIỀN HEADER -->
-  <div id="screen-track-layer">
-    <div id="rail-spark-trail" class="rail-spark-trail" aria-hidden="true"></div>
-
-    <div id="train-car-1" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 19px; height: 18px;" title="Chạm vào đoàn tàu!">
-      <svg width="19" height="18" viewBox="0 0 19 18" fill="none">
-        <g class="cargo-sway">
-          <rect x="3" y="2.5" width="4.5" height="4.5" rx="0.6" fill="#F3CB69" stroke="#8B1115" stroke-width="0.6"/>
-          <line x1="5.25" y1="2.5" x2="5.25" y2="7" stroke="#E52932" stroke-width="0.9"/>
-          <rect x="8.5" y="1.5" width="5" height="5.5" rx="0.6" fill="#E52932" stroke="#F3CB69" stroke-width="0.6"/>
-          <line x1="11" y1="1.5" x2="11" y2="7" stroke="#F3CB69" stroke-width="0.9"/>
-        </g>
-        <rect x="1" y="7" width="15" height="7" rx="1.5" fill="#E52932" stroke="#F3CB69" stroke-width="0.8"/>
-        <rect x="3.5" y="8.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
-        <rect x="9.5" y="8.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
-        <line x1="16" y1="12" x2="19" y2="12" stroke="#F3CB69" stroke-width="1.3"/>
-        <circle cx="4.8" cy="15.4" r="1.6" fill="#F3CB69"/>
-        <circle cx="12.2" cy="15.4" r="1.6" fill="#F3CB69"/>
-      </svg>
-    </div>
-
-    <div id="train-car-2" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 20px; height: 20px;" title="Chạm vào đoàn tàu!">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <g class="cargo-sway">
-          <polygon points="9,2.2 4.8,6.5 13.2,6.5" fill="#22C55E"/>
-          <polygon points="9,4.5 4,9 14,9" fill="#16A34A"/>
-          <circle cx="9" cy="1.7" r="1.2" fill="#FFFDF8"/>
-          <circle cx="7.5" cy="6.2" r="0.7" fill="#FF3B42"/>
-          <circle cx="10.8" cy="7.5" r="0.7" fill="#F3CB69"/>
-        </g>
-        <rect x="1" y="9" width="16" height="7" rx="1.5" fill="#15803D" stroke="#F3CB69" stroke-width="0.8"/>
-        <rect x="3.8" y="10.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
-        <rect x="10.2" y="10.8" width="3.5" height="2.4" rx="0.5" fill="#FFF7D6"/>
-        <line x1="17" y1="14" x2="20" y2="14" stroke="#F3CB69" stroke-width="1.3"/>
-        <circle cx="5.2" cy="17.4" r="1.6" fill="#F3CB69"/>
-        <circle cx="12.8" cy="17.4" r="1.6" fill="#F3CB69"/>
-      </svg>
-    </div>
-
-    <div id="train-locomotive" class="train-car-unit" onclick="triggerTrainInteraction(event)" style="width: 56px; height: 20px; offset-anchor: 24% 12%;" title="Chạm vào đoàn tàu!">
-      <svg width="56" height="20" viewBox="0 0 56 20" fill="none">
-        <defs>
-          <linearGradient id="headlightCone" x1="22" y1="10" x2="55" y2="10" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.92"/>
-            <stop offset="45%" stop-color="#F3CB69" stop-opacity="0.48"/>
-            <stop offset="100%" stop-color="#F3CB69" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <polygon points="22.5,9.5 55,2.5 55,18.5 22.5,11.5" fill="url(#headlightCone)"/>
-        <rect x="1" y="6.5" width="8.5" height="8.5" rx="1.2" fill="#E52932" stroke="#F3CB69" stroke-width="0.85"/>
-        <rect x="3.2" y="8.2" width="4.2" height="2.8" rx="0.5" fill="#FFF7D6"/>
-        <rect x="9.5" y="8.8" width="12.5" height="6.2" rx="1.2" fill="#B91C1C" stroke="#F3CB69" stroke-width="0.85"/>
-        <rect x="16.5" y="4.8" width="3.2" height="4" rx="0.5" fill="#F3CB69"/>
-        <polygon points="22,10.5 26.8,15 22,15" fill="#F3CB69"/>
-        <circle cx="22.8" cy="10.2" r="1.8" fill="#FFFDF8"/>
-        <circle cx="5.2" cy="16.5" r="2" fill="#F3CB69"/>
-        <circle cx="13" cy="16.5" r="1.6" fill="#F3CB69"/>
-        <circle cx="18.8" cy="16.5" r="1.6" fill="#F3CB69"/>
-      </svg>
-    </div>
   </div>
 
   <!-- LỚP CHE KÍN KHOẢNG HỞ ĐỈNH MÀN HÌNH + RỪNG CÂY THÔNG + HEADER -->
@@ -3881,78 +3732,6 @@
       `;
     }
 
-    function updateScreenTrainPath() {
-      const loco = document.getElementById('train-locomotive');
-      const car2 = document.getElementById('train-car-2');
-      const car1 = document.getElementById('train-car-1');
-      const railTrail = document.getElementById('rail-spark-trail');
-      const headerBox = document.getElementById('main-header-box');
-      if (!loco) return;
-      const pad = 6;
-      let topY = 64;
-      if (headerBox) {
-        const hRect = headerBox.getBoundingClientRect();
-        if (hRect.top > 20) topY = Math.round(hRect.top);
-      }
-      const w = window.innerWidth - pad * 2;
-      const h = window.innerHeight - topY - pad;
-      const r = 24;
-      const duration = 22;
-      const pathStr = `path("M ${pad + r},${topY} L ${pad + w - r},${topY} A ${r},${r} 0 0 1 ${pad + w},${topY + r} L ${pad + w},${topY + h - r} A ${r},${r} 0 0 1 ${pad + w - r},${topY + h} L ${pad + r},${topY + h} A ${r},${r} 0 0 1 ${pad},${topY + h - r} L ${pad},${topY + r} A ${r},${r} 0 0 1 ${pad + r},${topY} Z")`;
-      const perimeter = 2 * (w + h - 4 * r) + 2 * Math.PI * r;
-      const speedPxPerSec = perimeter / duration;
-      const gapLocoToCar2 = 23 / speedPxPerSec;
-      const gapLocoToCar1 = 45 / speedPxPerSec;
-      const gapTrail = 24 / speedPxPerSec;
-      [loco, car2, car1].forEach(el => { if (el) el.style.offsetPath = pathStr; });
-      loco.style.animationDelay = '0s';
-      if (car2) car2.style.animationDelay = `-${(duration - gapLocoToCar2).toFixed(3)}s`;
-      if (car1) car1.style.animationDelay = `-${(duration - gapLocoToCar1).toFixed(3)}s`;
-      if (railTrail) {
-        railTrail.style.offsetPath = pathStr;
-        railTrail.style.animationDelay = `-${(duration - gapTrail).toFixed(3)}s`;
-      }
-    }
-
-    function startTrainSmokeEmitter() {
-      let prevX = null, prevY = null;
-      setInterval(() => {
-        const loco = document.getElementById('train-locomotive');
-        if (!loco) return;
-        const lRect = loco.getBoundingClientRect();
-        if (lRect.width === 0) return;
-        const cx = lRect.left + lRect.width * 0.5;
-        const cy = lRect.top + lRect.height * 0.5;
-        if (document.hidden || prevX === null) { prevX = cx; prevY = cy; return; }
-        const dx = cx - prevX, dy = cy - prevY;
-        const dist = Math.hypot(dx, dy);
-        prevX = cx; prevY = cy;
-        if (dist < 0.2) return;
-        const ux = dx / dist, uy = dy / dist, nx = -uy, ny = ux;
-        const puff = document.createElement('span');
-        puff.className = 'train-smoke-puff';
-        const size = (4.5 + Math.random() * 4.5).toFixed(1);
-        puff.style.width = size + 'px';
-        puff.style.height = size + 'px';
-        puff.style.left = (cx - ux * 8 + nx * 7).toFixed(1) + 'px';
-        puff.style.top = (cy - uy * 8 + ny * 7).toFixed(1) + 'px';
-        puff.style.setProperty('--sx', (-ux * (18 + Math.random() * 14) + nx * (14 + Math.random() * 10)).toFixed(1) + 'px');
-        puff.style.setProperty('--sy', (-uy * (18 + Math.random() * 14) + ny * (14 + Math.random() * 10)).toFixed(1) + 'px');
-        document.body.appendChild(puff);
-        setTimeout(() => puff.remove(), 1560);
-      }, 160);
-    }
-
-    function triggerTrainInteraction(e) {
-      if (e) e.stopPropagation();
-      document.querySelectorAll('.train-car-unit').forEach(car => {
-        car.classList.remove('train-honk');
-        void car.offsetWidth;
-        car.classList.add('train-honk');
-        setTimeout(() => car.classList.remove('train-honk'), 520);
-      });
-    }
-
     function upgradeCardsUI() {
       document.querySelectorAll('.drink-card').forEach((card, index) => {
         const titleEl = card.querySelector('h3');
@@ -4272,10 +4051,6 @@
       initAmbientBackdrop();
       upgradeCardsUI();
       filterItems();
-      updateScreenTrainPath();
-      requestAnimationFrame(updateScreenTrainPath);
-      startTrainSmokeEmitter();
-      window.addEventListener('resize', updateScreenTrainPath);
     });
   </script>
 
