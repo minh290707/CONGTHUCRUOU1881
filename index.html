@@ -3193,37 +3193,41 @@
       <span class="gilded-corner-ornament br !bottom-2 !right-2 !w-4 !h-4 z-20 opacity-85"></span>
 
       <!-- Header mạ vàng hoàng gia -->
-      <div class="quiz-header-bar flex items-center justify-between gap-2 px-4 py-3 shrink-0 z-10">
+      <div class="quiz-header-bar flex flex-col gap-2 px-4 pt-3 pb-2.5 shrink-0 z-10">
         <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 420 64" preserveAspectRatio="xMidYMin slice" fill="none">
           <path d="M95,64 A115,54 0 0,1 325,64" stroke="#FCE29A" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
           <path d="M130,64 A80,38 0 0,1 290,64" stroke="#E5B84B" stroke-width="0.6"/>
         </svg>
-        <div class="min-w-0 relative z-10">
-          <span class="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#FCE29A]/85 whitespace-nowrap">✦ Học viện Bar • The Train 1881 ✦</span>
-          <h3 class="gilded-heading-text font-serif font-bold text-base sm:text-lg leading-tight truncate">Học &amp; Kiểm Tra Công Thức</h3>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0 relative z-10">
-          <button id="quiz-sound-btn" type="button" onclick="toggleQuizSound()" title="Bật/tắt âm thanh"
-            class="quiz-hdr-btn w-7 h-7 rounded-full text-xs flex items-center justify-center active:scale-95">
-            🔊
-          </button>
-          <button id="quiz-mastery-btn" type="button" onclick="openMasteryDashboard()" title="Bảng tiến độ thành thạo"
-            class="quiz-hdr-mastery px-2.5 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap active:scale-95">
-            📊 <span id="quiz-mastery-mini">0/0</span>
-          </button>
-          <div class="flex flex-col items-end gap-0.5">
-            <button id="quiz-finish-btn" type="button" onclick="finishQuizGame()"
-              class="quiz-hdr-finish px-2.5 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap active:scale-95">
-              Kết thúc
-            </button>
-            <div id="quiz-live-time"
-                 class="text-right text-[9px] leading-tight font-mono text-[#FCE29A]/90 tabular-nums whitespace-nowrap">
-            </div>
+        <!-- Hàng 1: Tiêu đề đầy đủ + nút Đóng -->
+        <div class="flex items-start justify-between gap-2 relative z-10">
+          <div class="min-w-0">
+            <span class="block text-[9px] font-bold uppercase tracking-[0.16em] text-[#FCE29A]/85 truncate">✦ Học viện Bar • The Train 1881 ✦</span>
+            <h3 class="gilded-heading-text font-serif font-bold text-[17px] sm:text-lg leading-snug">Học &amp; Kiểm Tra Công Thức</h3>
           </div>
-          <button type="button" onclick="closeQuizGame()"
-            class="quiz-hdr-btn w-7 h-7 rounded-full text-base font-bold flex items-center justify-center shrink-0 active:scale-95">
+          <button type="button" onclick="closeQuizGame()" title="Đóng"
+            class="quiz-hdr-btn w-8 h-8 rounded-full text-base font-bold flex items-center justify-center shrink-0 active:scale-95">
             &times;
           </button>
+        </div>
+        <!-- Hàng 2: Đồng hồ thời gian thực + các nút thao tác rộng rãi -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#F3CB69]/18 relative z-10">
+          <div id="quiz-live-time"
+               class="text-[10.5px] leading-none font-mono text-[#FCE29A]/90 tabular-nums whitespace-nowrap">
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="quiz-sound-btn" type="button" onclick="toggleQuizSound()" title="Bật/tắt âm thanh"
+              class="quiz-hdr-btn w-7 h-7 rounded-full text-xs flex items-center justify-center active:scale-95">
+              🔊
+            </button>
+            <button id="quiz-mastery-btn" type="button" onclick="openMasteryDashboard()" title="Bảng tiến độ thành thạo"
+              class="quiz-hdr-mastery px-2.5 py-1 rounded-full text-[10.5px] font-extrabold whitespace-nowrap active:scale-95">
+              📊 <span id="quiz-mastery-mini">0/0</span>
+            </button>
+            <button id="quiz-finish-btn" type="button" onclick="finishQuizGame()"
+              class="quiz-hdr-finish px-3 py-1 rounded-full text-[10.5px] font-extrabold whitespace-nowrap active:scale-95">
+              Kết thúc
+            </button>
+          </div>
         </div>
       </div>
 
@@ -6438,7 +6442,7 @@
       const pad = (n) => String(n).padStart(2, '0');
       const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
       const date = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
-      el.innerHTML = `<div class="font-semibold text-[#F7EFE1]">${time}</div><div class="text-[10px] opacity-75">${date}</div>`;
+      el.innerHTML = `<span class="font-semibold text-[#F7EFE1]">${time}</span><span class="opacity-45 mx-1">•</span><span class="opacity-80">${date}</span>`;
     }
     updateQuizLiveTime();
     setInterval(updateQuizLiveTime, 1000);
