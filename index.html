@@ -1572,6 +1572,20 @@
       box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
     }
 
+    .anatomy-progress-pill.is-overflow {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.55), rgba(153, 27, 27, 0.72));
+      border-color: rgba(252, 165, 165, 0.9);
+      color: #FEF2F2;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+    }
+
+    .anatomy-badge-overflow {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.65), rgba(180, 28, 28, 0.85)) !important;
+      border-color: #FCA5A5 !important;
+      color: #FFF5F5 !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5) !important;
+    }
+
     .anatomy-vessel-group {
       transform-box: fill-box;
       transform-origin: center center;
@@ -1619,6 +1633,58 @@
 
     .anatomy-shaker-lid.is-open {
       transform: translate(5px, -8px) rotate(22deg);
+    }
+
+    .mixed-liquid-group {
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mixed-liquid-group.is-pouring {
+      transition-delay: 0.08s;
+    }
+
+    .mixed-wave-path {
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+
+    .mixed-liquid-group.is-sloshing .mixed-wave-path {
+      animation: mixedWaveSlosh 0.78s ease-in-out;
+    }
+
+    @keyframes mixedWaveSlosh {
+      0%   { transform: translateX(0) scaleY(1); }
+      25%  { transform: translateX(-4px) scaleY(1.7); }
+      55%  { transform: translateX(4px) scaleY(1.35); }
+      80%  { transform: translateX(-2px) scaleY(1.1); }
+      100% { transform: translateX(0) scaleY(1); }
+    }
+
+    .mix-swirl-ribbon {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: liquidMixSwirl 0.88s cubic-bezier(0.2, 0.75, 0.25, 1) var(--sw-delay, 0.06s) forwards;
+      opacity: 0;
+    }
+
+    @keyframes liquidMixSwirl {
+      0%   { transform: translate(0, -4px) scale(0.45) rotate(0deg); opacity: 0; }
+      22%  { opacity: 0.92; }
+      62%  { transform: translate(var(--sw-x, 3px), var(--sw-y, 8px)) scale(1.12) rotate(var(--sw-rot, 110deg)); opacity: 0.55; }
+      100% { transform: translate(var(--sw-x2, -2px), var(--sw-y2, 14px)) scale(1.45) rotate(var(--sw-rot2, 210deg)); opacity: 0; }
+    }
+
+    .mix-vortex-ring {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: liquidVortexSpin 0.82s ease-out 0.08s forwards;
+      opacity: 0;
+    }
+
+    @keyframes liquidVortexSpin {
+      0%   { transform: scale(0.3) rotate(0deg); opacity: 0; }
+      28%  { opacity: 0.82; }
+      100% { transform: scale(1.35) rotate(220deg); opacity: 0; }
     }
 
     .pour-layer-pos {
@@ -3817,16 +3883,160 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    const SHAKER_CAPACITY_ML = 200;
     let checkedIngredientIndices = new Set();
     let anatomyState = null;
     let shakerLidTimer = null;
     let shakerReadyTimer = null;
+    let mixColorAnimFrame = null;
+    let currentMixRgba = { top: [226, 232, 240, 0.72], bot: [148, 163, 184, 0.58] };
 
     function getLayerGradientStops(pal) {
       const m = (pal && pal.color ? pal.color : '').match(/(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\))/g);
       if (m && m.length >= 2) return [m[0], m[1]];
       const c = (pal && pal.dot) || '#F3CB69';
       return [c, c];
+    }
+
+    function parseColorToRgba(str) {
+      if (!str) return [243, 203, 105, 0.9];
+      const s = str.trim();
+      const rgbaMatch = s.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (rgbaMatch) {
+        return [
+          parseFloat(rgbaMatch[1]),
+          parseFloat(rgbaMatch[2]),
+          parseFloat(rgbaMatch[3]),
+          rgbaMatch[4] !== undefined ? parseFloat(rgbaMatch[4]) : 0.92
+        ];
+      }
+      if (s.startsWith('#')) {
+        let hex = s.slice(1);
+        if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+        const num = parseInt(hex.slice(0, 6), 16);
+        if (!Number.isNaN(num)) {
+          return [(num >> 16) & 255, (num >> 8) & 255, num & 255, 0.92];
+        }
+      }
+      return [243, 203, 105, 0.9];
+    }
+
+    function rgbaToCss(arr) {
+      return `rgb(${Math.round(arr[0])}, ${Math.round(arr[1])}, ${Math.round(arr[2])})`;
+    }
+
+    function parseIngredientMl(rawText, mult = 1) {
+      const lower = String(rawText || '').toLowerCase();
+      const mlMatch = lower.match(/(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?\s*ml\b/);
+      if (mlMatch) {
+        const val = mlMatch[2] ? (parseFloat(mlMatch[1]) + parseFloat(mlMatch[2])) / 2 : parseFloat(mlMatch[1]);
+        return val * mult;
+      }
+      const dashMatch = lower.match(/(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?\s*dash\b/);
+      if (dashMatch) {
+        const val = dashMatch[2] ? (parseFloat(dashMatch[1]) + parseFloat(dashMatch[2])) / 2 : parseFloat(dashMatch[1]);
+        return val * 1.5 * mult;
+      }
+      if (lower.includes('lòng trắng trứng')) return 25 * mult;
+      if (lower.includes('top up')) return 35 * mult;
+      if (/1\/3\s*ly/.test(lower)) return 30 * mult;
+      if (/1\/2\s*lon/.test(lower)) return 120 * mult;
+      if (/nửa\s*quả|1\/2/.test(lower)) return 10 * mult;
+      if (/2\/3\s*quả/.test(lower)) return 15 * mult;
+      const fruitMatch = lower.match(/(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?\s*quả\b/);
+      if (fruitMatch) {
+        const val = fruitMatch[2] ? (parseFloat(fruitMatch[1]) + parseFloat(fruitMatch[2])) / 2 : parseFloat(fruitMatch[1]);
+        return (lower.includes('quất') ? val * 6 : val * 16) * mult;
+      }
+      const spoonMatch = lower.match(/(\d+(?:\.\d+)?)\s*(thìa|ấn)\b/);
+      if (spoonMatch) return parseFloat(spoonMatch[1]) * 8 * mult;
+      return 10 * mult;
+    }
+
+    function getPigmentFactor(rawText) {
+      const lower = String(rawText || '').toLowerCase();
+      if (/grenadine|bitters|đậu biếc|blue|vỏ cam|cà phê|kahlua|espresso|coca|cola|vang đỏ|campari|aperol|thanh long|việt quất|dâu|lựu|cherry|pandan|cốm|atiso/.test(lower)) {
+        return 2.1;
+      }
+      if (/dứa|cam|xoài|chanh leo|hoa hồng|rose|dưa hấu|táo|mật ong|baileys|sữa|cốt dừa|kem/.test(lower)) {
+        return 1.55;
+      }
+      if (/chanh|lime|lemon|syrup|siro|đường/.test(lower)) {
+        return 0.72;
+      }
+      if (/vodka|gin|bombay|bacardi|tequila|cointreau|rum|soda|tonic|sparkling|vang nổ|trứng/.test(lower)) {
+        return 0.3;
+      }
+      return 1.0;
+    }
+
+    function computeMixedGradient(checkedMeta) {
+      if (!checkedMeta || checkedMeta.length === 0) {
+        return { top: [226, 232, 240, 0.72], bot: [148, 163, 184, 0.58] };
+      }
+      let wSum = 0;
+      let tr = 0, tg = 0, tb = 0, ta = 0;
+      let br = 0, bg = 0, bb = 0, ba = 0;
+      checkedMeta.forEach((m) => {
+        const w = Math.max(2, m.ml) * m.pigment;
+        wSum += w;
+        tr += m.topRgba[0] * w; tg += m.topRgba[1] * w; tb += m.topRgba[2] * w; ta += m.topRgba[3] * w;
+        br += m.botRgba[0] * w; bg += m.botRgba[1] * w; bb += m.botRgba[2] * w; ba += m.botRgba[3] * w;
+      });
+      if (wSum <= 0) return { top: [226, 232, 240, 0.72], bot: [148, 163, 184, 0.58] };
+      return {
+        top: [tr / wSum, tg / wSum, tb / wSum, Math.max(0.76, Math.min(0.96, ta / wSum))],
+        bot: [br / wSum, bg / wSum, bb / wSum, Math.max(0.72, Math.min(0.95, ba / wSum))]
+      };
+    }
+
+    function applyMixedStopColors(topArr, botArr) {
+      const stopTop = document.getElementById('mixedLiquidStopTop');
+      const stopBot = document.getElementById('mixedLiquidStopBot');
+      const waveEl = document.getElementById('mixed-wave-path');
+      if (stopTop) {
+        stopTop.setAttribute('stop-color', rgbaToCss(topArr));
+        stopTop.setAttribute('stop-opacity', topArr[3].toFixed(2));
+      }
+      if (stopBot) {
+        stopBot.setAttribute('stop-color', rgbaToCss(botArr));
+        stopBot.setAttribute('stop-opacity', botArr[3].toFixed(2));
+      }
+      if (waveEl) {
+        waveEl.setAttribute('fill', rgbaToCss(topArr));
+        waveEl.setAttribute('fill-opacity', Math.min(0.95, topArr[3]).toFixed(2));
+      }
+    }
+
+    function animateMixedGradient(targetTop, targetBot, instant = false) {
+      if (mixColorAnimFrame) {
+        cancelAnimationFrame(mixColorAnimFrame);
+        mixColorAnimFrame = null;
+      }
+      if (instant) {
+        currentMixRgba = { top: [...targetTop], bot: [...targetBot] };
+        applyMixedStopColors(targetTop, targetBot);
+        return;
+      }
+      const startTop = [...currentMixRgba.top];
+      const startBot = [...currentMixRgba.bot];
+      const startTime = performance.now();
+      const duration = 560;
+
+      function step(now) {
+        const raw = Math.min((now - startTime) / duration, 1);
+        const t = 1 - Math.pow(1 - raw, 2.4);
+        const curTop = startTop.map((v, i) => v + (targetTop[i] - v) * t);
+        const curBot = startBot.map((v, i) => v + (targetBot[i] - v) * t);
+        currentMixRgba = { top: curTop, bot: curBot };
+        applyMixedStopColors(curTop, curBot);
+        if (raw < 1) {
+          mixColorAnimFrame = requestAnimationFrame(step);
+        } else {
+          mixColorAnimFrame = null;
+        }
+      }
+      mixColorAnimFrame = requestAnimationFrame(step);
     }
 
     function renderAnatomy(ingredients, method, preserveState = false) {
@@ -3839,19 +4049,27 @@
         checkedIngredientIndices = new Set();
         clearTimeout(shakerLidTimer);
         clearTimeout(shakerReadyTimer);
+        if (mixColorAnimFrame) {
+          cancelAnimationFrame(mixColorAnimFrame);
+          mixColorAnimFrame = null;
+        }
       }
 
       const isShaker = /shake|muddle/i.test(method || '');
+      const isLayer = !isShaker && /layer|phân tầng/i.test(method || '');
+      const isMixedMode = !isLayer;
+
       headingEl.textContent = isShaker
-        ? 'SHAKER ANATOMY / MINH HỌA'
-        : 'ANATOMY OF MIX / MINH HỌA';
-      badgeEl.textContent = isShaker ? 'SHAKER' : 'LY PHA CHẾ';
+        ? 'SHAKER 200ML'
+        : (isLayer ? 'PHÂN TẦNG' : 'LY PHA CHẾ');
+      badgeEl.textContent = isShaker ? 'SHAKER 200ML' : 'LY PHA CHẾ';
+      badgeEl.classList.remove('anatomy-badge-overflow');
 
       const n = ingredients.length;
       const rowH = 12;
       const topPad = isShaker ? 30 : 20;
       const bottomPad = isShaker ? 8 : 20;
-      const liquidH = Math.max(54, n * rowH);
+      const liquidH = Math.max(60, n * rowH);
       const svgH = topPad + liquidH + bottomPad;
       const svgW = 330;
 
@@ -3863,7 +4081,8 @@
       const sumH = heights.reduce((a, b) => a + b, 0);
       heights = heights.map(h => (h / sumH) * liquidH);
 
-      const vX = 266;
+      // Dịch nhẹ bình sang trái để chừa thước đo 50 / 100 / 150 / 200ml bên phải
+      const vX = isShaker ? 254 : 264;
       const vW = 42;
       const liquidTopY = topPad;
       const liquidBotY = topPad + liquidH;
@@ -3872,16 +4091,22 @@
       let vesselBodyChrome = '';
       let shakerLidSvg = '';
       let innerTicksSvg = '';
-
-      // Vạch chia dung tích mờ bên trong bình/ly khi còn trống
-      const tickCount = Math.min(5, Math.max(3, n));
-      for (let t = 1; t < tickCount; t++) {
-        const ty = liquidBotY - (liquidH * t) / tickCount;
-        const tLen = t % 2 === 0 ? 7 : 4.5;
-        innerTicksSvg += `<line x1="${vX + vW - 6 - tLen}" y1="${ty.toFixed(1)}" x2="${vX + vW - 6}" y2="${ty.toFixed(1)}" stroke="rgba(255,245,215,0.22)" stroke-width="0.7" stroke-linecap="round"/>`;
-      }
+      let scaleLabelsSvg = '';
 
       if (isShaker) {
+        // Thước đo dung tích chuẩn 200ml (50 / 100 / 150 / 200ml)
+        [50, 100, 150, 200].forEach((markMl) => {
+          const ratio = markMl / SHAKER_CAPACITY_ML;
+          const ty = liquidBotY - liquidH * ratio;
+          const wallRightX = vX + vW - 1.5 - (1 - ratio) * 5;
+          const isMajor = markMl === 100 || markMl === 200;
+          innerTicksSvg += `<line x1="${(wallRightX - (isMajor ? 7 : 4.5)).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${wallRightX.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="rgba(255,245,215,${isMajor ? 0.38 : 0.22})" stroke-width="${isMajor ? 0.8 : 0.65}" stroke-linecap="round"/>`;
+          scaleLabelsSvg += `
+            <line x1="${(wallRightX + 1.5).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(wallRightX + 4.5).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="rgba(243,203,105,${isMajor ? 0.72 : 0.45})" stroke-width="0.7"/>
+            <text x="${(wallRightX + 6).toFixed(1)}" y="${(ty + 2.2).toFixed(1)}" text-anchor="start" font-size="6.4" font-weight="${isMajor ? 700 : 600}" fill="rgba(252,226,154,${isMajor ? 0.88 : 0.62})">${markMl === 200 ? '200ml' : markMl}</text>
+          `;
+        });
+
         clipShape = `<polygon points="${vX + 1.5},${liquidTopY} ${vX + vW - 1.5},${liquidTopY} ${vX + vW - 6.5},${liquidBotY} ${vX + 6.5},${liquidBotY}" />`;
         shakerLidSvg = `
           <g id="anatomy-shaker-lid" class="anatomy-shaker-lid" style="transform-origin: ${vX + vW}px ${liquidTopY - 2}px;">
@@ -3895,6 +4120,12 @@
           <path d="M ${vX + 6},${liquidTopY + 4} L ${vX + 10.5},${liquidBotY - 4}" stroke="rgba(255,255,255,0.28)" stroke-width="2.6" stroke-linecap="round"/>
         `;
       } else {
+        const tickCount = Math.min(5, Math.max(3, n));
+        for (let t = 1; t < tickCount; t++) {
+          const ty = liquidBotY - (liquidH * t) / tickCount;
+          const tLen = t % 2 === 0 ? 7 : 4.5;
+          innerTicksSvg += `<line x1="${vX + vW - 6 - tLen}" y1="${ty.toFixed(1)}" x2="${vX + vW - 6}" y2="${ty.toFixed(1)}" stroke="rgba(255,245,215,0.22)" stroke-width="0.7" stroke-linecap="round"/>`;
+        }
         clipShape = `<path d="M ${vX + 1.5},${liquidTopY} L ${vX + vW - 1.5},${liquidTopY} C ${vX + vW - 1.5},${liquidBotY - 6} ${vX + vW - 10},${liquidBotY} ${vX + vW / 2},${liquidBotY} C ${vX + 10},${liquidBotY} ${vX + 1.5},${liquidBotY - 6} ${vX + 1.5},${liquidTopY} Z" />`;
         vesselBodyChrome = `
           <ellipse cx="${vX + vW / 2}" cy="${liquidTopY}" rx="${vW / 2 - 1.5}" ry="3" fill="rgba(255,255,255,0.06)" stroke="rgba(243,203,105,0.8)" stroke-width="0.9"/>
@@ -3910,6 +4141,11 @@
       let calloutsSvg = '';
       let curBottom = liquidBotY;
       const layerMeta = [];
+      let totalRecipeMl = 0;
+
+      const anchorX = vX - 28;
+      const textX = anchorX - 5;
+      const checkX = anchorX + 4;
 
       ingredients.forEach((raw, idx) => {
         const scaled = scaleIngredientText(raw, currentMultiplier);
@@ -3919,43 +4155,73 @@
         const pal = getLayerColor(raw, idx);
         const stopColor = pal.dot;
         const [gradTop, gradBot] = getLayerGradientStops(pal);
+        const ml = parseIngredientMl(raw, currentMultiplier);
+        totalRecipeMl += ml;
 
-        layerMeta.push({ idx, h, color: stopColor, yMid });
+        layerMeta.push({
+          idx,
+          h,
+          ml,
+          pigment: getPigmentFactor(raw),
+          color: stopColor,
+          topRgba: parseColorToRgba(gradTop),
+          botRgba: parseColorToRgba(gradBot),
+          yMid
+        });
 
-        layerGradsSvg += `
-          <linearGradient id="layerGrad_${idx}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${gradTop}" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="${gradBot}" stop-opacity="0.92"/>
-          </linearGradient>
-        `;
+        if (isLayer) {
+          layerGradsSvg += `
+            <linearGradient id="layerGrad_${idx}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${gradTop}" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="${gradBot}" stop-opacity="0.92"/>
+            </linearGradient>
+          `;
 
-        layersSvg += `
-          <g class="pour-layer-pos" data-layer-idx="${idx}" style="transform: translateY(${liquidBotY.toFixed(2)}px);">
-            <g class="pour-layer-fill" data-fill-idx="${idx}">
-              <rect x="${vX}" y="${(-h).toFixed(2)}" width="${vW}" height="${(h + 0.8).toFixed(2)}" fill="url(#layerGrad_${idx})" />
-              <line x1="${vX}" y1="${(-h).toFixed(2)}" x2="${vX + vW}" y2="${(-h).toFixed(2)}" stroke="rgba(255,255,255,0.52)" stroke-width="0.65"/>
+          layersSvg += `
+            <g class="pour-layer-pos" data-layer-idx="${idx}" style="transform: translateY(${liquidBotY.toFixed(2)}px);">
+              <g class="pour-layer-fill" data-fill-idx="${idx}">
+                <rect x="${vX}" y="${(-h).toFixed(2)}" width="${vW}" height="${(h + 0.8).toFixed(2)}" fill="url(#layerGrad_${idx})" />
+                <line x1="${vX}" y1="${(-h).toFixed(2)}" x2="${vX + vW}" y2="${(-h).toFixed(2)}" stroke="rgba(255,255,255,0.52)" stroke-width="0.65"/>
+              </g>
             </g>
-          </g>
-        `;
+          `;
+        }
 
         const lineEndX = vX + (isShaker ? 4 : 3.5);
-        const displayStr = scaled.length > 34 ? scaled.slice(0, 33) + '…' : scaled;
+        const displayStr = scaled.length > 33 ? scaled.slice(0, 32) + '…' : scaled;
 
         calloutsSvg += `
           <g class="anatomy-callout" data-callout-idx="${idx}" onclick="toggleIngredientCheck(${idx})">
-            <line class="callout-line" x1="238" y1="${yMid.toFixed(1)}" x2="${lineEndX}" y2="${yMid.toFixed(1)}" stroke="rgba(243,203,105,0.32)" stroke-width="0.8" stroke-dasharray="1.8 1.8"/>
+            <line class="callout-line" x1="${anchorX}" y1="${yMid.toFixed(1)}" x2="${lineEndX}" y2="${yMid.toFixed(1)}" stroke="rgba(243,203,105,0.32)" stroke-width="0.8" stroke-dasharray="1.8 1.8"/>
             <circle class="callout-wall-dot" cx="${lineEndX}" cy="${yMid.toFixed(1)}" r="1.6" fill="rgba(24,5,8,0.9)" stroke="${stopColor}" stroke-width="0.85"/>
-            <circle class="callout-anchor-dot" cx="238" cy="${yMid.toFixed(1)}" r="1.15" fill="rgba(243,203,105,0.45)"/>
-            <text class="callout-check" x="242" y="${(yMid + 2.5).toFixed(1)}" text-anchor="start" font-size="7.2" font-weight="800" fill="#34D399">✓</text>
-            <text class="callout-text" x="233" y="${(yMid + 2.6).toFixed(1)}" text-anchor="end" font-size="8.2" font-weight="600" fill="rgba(247,239,225,0.68)">${escapeXml(displayStr)}</text>
+            <circle class="callout-anchor-dot" cx="${anchorX}" cy="${yMid.toFixed(1)}" r="1.15" fill="rgba(243,203,105,0.45)"/>
+            <text class="callout-check" x="${checkX}" y="${(yMid + 2.5).toFixed(1)}" text-anchor="start" font-size="7.2" font-weight="800" fill="#34D399">✓</text>
+            <text class="callout-text" x="${textX}" y="${(yMid + 2.6).toFixed(1)}" text-anchor="end" font-size="8.1" font-weight="600" fill="rgba(247,239,225,0.68)">${escapeXml(displayStr)}</text>
           </g>
         `;
 
         curBottom = yTop;
       });
 
+      const capacityMl = isShaker ? SHAKER_CAPACITY_ML : Math.max(100, totalRecipeMl);
+
+      // Khối chất lỏng trộn đồng nhất (cho Shaker 200ml và ly pha trộn)
+      const mixedLiquidSvg = isMixedMode ? `
+        <g id="mixed-liquid-group" class="mixed-liquid-group" style="transform: translateY(${liquidBotY.toFixed(2)}px);">
+          <path id="mixed-wave-path" class="mixed-wave-path"
+            d="M ${vX - 6},2 Q ${vX + vW * 0.25},-2.6 ${vX + vW * 0.5},0.6 T ${vX + vW + 6},0.6 L ${vX + vW + 6},6 L ${vX - 6},6 Z"
+            fill="#e2e8f0" fill-opacity="0.85"/>
+          <rect x="${vX - 2}" y="0.5" width="${vW + 4}" height="${(liquidH + 8).toFixed(1)}" fill="url(#mixedLiquidGrad)" />
+          <line x1="${vX}" y1="0.4" x2="${vX + vW}" y2="0.4" stroke="rgba(255,255,255,0.58)" stroke-width="0.85"/>
+          <g id="anatomy-swirl-fx"></g>
+        </g>
+      ` : layersSvg;
+
       anatomyState = {
         isShaker,
+        isLayer,
+        isMixedMode,
+        capacityMl,
         n,
         vX,
         vW,
@@ -3967,9 +4233,13 @@
 
       layoutEl.style.display = 'block';
       layoutEl.innerHTML = `
-        <svg class="anatomy-svg-stage" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Minh họa tỷ lệ tầng">
+        <svg class="anatomy-svg-stage" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Minh họa bình shaker 200ml">
           <defs>
             <clipPath id="vesselClip">${clipShape}</clipPath>
+            <linearGradient id="mixedLiquidGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="mixedLiquidStopTop" offset="0%" stop-color="#e2e8f0" stop-opacity="0.72"/>
+              <stop id="mixedLiquidStopBot" offset="100%" stop-color="#94a3b8" stop-opacity="0.58"/>
+            </linearGradient>
             ${layerGradsSvg}
             <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#64748b"/>
@@ -4003,21 +4273,20 @@
           <!-- Hào quang mạ vàng & tinh tú quanh bình/ly -->
           <circle cx="${vX + vW / 2}" cy="${liquidTopY + liquidH * 0.48}" r="${Math.max(38, liquidH * 0.65)}" fill="url(#vesselHalo)"/>
           <circle cx="${vX - 10}" cy="${liquidTopY + 8}" r="1.2" fill="#FFF3C4" opacity="0.75"/>
-          <circle cx="${vX + vW + 9}" cy="${liquidTopY + 18}" r="1.4" fill="#F8D872" opacity="0.7"/>
-          <path d="M ${vX + vW + 7},${liquidTopY + 4} L ${vX + vW + 8.2},${liquidTopY + 7} L ${vX + vW + 11},${liquidTopY + 8.2} L ${vX + vW + 8.2},${liquidTopY + 9.4} L ${vX + vW + 7},${liquidTopY + 12.2} L ${vX + vW + 5.8},${liquidTopY + 9.4} L ${vX + vW + 3},${liquidTopY + 8.2} L ${vX + vW + 5.8},${liquidTopY + 7} Z" fill="#FFF2BA" opacity="0.8"/>
           <line x1="${vX - 8}" y1="${svgH - 3}" x2="${vX + vW + 8}" y2="${svgH - 3}" stroke="rgba(243,203,105,0.35)" stroke-width="0.8" stroke-linecap="round"/>
 
-          <!-- Nhóm bình Shaker / Ly pha chế (hỗ trợ rung lắc & đổ rót) -->
+          <!-- Nhóm bình Shaker 200ml / Ly pha chế -->
           <g id="anatomy-vessel-group" class="anatomy-vessel-group" onclick="triggerManualVesselShake()" style="cursor: pointer;">
             <g clip-path="url(#vesselClip)">
               <rect x="${vX}" y="${liquidTopY}" width="${vW}" height="${liquidH}" fill="url(#emptyVesselBg)"/>
               ${innerTicksSvg}
-              ${layersSvg}
+              ${mixedLiquidSvg}
               <g id="anatomy-inner-fx"></g>
               <rect x="${vX}" y="${liquidTopY}" width="${vW}" height="${liquidH}" fill="url(#glassShade)"/>
             </g>
 
             ${vesselBodyChrome}
+            ${scaleLabelsSvg}
             <g id="anatomy-pour-fx"></g>
             ${shakerLidSvg}
           </g>
@@ -4030,11 +4299,13 @@
       syncAnatomyLayers({ silent: true });
     }
 
-    function spawnPourEffects(color, surfaceY, layerH) {
+    function spawnPourEffects(color, surfaceY, layerH, isMixedMode = false) {
       if (!anatomyState) return;
       const { isShaker, vX, vW, liquidTopY, liquidBotY } = anatomyState;
       const pourFx = document.getElementById('anatomy-pour-fx');
       const innerFx = document.getElementById('anatomy-inner-fx');
+      const swirlFx = document.getElementById('anatomy-swirl-fx');
+      const mixedGroup = document.getElementById('mixed-liquid-group');
       const lid = document.getElementById('anatomy-shaker-lid');
       const vesselGroup = document.getElementById('anatomy-vessel-group');
       const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -4049,7 +4320,7 @@
         }, 760);
       }
 
-      // 2. Tạo dòng chất lỏng chảy từ trên miệng bình xuống bề mặt
+      // 2. Tạo dòng chất lỏng chảy từ miệng bình xuống bề mặt
       const cx = vX + vW / 2;
       const streamTop = isShaker ? Math.max(2, liquidTopY - 22) : 2;
       const streamEnd = Math.min(liquidBotY - 1, Math.max(liquidTopY + 4, surfaceY + 3));
@@ -4068,11 +4339,38 @@
         setTimeout(() => streamGroup.remove(), 780);
       }
 
-      // 3. Tạo sóng mặt nước, giọt bắn và bọt khí bên trong bình
+      // 3. Hiệu ứng cuộn xoáy hòa trộn màu ngay trong chất lỏng khi đổ vào
+      if (isMixedMode && swirlFx) {
+        const swGroup = document.createElementNS(SVG_NS, 'g');
+        swGroup.innerHTML = `
+          <path class="mix-swirl-ribbon"
+            d="M ${cx - 10},6 C ${cx - 4},2 ${cx + 6},12 ${cx + 12},7"
+            fill="none" stroke="${color}" stroke-width="4.2" stroke-linecap="round"
+            style="--sw-x: 2px; --sw-y: 8px; --sw-rot: 95deg; --sw-x2: -3px; --sw-y2: 16px; --sw-rot2: 185deg; --sw-delay: 0.08s;"/>
+          <path class="mix-swirl-ribbon"
+            d="M ${cx + 10},10 C ${cx + 3},16 ${cx - 7},7 ${cx - 11},14"
+            fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"
+            style="--sw-x: -3px; --sw-y: 10px; --sw-rot: -105deg; --sw-x2: 2px; --sw-y2: 20px; --sw-rot2: -200deg; --sw-delay: 0.16s;"/>
+          <ellipse class="mix-vortex-ring" cx="${cx}" cy="9" rx="9" ry="3.4"
+            fill="none" stroke="rgba(255,253,245,0.65)" stroke-width="1.2" stroke-dasharray="10 6"/>
+        `;
+        swirlFx.appendChild(swGroup);
+        setTimeout(() => swGroup.remove(), 1050);
+      }
+
+      // Sóng mặt nước chao nhẹ khi trộn
+      if (isMixedMode && mixedGroup) {
+        mixedGroup.classList.remove('is-sloshing');
+        void mixedGroup.getBoundingClientRect();
+        mixedGroup.classList.add('is-sloshing');
+        setTimeout(() => mixedGroup.classList.remove('is-sloshing'), 820);
+      }
+
+      // 4. Tạo sóng mặt nước, giọt bắn và bọt khí bên trong bình
       if (innerFx) {
         const fxGroup = document.createElementNS(SVG_NS, 'g');
         const impactY = Math.min(liquidBotY - 2, Math.max(liquidTopY + 2, surfaceY));
-        const bStart = Math.min(liquidBotY - 2, impactY + Math.min(layerH * 0.7, 10));
+        const bStart = Math.min(liquidBotY - 2, impactY + Math.min(layerH * 0.7, 12));
         fxGroup.innerHTML = `
           <ellipse class="pour-ripple-ring" cx="${cx}" cy="${impactY.toFixed(1)}" rx="10" ry="2.2"
             fill="none" stroke="rgba(255,253,245,0.82)" stroke-width="1.1"/>
@@ -4087,7 +4385,7 @@
         setTimeout(() => fxGroup.remove(), 980);
       }
 
-      // 4. Độ nhún nhẹ khi nước rót trúng bình
+      // 5. Độ nhún nhẹ khi nước rót trúng bình
       if (vesselGroup && !vesselGroup.classList.contains('is-shaking')) {
         vesselGroup.classList.remove('is-dipping');
         void vesselGroup.getBoundingClientRect();
@@ -4141,48 +4439,88 @@
     function syncAnatomyLayers(opts = {}) {
       if (!anatomyState) return;
       const { newlyCheckedIdx = null, silent = false } = opts;
-      const { isShaker, n, liquidBotY, layerMeta } = anatomyState;
+      const { isShaker, isMixedMode, capacityMl, n, liquidTopY, liquidBotY, liquidH, layerMeta } = anatomyState;
       const progressEl = document.getElementById('anatomy-progress');
       const badgeEl = document.getElementById('anatomy-badge');
 
-      // Xếp các lớp nguyên liệu đã tick sát đáy bình từ dưới lên
-      let curBottom = liquidBotY;
+      let totalPouredMl = 0;
+      const checkedMeta = [];
       let pouredSurfaceY = liquidBotY;
-      let pouredLayerH = 12;
+      let pouredLayerH = 14;
       let pouredColor = '#F3CB69';
 
-      layerMeta.forEach((meta) => {
-        const isChecked = checkedIngredientIndices.has(meta.idx);
-        const posEl = document.querySelector(`.pour-layer-pos[data-layer-idx="${meta.idx}"]`);
-        const fillEl = document.querySelector(`.pour-layer-fill[data-fill-idx="${meta.idx}"]`);
-        const calloutEl = document.querySelector(`.anatomy-callout[data-callout-idx="${meta.idx}"]`);
-
-        if (isChecked) {
-          const targetBottom = curBottom;
-          const targetTop = targetBottom - meta.h;
-          if (posEl) posEl.style.transform = `translateY(${targetBottom.toFixed(2)}px)`;
-          if (fillEl) {
-            if (!silent && newlyCheckedIdx === meta.idx) {
-              fillEl.classList.add('is-pouring', 'is-filled');
-              setTimeout(() => fillEl.classList.remove('is-pouring'), 640);
-            } else {
-              fillEl.classList.remove('is-pouring');
-              fillEl.classList.add('is-filled');
+      if (isMixedMode) {
+        layerMeta.forEach((meta) => {
+          if (checkedIngredientIndices.has(meta.idx)) {
+            totalPouredMl += meta.ml;
+            checkedMeta.push(meta);
+            if (newlyCheckedIdx === meta.idx) {
+              pouredColor = meta.color;
+              pouredLayerH = Math.max(10, (meta.ml / capacityMl) * liquidH);
             }
           }
-          if (newlyCheckedIdx === meta.idx) {
-            pouredSurfaceY = targetTop;
-            pouredLayerH = meta.h;
-            pouredColor = meta.color;
-          }
-          curBottom = targetTop;
-        } else {
-          if (posEl) posEl.style.transform = `translateY(${curBottom.toFixed(2)}px)`;
-          if (fillEl) {
-            fillEl.classList.remove('is-filled', 'is-pouring');
+        });
+
+        const fillRatio = Math.min(totalPouredMl / capacityMl, 1);
+        const targetSurfaceY = liquidBotY - fillRatio * liquidH;
+        pouredSurfaceY = targetSurfaceY;
+
+        const mixedGroup = document.getElementById('mixed-liquid-group');
+        if (mixedGroup) {
+          if (!silent && newlyCheckedIdx !== null) {
+            mixedGroup.classList.add('is-pouring');
+            mixedGroup.style.transform = `translateY(${targetSurfaceY.toFixed(2)}px)`;
+            setTimeout(() => mixedGroup.classList.remove('is-pouring'), 680);
+          } else {
+            mixedGroup.classList.remove('is-pouring');
+            mixedGroup.style.transform = `translateY(${targetSurfaceY.toFixed(2)}px)`;
           }
         }
 
+        if (checkedMeta.length > 0) {
+          const blended = computeMixedGradient(checkedMeta);
+          const isFirstDrop = !silent && newlyCheckedIdx !== null && checkedMeta.length === 1;
+          animateMixedGradient(blended.top, blended.bot, silent || isFirstDrop);
+        }
+      } else {
+        // Chế độ phân tầng (B52, Sweet Glow, Monkey Brain...)
+        let curBottom = liquidBotY;
+        layerMeta.forEach((meta) => {
+          const isChecked = checkedIngredientIndices.has(meta.idx);
+          const posEl = document.querySelector(`.pour-layer-pos[data-layer-idx="${meta.idx}"]`);
+          const fillEl = document.querySelector(`.pour-layer-fill[data-fill-idx="${meta.idx}"]`);
+
+          if (isChecked) {
+            totalPouredMl += meta.ml;
+            const targetBottom = curBottom;
+            const targetTop = targetBottom - meta.h;
+            if (posEl) posEl.style.transform = `translateY(${targetBottom.toFixed(2)}px)`;
+            if (fillEl) {
+              if (!silent && newlyCheckedIdx === meta.idx) {
+                fillEl.classList.add('is-pouring', 'is-filled');
+                setTimeout(() => fillEl.classList.remove('is-pouring'), 640);
+              } else {
+                fillEl.classList.remove('is-pouring');
+                fillEl.classList.add('is-filled');
+              }
+            }
+            if (newlyCheckedIdx === meta.idx) {
+              pouredSurfaceY = targetTop;
+              pouredLayerH = meta.h;
+              pouredColor = meta.color;
+            }
+            curBottom = targetTop;
+          } else {
+            if (posEl) posEl.style.transform = `translateY(${curBottom.toFixed(2)}px)`;
+            if (fillEl) fillEl.classList.remove('is-filled', 'is-pouring');
+          }
+        });
+      }
+
+      // Cập nhật trạng thái sáng/mờ cho các dòng chú thích bên trái
+      layerMeta.forEach((meta) => {
+        const isChecked = checkedIngredientIndices.has(meta.idx);
+        const calloutEl = document.querySelector(`.anatomy-callout[data-callout-idx="${meta.idx}"]`);
         if (calloutEl) {
           calloutEl.classList.toggle('is-checked', isChecked);
           const textEl = calloutEl.querySelector('.callout-text');
@@ -4201,19 +4539,34 @@
 
       const count = checkedIngredientIndices.size;
       const isFull = n > 0 && count === n;
+      const roundedMl = Math.round(totalPouredMl);
+      const isOverflow = isShaker && roundedMl > SHAKER_CAPACITY_ML;
 
       if (progressEl) {
-        progressEl.textContent = isFull ? `${count}/${n} ✓` : `${count}/${n}`;
-        progressEl.classList.toggle('is-full', isFull);
+        if (isShaker) {
+          progressEl.textContent = isOverflow
+            ? `${roundedMl}/200ml !`
+            : (isFull ? `${roundedMl}/200ml ✓` : `${roundedMl}/200ml`);
+        } else {
+          progressEl.textContent = isFull ? `${count}/${n} ✓` : `${count}/${n}`;
+        }
+        progressEl.classList.toggle('is-overflow', isOverflow);
+        progressEl.classList.toggle('is-full', isFull && !isOverflow);
       }
+
       if (badgeEl) {
-        badgeEl.textContent = isFull
-          ? (isShaker ? 'SẴN SÀNG LẮC!' : 'ĐỦ NGUYÊN LIỆU')
-          : (isShaker ? 'SHAKER' : 'LY PHA CHẾ');
+        badgeEl.classList.toggle('anatomy-badge-overflow', isOverflow);
+        if (isOverflow) {
+          badgeEl.textContent = 'TRÀN 200ML!';
+        } else if (isFull) {
+          badgeEl.textContent = isShaker ? 'SẴN SÀNG LẮC!' : 'ĐỦ NGUYÊN LIỆU';
+        } else {
+          badgeEl.textContent = isShaker ? 'SHAKER 200ML' : 'LY PHA CHẾ';
+        }
       }
 
       if (!silent && newlyCheckedIdx !== null) {
-        spawnPourEffects(pouredColor, pouredSurfaceY, pouredLayerH);
+        spawnPourEffects(pouredColor, pouredSurfaceY, pouredLayerH, isMixedMode);
       }
 
       clearTimeout(shakerReadyTimer);
