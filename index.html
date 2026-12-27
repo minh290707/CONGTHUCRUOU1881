@@ -3874,7 +3874,7 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    const SHAKER_CAPACITY_ML = 200;
+    const SHAKER_CAPACITY_ML = 450;
     let checkedIngredientIndices = new Set();
     let anatomyState = null;
     let shakerLidTimer = null;
@@ -4051,9 +4051,9 @@
       const isMixedMode = !isLayer;
 
       headingEl.textContent = isShaker
-        ? 'SHAKER 200ML'
+        ? `SHAKER ${SHAKER_CAPACITY_ML}ML`
         : (isLayer ? 'PHÂN TẦNG' : 'LY PHA CHẾ');
-      badgeEl.textContent = isShaker ? 'SHAKER 200ML' : 'LY PHA CHẾ';
+      badgeEl.textContent = isShaker ? `SHAKER ${SHAKER_CAPACITY_ML}ML` : 'LY PHA CHẾ';
       badgeEl.classList.remove('anatomy-badge-overflow', 'anatomy-badge-ready');
 
       const n = ingredients.length;
@@ -4071,7 +4071,7 @@
       const sumH = heights.reduce((a, b) => a + b, 0);
       heights = heights.map(h => (h / sumH) * liquidH);
 
-      // Căn giữa bình Shaker 200ml / Ly pha chế thật cân đối trong khung
+      // Căn giữa bình Shaker 450ml / Ly pha chế thật cân đối trong khung
       const vW = 50;
       const vX = Math.round((svgW - vW) / 2);
       const liquidTopY = topPad;
@@ -4084,16 +4084,16 @@
       let scaleLabelsSvg = '';
 
       if (isShaker) {
-        // Thước đo dung tích chuẩn 200ml (50 / 100 / 150 / 200ml)
-        [50, 100, 150, 200].forEach((markMl) => {
+        // Thước đo dung tích chuẩn 450ml (100 / 200 / 300 / 450ml)
+        [100, 200, 300, 450].forEach((markMl) => {
           const ratio = markMl / SHAKER_CAPACITY_ML;
           const ty = liquidBotY - liquidH * ratio;
           const wallRightX = vX + vW - 1.5 - (1 - ratio) * 6;
-          const isMajor = markMl === 100 || markMl === 200;
+          const isMajor = markMl === 200 || markMl === 450;
           innerTicksSvg += `<line x1="${(wallRightX - (isMajor ? 8 : 5)).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${wallRightX.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="rgba(255,245,215,${isMajor ? 0.42 : 0.24})" stroke-width="${isMajor ? 0.85 : 0.65}" stroke-linecap="round"/>`;
           scaleLabelsSvg += `
             <line x1="${(wallRightX + 2).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(wallRightX + 6).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="rgba(243,203,105,${isMajor ? 0.78 : 0.48})" stroke-width="0.8"/>
-            <text x="${(wallRightX + 8.5).toFixed(1)}" y="${(ty + 2.4).toFixed(1)}" text-anchor="start" font-size="7.4" font-weight="${isMajor ? 700 : 600}" fill="rgba(252,226,154,${isMajor ? 0.92 : 0.65})">${markMl === 200 ? '200ml' : markMl + 'ml'}</text>
+            <text x="${(wallRightX + 8.5).toFixed(1)}" y="${(ty + 2.4).toFixed(1)}" text-anchor="start" font-size="7.4" font-weight="${isMajor ? 700 : 600}" fill="rgba(252,226,154,${isMajor ? 0.92 : 0.65})">${markMl}ml</text>
           `;
         });
 
@@ -4176,7 +4176,7 @@
 
       const capacityMl = isShaker ? SHAKER_CAPACITY_ML : Math.max(100, totalRecipeMl);
 
-      // Khối chất lỏng trộn đồng nhất (cho Shaker 200ml và ly pha trộn)
+      // Khối chất lỏng trộn đồng nhất (cho Shaker 450ml và ly pha trộn)
       const mixedLiquidSvg = isMixedMode ? `
         <g id="mixed-liquid-group" class="mixed-liquid-group" style="transform: translateY(${liquidBotY.toFixed(2)}px);">
           <path id="mixed-wave-path" class="mixed-wave-path"
@@ -4204,7 +4204,7 @@
 
       layoutEl.style.display = 'block';
       layoutEl.innerHTML = `
-        <svg class="anatomy-svg-stage" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Minh họa bình shaker 200ml">
+        <svg class="anatomy-svg-stage" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Minh họa bình shaker ${SHAKER_CAPACITY_ML}ml">
           <defs>
             <clipPath id="vesselClip">${clipShape}</clipPath>
             <linearGradient id="mixedLiquidGrad" x1="0" y1="0" x2="0" y2="1">
@@ -4248,7 +4248,7 @@
           <circle cx="${vX + vW + 34}" cy="${liquidTopY + 26}" r="1.2" fill="#F8D872" opacity="0.6"/>
           <line x1="${vX - 14}" y1="${svgH - 3}" x2="${vX + vW + 14}" y2="${svgH - 3}" stroke="rgba(243,203,105,0.38)" stroke-width="0.9" stroke-linecap="round"/>
 
-          <!-- Nhóm bình Shaker 200ml / Ly pha chế -->
+          <!-- Nhóm bình Shaker 450ml / Ly pha chế -->
           <g id="anatomy-vessel-group" class="anatomy-vessel-group" onclick="triggerManualVesselShake()" style="cursor: pointer;">
             <g clip-path="url(#vesselClip)">
               <rect x="${vX}" y="${liquidTopY}" width="${vW}" height="${liquidH}" fill="url(#emptyVesselBg)"/>
@@ -4531,8 +4531,8 @@
       if (progressEl) {
         if (isShaker) {
           progressEl.textContent = isOverflow
-            ? `${roundedMl}/200ml !`
-            : (isFull ? `${roundedMl}/200ml ✓` : `${roundedMl}/200ml`);
+            ? `${roundedMl}/${SHAKER_CAPACITY_ML}ml !`
+            : (isFull ? `${roundedMl}/${SHAKER_CAPACITY_ML}ml ✓` : `${roundedMl}/${SHAKER_CAPACITY_ML}ml`);
         } else {
           progressEl.textContent = isFull ? `${count}/${n} ✓` : `${count}/${n}`;
         }
@@ -4544,11 +4544,11 @@
         badgeEl.classList.toggle('anatomy-badge-overflow', isOverflow);
         badgeEl.classList.toggle('anatomy-badge-ready', isFull && !isOverflow && isShaker);
         if (isOverflow) {
-          badgeEl.textContent = 'TRÀN 200ML!';
+          badgeEl.textContent = `TRÀN ${SHAKER_CAPACITY_ML}ML!`;
         } else if (isFull) {
           badgeEl.textContent = isShaker ? 'SẴN SÀNG LẮC!' : 'ĐỦ NGUYÊN LIỆU';
         } else {
-          badgeEl.textContent = isShaker ? 'SHAKER 200ML' : 'LY PHA CHẾ';
+          badgeEl.textContent = isShaker ? `SHAKER ${SHAKER_CAPACITY_ML}ML` : 'LY PHA CHẾ';
         }
       }
 
