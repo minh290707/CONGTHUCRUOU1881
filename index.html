@@ -1318,9 +1318,42 @@
     }
 
     .gilded-check {
+      position: relative;
       border: 1.5px solid #E8BE5A;
       background: linear-gradient(145deg, rgba(248, 216, 114, 0.14), rgba(20, 4, 7, 0.65));
       box-shadow: inset 0 1px 2px rgba(255, 245, 205, 0.25), 0 1px 4px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .ing-color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--ing-color, #F3CB69);
+      box-shadow: 0 0 6px var(--ing-color, rgba(243, 203, 105, 0.7)), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .ing-pour-sweep {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--ing-color, #F3CB69) 48%, rgba(255, 253, 240, 0.75) 56%, transparent 100%);
+      transform: translateX(-110%);
+    }
+
+    .ing-row.just-checked .ing-pour-sweep {
+      animation: ingPourSweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes ingPourSweep {
+      0% { opacity: 0.42; transform: translateX(-110%); }
+      55% { opacity: 0.26; }
+      100% { opacity: 0; transform: translateX(115%); }
     }
 
     .ing-row.checked {
@@ -1333,6 +1366,23 @@
       background: linear-gradient(135deg, #10B981, #047857);
       border-color: #A7F3D0;
       color: #FFFFFF;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .ing-row.just-checked .gilded-check {
+      animation: checkPopBounce 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes checkPopBounce {
+      0% { transform: scale(0.75); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+      45% { transform: scale(1.28); box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      75% { transform: scale(0.94); }
+      100% { transform: scale(1); }
+    }
+
+    .ing-row.checked .ing-color-dot {
+      transform: scale(0.85);
+      opacity: 0.72;
     }
 
     .ing-row.checked .ing-label { text-decoration: line-through; opacity: 0.58; }
@@ -1498,13 +1548,179 @@
 
     .anatomy-svg-stage {
       width: 100%;
-      max-height: 148px;
+      max-height: 162px;
       display: block;
       margin: 0 auto;
+      overflow: visible;
     }
 
     .anatomy-svg-stage text {
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .anatomy-progress-pill {
+      background: rgba(24, 5, 8, 0.85);
+      border: 1px solid rgba(243, 203, 105, 0.45);
+      color: #FCE29A;
+      transition: all 0.3s ease;
+    }
+
+    .anatomy-progress-pill.is-full {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(5, 150, 105, 0.5));
+      border-color: rgba(110, 231, 183, 0.8);
+      color: #ECFDF5;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+    }
+
+    .anatomy-vessel-group {
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+
+    .anatomy-vessel-group.is-dipping {
+      animation: vesselPourDip 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .anatomy-vessel-group.is-shaking {
+      animation: shakerReadyShake 0.78s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .anatomy-vessel-group.is-glinting {
+      animation: glassReadyPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes vesselPourDip {
+      0% { transform: translateY(0) rotate(0deg); }
+      38% { transform: translateY(2px) rotate(-1.2deg); }
+      72% { transform: translateY(-0.6px) rotate(0.6deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    @keyframes shakerReadyShake {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      14%  { transform: translate(-2px, -3px) rotate(-16deg); }
+      28%  { transform: translate(2.5px, 2.5px) rotate(-12deg); }
+      42%  { transform: translate(-2.5px, -3.5px) rotate(-18deg); }
+      56%  { transform: translate(2.5px, 2px) rotate(-11deg); }
+      70%  { transform: translate(-2px, -3px) rotate(-16deg); }
+      84%  { transform: translate(1px, 1px) rotate(4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes glassReadyPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .anatomy-shaker-lid {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .anatomy-shaker-lid.is-open {
+      transform: translate(5px, -8px) rotate(22deg);
+    }
+
+    .pour-layer-pos {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pour-layer-fill {
+      transform-origin: 0px 0px;
+      transform: scaleY(0);
+      opacity: 0;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .pour-layer-fill.is-filled {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    .pour-layer-fill.is-pouring {
+      transition-delay: 0.08s;
+    }
+
+    .pour-stream-line {
+      stroke-dasharray: var(--stream-len, 80) var(--stream-len, 80);
+      stroke-dashoffset: var(--stream-len, 80);
+      animation: pourStreamFlow 0.72s cubic-bezier(0.32, 0.05, 0.22, 1) forwards;
+    }
+
+    @keyframes pourStreamFlow {
+      0%   { stroke-dashoffset: var(--stream-len, 80); opacity: 0.95; }
+      22%  { stroke-dashoffset: 0; opacity: 1; }
+      72%  { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: calc(var(--stream-len, 80) * -1); opacity: 0.15; }
+    }
+
+    .pour-splash-drop {
+      animation: pourSplashArc 0.46s cubic-bezier(0.2, 0.8, 0.3, 1) 0.1s forwards;
+      opacity: 0;
+    }
+
+    @keyframes pourSplashArc {
+      0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+      22%  { opacity: 0.95; }
+      100% { transform: translate(var(--dx, 6px), var(--dy, -10px)) scale(0.2); opacity: 0; }
+    }
+
+    .pour-ripple-ring {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: pourRippleExpand 0.48s ease-out 0.1s forwards;
+      opacity: 0;
+    }
+
+    @keyframes pourRippleExpand {
+      0%   { transform: scaleX(0.25) scaleY(0.4); opacity: 0.9; }
+      100% { transform: scaleX(1.35) scaleY(1.2); opacity: 0; }
+    }
+
+    .pour-bubble {
+      animation: pourBubbleFloat 0.72s ease-out var(--b-delay, 0.15s) forwards;
+      opacity: 0;
+    }
+
+    @keyframes pourBubbleFloat {
+      0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      25%  { opacity: 0.85; }
+      100% { transform: translate(var(--bx, 2px), var(--by, -16px)) scale(1.1); opacity: 0; }
+    }
+
+    .shaker-sparkle-burst {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: sparkleBurstPop 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--s-delay, 0s) forwards;
+      opacity: 0;
+    }
+
+    @keyframes sparkleBurstPop {
+      0%   { transform: translate(0, 0) scale(0.2) rotate(0deg); opacity: 0; }
+      28%  { opacity: 1; }
+      100% { transform: translate(var(--sx, 10px), var(--sy, -10px)) scale(1.15) rotate(65deg); opacity: 0; }
+    }
+
+    .anatomy-callout {
+      cursor: pointer;
+      transition: opacity 0.28s ease;
+    }
+
+    .anatomy-callout .callout-text {
+      transition: fill 0.25s ease, opacity 0.25s ease;
+    }
+
+    .anatomy-callout .callout-line {
+      transition: stroke 0.25s ease, stroke-opacity 0.25s ease;
+    }
+
+    .anatomy-callout .callout-check {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      opacity: 0;
+    }
+
+    .anatomy-callout.is-checked .callout-check {
+      opacity: 1;
     }
 
     .gilded-control-bar {
@@ -3396,15 +3612,20 @@
         <span class="gilded-corner-ornament br"></span>
         <div class="relative z-10 flex items-center justify-between gap-2 mb-1.5 px-1">
           <div class="flex items-center gap-1.5 min-w-0 flex-1">
-            <span class="text-[#F8D872] text-[10px] leading-none">❖</span>
-            <span id="anatomy-heading" class="gilded-heading-text text-[10px] font-extrabold uppercase tracking-[0.14em] shrink-0">
+            <span class="text-[#F8D872] text-[10px] leading-none shrink-0">❖</span>
+            <span id="anatomy-heading" class="gilded-heading-text text-[10px] font-extrabold uppercase tracking-[0.12em] truncate">
               MINH HỌA TỶ LỆ
             </span>
-            <span class="gilded-divider-line"></span>
+            <span class="gilded-divider-line hidden sm:block"></span>
           </div>
-          <span id="anatomy-badge" class="gilded-bottle-btn text-[8.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0">
-            LY PHA CHẾ
-          </span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="anatomy-progress" class="anatomy-progress-pill text-[9px] font-extrabold tracking-wider px-2 py-0.5 rounded-full shrink-0">
+              0/0
+            </span>
+            <span id="anatomy-badge" class="gilded-bottle-btn text-[8.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0">
+              LY PHA CHẾ
+            </span>
+          </div>
         </div>
         <div class="anatomy-layout relative z-10"></div>
       </div>
@@ -3431,12 +3652,11 @@
       </div>
 
       <div>
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-2 min-w-0 flex-1">
-            <span class="text-[#F8D872] text-xs leading-none drop-shadow-[0_0_6px_rgba(248,216,114,0.6)]">❖</span>
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-[#F8D872] text-xs leading-none drop-shadow-[0_0_6px_rgba(248,216,114,0.6)] shrink-0">❖</span>
             <h3 class="gilded-heading-text text-xs font-extrabold uppercase tracking-[0.12em] shrink-0">Định lượng nguyên liệu</h3>
             <span id="active-mult-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#E52932] text-white shrink-0">Đang nhân x2</span>
-            <span class="gilded-divider-line"></span>
           </div>
           <span class="text-[11px] font-medium text-[#F7EFE1]/70 shrink-0">Chạm ô để tick • <span class="text-[#FCE08B] font-bold">Xem chai</span></span>
         </div>
@@ -3597,11 +3817,29 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function renderAnatomy(ingredients, method) {
+    let checkedIngredientIndices = new Set();
+    let anatomyState = null;
+    let shakerLidTimer = null;
+    let shakerReadyTimer = null;
+
+    function getLayerGradientStops(pal) {
+      const m = (pal && pal.color ? pal.color : '').match(/(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\))/g);
+      if (m && m.length >= 2) return [m[0], m[1]];
+      const c = (pal && pal.dot) || '#F3CB69';
+      return [c, c];
+    }
+
+    function renderAnatomy(ingredients, method, preserveState = false) {
       const layoutEl = document.querySelector('.anatomy-layout');
       const headingEl = document.getElementById('anatomy-heading');
       const badgeEl = document.getElementById('anatomy-badge');
       if (!layoutEl) return;
+
+      if (!preserveState) {
+        checkedIngredientIndices = new Set();
+        clearTimeout(shakerLidTimer);
+        clearTimeout(shakerReadyTimer);
+      }
 
       const isShaker = /shake|muddle/i.test(method || '');
       headingEl.textContent = isShaker
@@ -3610,8 +3848,8 @@
       badgeEl.textContent = isShaker ? 'SHAKER' : 'LY PHA CHẾ';
 
       const n = ingredients.length;
-      const rowH = 12; // Thu nhỏ còn ~40% so với bản cũ (30)
-      const topPad = isShaker ? 24 : 14;
+      const rowH = 12;
+      const topPad = isShaker ? 30 : 20;
       const bottomPad = isShaker ? 8 : 20;
       const liquidH = Math.max(54, n * rowH);
       const svgH = topPad + liquidH + bottomPad;
@@ -3631,20 +3869,34 @@
       const liquidBotY = topPad + liquidH;
 
       let clipShape = '';
-      let vesselChrome = '';
+      let vesselBodyChrome = '';
+      let shakerLidSvg = '';
+      let innerTicksSvg = '';
+
+      // Vạch chia dung tích mờ bên trong bình/ly khi còn trống
+      const tickCount = Math.min(5, Math.max(3, n));
+      for (let t = 1; t < tickCount; t++) {
+        const ty = liquidBotY - (liquidH * t) / tickCount;
+        const tLen = t % 2 === 0 ? 7 : 4.5;
+        innerTicksSvg += `<line x1="${vX + vW - 6 - tLen}" y1="${ty.toFixed(1)}" x2="${vX + vW - 6}" y2="${ty.toFixed(1)}" stroke="rgba(255,245,215,0.22)" stroke-width="0.7" stroke-linecap="round"/>`;
+      }
 
       if (isShaker) {
         clipShape = `<polygon points="${vX + 1.5},${liquidTopY} ${vX + vW - 1.5},${liquidTopY} ${vX + vW - 6.5},${liquidBotY} ${vX + 6.5},${liquidBotY}" />`;
-        vesselChrome = `
-          <rect x="${vX + 13}" y="${liquidTopY - 21}" width="16" height="7" rx="3" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="0.7"/>
-          <path d="M ${vX - 1},${liquidTopY - 2} Q ${vX + 2},${liquidTopY - 15} ${vX + vW / 2},${liquidTopY - 15} Q ${vX + vW - 2},${liquidTopY - 15} ${vX + vW + 1},${liquidTopY - 2} Z" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="0.7"/>
-          <rect x="${vX - 1.5}" y="${liquidTopY - 2}" width="${vW + 3}" height="2.6" rx="1" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="0.4"/>
-          <polygon points="${vX + 1.5},${liquidTopY} ${vX + vW - 1.5},${liquidTopY} ${vX + vW - 6.5},${liquidBotY} ${vX + 6.5},${liquidBotY}" fill="none" stroke="rgba(241,245,249,0.75)" stroke-width="1"/>
+        shakerLidSvg = `
+          <g id="anatomy-shaker-lid" class="anatomy-shaker-lid" style="transform-origin: ${vX + vW}px ${liquidTopY - 2}px;">
+            <rect x="${vX + 13}" y="${liquidTopY - 21}" width="16" height="7" rx="3" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="0.7"/>
+            <path d="M ${vX - 1},${liquidTopY - 2} Q ${vX + 2},${liquidTopY - 15} ${vX + vW / 2},${liquidTopY - 15} Q ${vX + vW - 2},${liquidTopY - 15} ${vX + vW + 1},${liquidTopY - 2} Z" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="0.7"/>
+            <rect x="${vX - 1.5}" y="${liquidTopY - 2}" width="${vW + 3}" height="2.6" rx="1" fill="url(#steelGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="0.4"/>
+          </g>
+        `;
+        vesselBodyChrome = `
+          <polygon points="${vX + 1.5},${liquidTopY} ${vX + vW - 1.5},${liquidTopY} ${vX + vW - 6.5},${liquidBotY} ${vX + 6.5},${liquidBotY}" fill="none" stroke="rgba(241,245,249,0.78)" stroke-width="1.05"/>
           <path d="M ${vX + 6},${liquidTopY + 4} L ${vX + 10.5},${liquidBotY - 4}" stroke="rgba(255,255,255,0.28)" stroke-width="2.6" stroke-linecap="round"/>
         `;
       } else {
         clipShape = `<path d="M ${vX + 1.5},${liquidTopY} L ${vX + vW - 1.5},${liquidTopY} C ${vX + vW - 1.5},${liquidBotY - 6} ${vX + vW - 10},${liquidBotY} ${vX + vW / 2},${liquidBotY} C ${vX + 10},${liquidBotY} ${vX + 1.5},${liquidBotY - 6} ${vX + 1.5},${liquidTopY} Z" />`;
-        vesselChrome = `
+        vesselBodyChrome = `
           <ellipse cx="${vX + vW / 2}" cy="${liquidTopY}" rx="${vW / 2 - 1.5}" ry="3" fill="rgba(255,255,255,0.06)" stroke="rgba(243,203,105,0.8)" stroke-width="0.9"/>
           <path d="M ${vX + 1.5},${liquidTopY} L ${vX + vW - 1.5},${liquidTopY} C ${vX + vW - 1.5},${liquidBotY - 6} ${vX + vW - 10},${liquidBotY} ${vX + vW / 2},${liquidBotY} C ${vX + 10},${liquidBotY} ${vX + 1.5},${liquidBotY - 6} ${vX + 1.5},${liquidTopY}" fill="none" stroke="rgba(243,203,105,0.75)" stroke-width="1"/>
           <path d="M ${vX + 6.5},${liquidTopY + 6} C ${vX + 6.5},${liquidBotY - 10} ${vX + 10},${liquidBotY - 4} ${vX + 13},${liquidBotY - 3}" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.2" stroke-linecap="round"/>
@@ -3653,9 +3905,11 @@
         `;
       }
 
+      let layerGradsSvg = '';
       let layersSvg = '';
       let calloutsSvg = '';
       let curBottom = liquidBotY;
+      const layerMeta = [];
 
       ingredients.forEach((raw, idx) => {
         const scaled = scaleIngredientText(raw, currentMultiplier);
@@ -3664,32 +3918,59 @@
         const yMid = yTop + h / 2;
         const pal = getLayerColor(raw, idx);
         const stopColor = pal.dot;
+        const [gradTop, gradBot] = getLayerGradientStops(pal);
+
+        layerMeta.push({ idx, h, color: stopColor, yMid });
+
+        layerGradsSvg += `
+          <linearGradient id="layerGrad_${idx}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${gradTop}" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="${gradBot}" stop-opacity="0.92"/>
+          </linearGradient>
+        `;
 
         layersSvg += `
-          <rect x="${vX}" y="${yTop}" width="${vW}" height="${h + 0.4}" fill="${stopColor}" fill-opacity="0.88" />
-          <line x1="${vX}" y1="${yTop}" x2="${vX + vW}" y2="${yTop}" stroke="rgba(255,255,255,0.35)" stroke-width="0.5"/>
+          <g class="pour-layer-pos" data-layer-idx="${idx}" style="transform: translateY(${liquidBotY.toFixed(2)}px);">
+            <g class="pour-layer-fill" data-fill-idx="${idx}">
+              <rect x="${vX}" y="${(-h).toFixed(2)}" width="${vW}" height="${(h + 0.8).toFixed(2)}" fill="url(#layerGrad_${idx})" />
+              <line x1="${vX}" y1="${(-h).toFixed(2)}" x2="${vX + vW}" y2="${(-h).toFixed(2)}" stroke="rgba(255,255,255,0.52)" stroke-width="0.65"/>
+            </g>
+          </g>
         `;
 
         const lineEndX = vX + (isShaker ? 4 : 3.5);
-        const displayStr = scaled.length > 36 ? scaled.slice(0, 35) + '…' : scaled;
+        const displayStr = scaled.length > 34 ? scaled.slice(0, 33) + '…' : scaled;
 
         calloutsSvg += `
-          <g>
-            <line x1="238" y1="${yMid}" x2="${lineEndX}" y2="${yMid}" stroke="rgba(243,203,105,0.5)" stroke-width="0.8" stroke-dasharray="1.8 1.8"/>
-            <circle cx="${lineEndX}" cy="${yMid}" r="1.5" fill="${stopColor}" stroke="#FFFDF8" stroke-width="0.6"/>
-            <circle cx="238" cy="${yMid}" r="1.1" fill="#F3CB69"/>
-            <text x="233" y="${yMid + 2.6}" text-anchor="end" font-size="8.2" font-weight="600" fill="#F7EFE1">${escapeXml(displayStr)}</text>
+          <g class="anatomy-callout" data-callout-idx="${idx}" onclick="toggleIngredientCheck(${idx})">
+            <line class="callout-line" x1="238" y1="${yMid.toFixed(1)}" x2="${lineEndX}" y2="${yMid.toFixed(1)}" stroke="rgba(243,203,105,0.32)" stroke-width="0.8" stroke-dasharray="1.8 1.8"/>
+            <circle class="callout-wall-dot" cx="${lineEndX}" cy="${yMid.toFixed(1)}" r="1.6" fill="rgba(24,5,8,0.9)" stroke="${stopColor}" stroke-width="0.85"/>
+            <circle class="callout-anchor-dot" cx="238" cy="${yMid.toFixed(1)}" r="1.15" fill="rgba(243,203,105,0.45)"/>
+            <text class="callout-check" x="242" y="${(yMid + 2.5).toFixed(1)}" text-anchor="start" font-size="7.2" font-weight="800" fill="#34D399">✓</text>
+            <text class="callout-text" x="233" y="${(yMid + 2.6).toFixed(1)}" text-anchor="end" font-size="8.2" font-weight="600" fill="rgba(247,239,225,0.68)">${escapeXml(displayStr)}</text>
           </g>
         `;
 
         curBottom = yTop;
       });
 
+      anatomyState = {
+        isShaker,
+        n,
+        vX,
+        vW,
+        liquidTopY,
+        liquidBotY,
+        liquidH,
+        layerMeta
+      };
+
       layoutEl.style.display = 'block';
       layoutEl.innerHTML = `
         <svg class="anatomy-svg-stage" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Minh họa tỷ lệ tầng">
           <defs>
             <clipPath id="vesselClip">${clipShape}</clipPath>
+            ${layerGradsSvg}
             <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#64748b"/>
               <stop offset="32%" stop-color="#f8fafc"/>
@@ -3707,6 +3988,11 @@
               <stop offset="75%" stop-color="rgba(0,0,0,0.05)"/>
               <stop offset="100%" stop-color="rgba(0,0,0,0.28)"/>
             </linearGradient>
+            <linearGradient id="emptyVesselBg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.11)"/>
+              <stop offset="45%" stop-color="rgba(255,245,220,0.04)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.18)"/>
+            </linearGradient>
             <radialGradient id="vesselHalo" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="rgba(252,224,139,0.28)"/>
               <stop offset="55%" stop-color="rgba(243,203,105,0.08)"/>
@@ -3714,22 +4000,228 @@
             </radialGradient>
           </defs>
 
-          <!-- Hào quang mạ vàng & tinh tú quanh ly -->
+          <!-- Hào quang mạ vàng & tinh tú quanh bình/ly -->
           <circle cx="${vX + vW / 2}" cy="${liquidTopY + liquidH * 0.48}" r="${Math.max(38, liquidH * 0.65)}" fill="url(#vesselHalo)"/>
           <circle cx="${vX - 10}" cy="${liquidTopY + 8}" r="1.2" fill="#FFF3C4" opacity="0.75"/>
           <circle cx="${vX + vW + 9}" cy="${liquidTopY + 18}" r="1.4" fill="#F8D872" opacity="0.7"/>
           <path d="M ${vX + vW + 7},${liquidTopY + 4} L ${vX + vW + 8.2},${liquidTopY + 7} L ${vX + vW + 11},${liquidTopY + 8.2} L ${vX + vW + 8.2},${liquidTopY + 9.4} L ${vX + vW + 7},${liquidTopY + 12.2} L ${vX + vW + 5.8},${liquidTopY + 9.4} L ${vX + vW + 3},${liquidTopY + 8.2} L ${vX + vW + 5.8},${liquidTopY + 7} Z" fill="#FFF2BA" opacity="0.8"/>
           <line x1="${vX - 8}" y1="${svgH - 3}" x2="${vX + vW + 8}" y2="${svgH - 3}" stroke="rgba(243,203,105,0.35)" stroke-width="0.8" stroke-linecap="round"/>
 
-          <g clip-path="url(#vesselClip)">
-            ${layersSvg}
-            <rect x="${vX}" y="${liquidTopY}" width="${vW}" height="${liquidH}" fill="url(#glassShade)"/>
+          <!-- Nhóm bình Shaker / Ly pha chế (hỗ trợ rung lắc & đổ rót) -->
+          <g id="anatomy-vessel-group" class="anatomy-vessel-group" onclick="triggerManualVesselShake()" style="cursor: pointer;">
+            <g clip-path="url(#vesselClip)">
+              <rect x="${vX}" y="${liquidTopY}" width="${vW}" height="${liquidH}" fill="url(#emptyVesselBg)"/>
+              ${innerTicksSvg}
+              ${layersSvg}
+              <g id="anatomy-inner-fx"></g>
+              <rect x="${vX}" y="${liquidTopY}" width="${vW}" height="${liquidH}" fill="url(#glassShade)"/>
+            </g>
+
+            ${vesselBodyChrome}
+            <g id="anatomy-pour-fx"></g>
+            ${shakerLidSvg}
           </g>
 
-          ${vesselChrome}
+          <g id="anatomy-sparkle-fx"></g>
           ${calloutsSvg}
         </svg>
       `;
+
+      syncAnatomyLayers({ silent: true });
+    }
+
+    function spawnPourEffects(color, surfaceY, layerH) {
+      if (!anatomyState) return;
+      const { isShaker, vX, vW, liquidTopY, liquidBotY } = anatomyState;
+      const pourFx = document.getElementById('anatomy-pour-fx');
+      const innerFx = document.getElementById('anatomy-inner-fx');
+      const lid = document.getElementById('anatomy-shaker-lid');
+      const vesselGroup = document.getElementById('anatomy-vessel-group');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      // 1. Mở nắp shaker rồi tự đóng lại sau khi rót xong
+      if (isShaker && lid) {
+        lid.classList.add('is-open');
+        clearTimeout(shakerLidTimer);
+        shakerLidTimer = setTimeout(() => {
+          const curLid = document.getElementById('anatomy-shaker-lid');
+          if (curLid) curLid.classList.remove('is-open');
+        }, 760);
+      }
+
+      // 2. Tạo dòng chất lỏng chảy từ trên miệng bình xuống bề mặt
+      const cx = vX + vW / 2;
+      const streamTop = isShaker ? Math.max(2, liquidTopY - 22) : 2;
+      const streamEnd = Math.min(liquidBotY - 1, Math.max(liquidTopY + 4, surfaceY + 3));
+      const streamLen = Math.max(14, Math.round(streamEnd - streamTop));
+
+      if (pourFx) {
+        const streamGroup = document.createElementNS(SVG_NS, 'g');
+        streamGroup.innerHTML = `
+          <line class="pour-stream-line" x1="${cx}" y1="${streamTop}" x2="${cx}" y2="${streamEnd}"
+            stroke="${color}" stroke-width="4.4" stroke-linecap="round" style="--stream-len: ${streamLen};" />
+          <line class="pour-stream-line" x1="${cx - 0.8}" y1="${streamTop}" x2="${cx - 0.8}" y2="${streamEnd}"
+            stroke="rgba(255,255,255,0.68)" stroke-width="1.2" stroke-linecap="round" style="--stream-len: ${streamLen};" />
+        `;
+        pourFx.innerHTML = '';
+        pourFx.appendChild(streamGroup);
+        setTimeout(() => streamGroup.remove(), 780);
+      }
+
+      // 3. Tạo sóng mặt nước, giọt bắn và bọt khí bên trong bình
+      if (innerFx) {
+        const fxGroup = document.createElementNS(SVG_NS, 'g');
+        const impactY = Math.min(liquidBotY - 2, Math.max(liquidTopY + 2, surfaceY));
+        const bStart = Math.min(liquidBotY - 2, impactY + Math.min(layerH * 0.7, 10));
+        fxGroup.innerHTML = `
+          <ellipse class="pour-ripple-ring" cx="${cx}" cy="${impactY.toFixed(1)}" rx="10" ry="2.2"
+            fill="none" stroke="rgba(255,253,245,0.82)" stroke-width="1.1"/>
+          <circle class="pour-splash-drop" cx="${cx - 2}" cy="${impactY.toFixed(1)}" r="1.6" fill="${color}" style="--dx: -8px; --dy: -10px;"/>
+          <circle class="pour-splash-drop" cx="${cx + 2}" cy="${impactY.toFixed(1)}" r="1.4" fill="${color}" style="--dx: 9px; --dy: -11px;"/>
+          <circle class="pour-splash-drop" cx="${cx}" cy="${impactY.toFixed(1)}" r="1.2" fill="#FFFDF5" style="--dx: 3px; --dy: -13px;"/>
+          <circle class="pour-bubble" cx="${cx - 6}" cy="${bStart.toFixed(1)}" r="1.1" fill="rgba(255,255,255,0.72)" style="--bx: -2px; --by: -15px; --b-delay: 0.16s;"/>
+          <circle class="pour-bubble" cx="${cx + 5}" cy="${(bStart + 1).toFixed(1)}" r="0.95" fill="rgba(255,255,255,0.68)" style="--bx: 2px; --by: -18px; --b-delay: 0.24s;"/>
+          <circle class="pour-bubble" cx="${cx + 1}" cy="${(bStart - 1).toFixed(1)}" r="1.25" fill="rgba(255,255,255,0.6)" style="--bx: -1px; --by: -13px; --b-delay: 0.3s;"/>
+        `;
+        innerFx.appendChild(fxGroup);
+        setTimeout(() => fxGroup.remove(), 980);
+      }
+
+      // 4. Độ nhún nhẹ khi nước rót trúng bình
+      if (vesselGroup && !vesselGroup.classList.contains('is-shaking')) {
+        vesselGroup.classList.remove('is-dipping');
+        void vesselGroup.getBoundingClientRect();
+        vesselGroup.classList.add('is-dipping');
+        setTimeout(() => vesselGroup.classList.remove('is-dipping'), 380);
+      }
+    }
+
+    function triggerVesselReadyFx(forceShake = false) {
+      if (!anatomyState) return;
+      const { isShaker, vX, vW, liquidTopY, liquidH } = anatomyState;
+      const vesselGroup = document.getElementById('anatomy-vessel-group');
+      const sparkleFx = document.getElementById('anatomy-sparkle-fx');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      if (vesselGroup) {
+        const cls = (isShaker || forceShake) ? 'is-shaking' : 'is-glinting';
+        vesselGroup.classList.remove('is-dipping', 'is-shaking', 'is-glinting');
+        void vesselGroup.getBoundingClientRect();
+        vesselGroup.classList.add(cls);
+        setTimeout(() => vesselGroup.classList.remove(cls), 820);
+      }
+
+      if (sparkleFx) {
+        const cx = vX + vW / 2;
+        const cy = liquidTopY + liquidH * 0.42;
+        const stars = [
+          { x: cx - 18, y: cy - 16, sx: -12, sy: -10, d: '0.02s', s: 1 },
+          { x: cx + 20, y: cy - 18, sx: 12, sy: -11, d: '0.08s', s: 0.95 },
+          { x: cx - 22, y: cy + 8,  sx: -11, sy: 6,   d: '0.14s', s: 0.8 },
+          { x: cx + 22, y: cy + 6,  sx: 13, sy: 7,    d: '0.18s', s: 0.85 },
+          { x: cx + 2,  y: liquidTopY - 12, sx: 0, sy: -12, d: '0.1s', s: 0.9 }
+        ];
+        const g = document.createElementNS(SVG_NS, 'g');
+        g.innerHTML = stars.map(st => `
+          <path class="shaker-sparkle-burst"
+            d="M ${st.x},${st.y - 4.2 * st.s} L ${st.x + 1.1 * st.s},${st.y - 1.1 * st.s} L ${st.x + 4.2 * st.s},${st.y} L ${st.x + 1.1 * st.s},${st.y + 1.1 * st.s} L ${st.x},${st.y + 4.2 * st.s} L ${st.x - 1.1 * st.s},${st.y + 1.1 * st.s} L ${st.x - 4.2 * st.s},${st.y} L ${st.x - 1.1 * st.s},${st.y - 1.1 * st.s} Z"
+            fill="#FFF2B2" style="--sx: ${st.sx}px; --sy: ${st.sy}px; --s-delay: ${st.d};"/>
+        `).join('');
+        sparkleFx.innerHTML = '';
+        sparkleFx.appendChild(g);
+        setTimeout(() => g.remove(), 950);
+      }
+    }
+
+    function triggerManualVesselShake() {
+      if (!anatomyState || checkedIngredientIndices.size === 0) return;
+      triggerVesselReadyFx(true);
+    }
+
+    function syncAnatomyLayers(opts = {}) {
+      if (!anatomyState) return;
+      const { newlyCheckedIdx = null, silent = false } = opts;
+      const { isShaker, n, liquidBotY, layerMeta } = anatomyState;
+      const progressEl = document.getElementById('anatomy-progress');
+      const badgeEl = document.getElementById('anatomy-badge');
+
+      // Xếp các lớp nguyên liệu đã tick sát đáy bình từ dưới lên
+      let curBottom = liquidBotY;
+      let pouredSurfaceY = liquidBotY;
+      let pouredLayerH = 12;
+      let pouredColor = '#F3CB69';
+
+      layerMeta.forEach((meta) => {
+        const isChecked = checkedIngredientIndices.has(meta.idx);
+        const posEl = document.querySelector(`.pour-layer-pos[data-layer-idx="${meta.idx}"]`);
+        const fillEl = document.querySelector(`.pour-layer-fill[data-fill-idx="${meta.idx}"]`);
+        const calloutEl = document.querySelector(`.anatomy-callout[data-callout-idx="${meta.idx}"]`);
+
+        if (isChecked) {
+          const targetBottom = curBottom;
+          const targetTop = targetBottom - meta.h;
+          if (posEl) posEl.style.transform = `translateY(${targetBottom.toFixed(2)}px)`;
+          if (fillEl) {
+            if (!silent && newlyCheckedIdx === meta.idx) {
+              fillEl.classList.add('is-pouring', 'is-filled');
+              setTimeout(() => fillEl.classList.remove('is-pouring'), 640);
+            } else {
+              fillEl.classList.remove('is-pouring');
+              fillEl.classList.add('is-filled');
+            }
+          }
+          if (newlyCheckedIdx === meta.idx) {
+            pouredSurfaceY = targetTop;
+            pouredLayerH = meta.h;
+            pouredColor = meta.color;
+          }
+          curBottom = targetTop;
+        } else {
+          if (posEl) posEl.style.transform = `translateY(${curBottom.toFixed(2)}px)`;
+          if (fillEl) {
+            fillEl.classList.remove('is-filled', 'is-pouring');
+          }
+        }
+
+        if (calloutEl) {
+          calloutEl.classList.toggle('is-checked', isChecked);
+          const textEl = calloutEl.querySelector('.callout-text');
+          const lineEl = calloutEl.querySelector('.callout-line');
+          const wallDot = calloutEl.querySelector('.callout-wall-dot');
+          const anchorDot = calloutEl.querySelector('.callout-anchor-dot');
+          if (textEl) textEl.setAttribute('fill', isChecked ? '#FFF8DC' : 'rgba(247,239,225,0.68)');
+          if (lineEl) lineEl.setAttribute('stroke', isChecked ? 'rgba(252,224,139,0.78)' : 'rgba(243,203,105,0.32)');
+          if (wallDot) {
+            wallDot.setAttribute('fill', isChecked ? meta.color : 'rgba(24,5,8,0.9)');
+            wallDot.setAttribute('stroke', isChecked ? '#FFFDF8' : meta.color);
+          }
+          if (anchorDot) anchorDot.setAttribute('fill', isChecked ? '#34D399' : 'rgba(243,203,105,0.45)');
+        }
+      });
+
+      const count = checkedIngredientIndices.size;
+      const isFull = n > 0 && count === n;
+
+      if (progressEl) {
+        progressEl.textContent = isFull ? `${count}/${n} ✓` : `${count}/${n}`;
+        progressEl.classList.toggle('is-full', isFull);
+      }
+      if (badgeEl) {
+        badgeEl.textContent = isFull
+          ? (isShaker ? 'SẴN SÀNG LẮC!' : 'ĐỦ NGUYÊN LIỆU')
+          : (isShaker ? 'SHAKER' : 'LY PHA CHẾ');
+      }
+
+      if (!silent && newlyCheckedIdx !== null) {
+        spawnPourEffects(pouredColor, pouredSurfaceY, pouredLayerH);
+      }
+
+      clearTimeout(shakerReadyTimer);
+      if (!silent && isFull && newlyCheckedIdx !== null) {
+        shakerReadyTimer = setTimeout(() => {
+          triggerVesselReadyFx(false);
+        }, 800);
+      }
     }
 
     function upgradeCardsUI() {
@@ -3793,7 +4285,7 @@
       });
     }
 
-    function applyMultiplier(mult) {
+    function applyMultiplier(mult, preserveState = true) {
       currentMultiplier = mult;
       document.querySelectorAll('.mult-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.getAttribute('data-mult')) === mult);
@@ -3803,7 +4295,7 @@
       else badge.classList.add('hidden');
       if (currentRecipeData) {
         renderIngredients(currentRecipeData.ingredients);
-        renderAnatomy(currentRecipeData.ingredients, currentRecipeData.method);
+        renderAnatomy(currentRecipeData.ingredients, currentRecipeData.method, preserveState);
       }
     }
 
@@ -3847,29 +4339,62 @@
       return null;
     }
 
+    function toggleIngredientCheck(idx) {
+      const row = document.querySelector(`.ing-row[data-ing-idx="${idx}"]`);
+      const isNowChecked = !checkedIngredientIndices.has(idx);
+
+      if (isNowChecked) {
+        checkedIngredientIndices.add(idx);
+        if (navigator.vibrate) {
+          try { navigator.vibrate(12); } catch (_) {}
+        }
+      } else {
+        checkedIngredientIndices.delete(idx);
+      }
+
+      if (row) {
+        row.classList.toggle('checked', isNowChecked);
+        const cb = row.querySelector('.check-box');
+        if (cb) cb.classList.toggle('text-transparent', !isNowChecked);
+
+        row.classList.remove('just-checked');
+        if (isNowChecked) {
+          void row.offsetWidth;
+          row.classList.add('just-checked');
+          setTimeout(() => row.classList.remove('just-checked'), 600);
+        }
+      }
+
+      syncAnatomyLayers({ newlyCheckedIdx: isNowChecked ? idx : null });
+    }
+
     function renderIngredients(ingredients) {
       const box = document.getElementById('sheet-ingredients');
       box.innerHTML = '';
-      ingredients.forEach((rawItem) => {
+      ingredients.forEach((rawItem, idx) => {
         const scaledText = scaleIngredientText(rawItem, currentMultiplier);
         const imgUrl = getIngredientImage(rawItem);
+        const pal = getLayerColor(rawItem, idx);
+        const isChecked = checkedIngredientIndices.has(idx);
+
         const row = document.createElement('div');
-        row.className = 'ing-row flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer select-none';
+        row.className = `ing-row flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer select-none${isChecked ? ' checked' : ''}`;
+        row.setAttribute('data-ing-idx', String(idx));
+        row.style.setProperty('--ing-color', pal.dot);
+
+        const sweep = document.createElement('span');
+        sweep.className = 'ing-pour-sweep';
+        sweep.setAttribute('aria-hidden', 'true');
+        row.appendChild(sweep);
+
         const left = document.createElement('div');
-        left.className = 'flex items-center gap-3 min-w-0 flex-1 relative z-10';
+        left.className = 'flex items-center gap-2.5 min-w-0 flex-1 relative z-10';
         left.innerHTML = `
-          <span class="check-box gilded-check w-5 h-5 rounded-md flex items-center justify-center text-xs font-extrabold text-transparent transition-all shrink-0">✓</span>
+          <span class="check-box gilded-check w-5 h-5 rounded-md flex items-center justify-center text-xs font-extrabold ${isChecked ? '' : 'text-transparent'} shrink-0">✓</span>
+          <span class="ing-color-dot" aria-hidden="true"></span>
           <span class="ing-label text-[13.5px] font-semibold ${currentMultiplier > 1 ? 'text-[#FCE08B]' : 'text-[#FFF9E6]'} leading-snug">${scaledText}</span>
         `;
-        row.onclick = () => {
-          row.classList.toggle('checked');
-          const cb = row.querySelector('.check-box');
-          if (row.classList.contains('checked')) {
-            cb.classList.remove('text-transparent');
-          } else {
-            cb.classList.add('text-transparent');
-          }
-        };
+        row.onclick = () => toggleIngredientCheck(idx);
         row.appendChild(left);
         if (imgUrl) {
           const bottleBtn = document.createElement('button');
@@ -3916,7 +4441,10 @@
 
     function showDetail(name, cat, method, ingredients, instructions, garnish) {
       currentRecipeData = { name, cat, method, ingredients, instructions, garnish };
-      applyMultiplier(1);
+      checkedIngredientIndices = new Set();
+      clearTimeout(shakerLidTimer);
+      clearTimeout(shakerReadyTimer);
+
       const cards = Array.from(document.querySelectorAll('.drink-card'));
       const idx = cards.findIndex(c => { const h3 = c.querySelector('h3'); return h3 && h3.innerText.trim() === name; });
       const ticketNo = idx >= 0 ? String(idx + 1).padStart(2, '0') : '01';
@@ -3939,8 +4467,7 @@
       const thumbEl = document.getElementById('sheet-thumb-img');
       if (thumbEl) { thumbEl.onerror = function() { this.onerror = null; this.src = 'bird.jpg'; }; thumbEl.src = drinkImages[name] || 'bird.jpg'; }
 
-      renderIngredients(ingredients);
-      renderAnatomy(ingredients, method);
+      applyMultiplier(1, false);
       renderSteps(instructions);
       document.getElementById('sheet-garnish').innerText = garnish;
 
@@ -3952,9 +4479,18 @@
     }
 
     function completeDrink() {
-      document.querySelectorAll('.ing-row').forEach(r => r.classList.add('checked'));
+      if (currentRecipeData && Array.isArray(currentRecipeData.ingredients)) {
+        currentRecipeData.ingredients.forEach((_, idx) => checkedIngredientIndices.add(idx));
+      }
+      document.querySelectorAll('.ing-row').forEach(r => {
+        r.classList.add('checked');
+        const cb = r.querySelector('.check-box');
+        if (cb) cb.classList.remove('text-transparent');
+      });
+      syncAnatomyLayers({ silent: true });
+      triggerVesselReadyFx(false);
       document.querySelectorAll('.step-row').forEach(s => s.classList.add('done'));
-      setTimeout(() => closeSheet(), 360);
+      setTimeout(() => closeSheet(), 520);
     }
 
     function closeSheet() {
