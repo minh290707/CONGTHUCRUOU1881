@@ -1,10 +1,12 @@
-const CACHE_NAME = 'train-1881-offline-v1';
+const CACHE_NAME = 'train-1881-offline-v2';
 
 // Danh sách các file cần lưu sẵn để dùng khi mất mạng
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './tailwind.css',
   './logo.png',
+  './logo1881.jpg',
   './bird.jpg',
   // Ảnh các ly thành phẩm
   './thanhlong.jpg', './sling.jpg', './aperol.jpg', './god.jpg',
@@ -37,9 +39,9 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      // Dùng Promise.allSettled để nếu thiếu 1-2 file ảnh cũng không làm hỏng toàn bộ quá trình lưu offline
-      return Promise.allSettled(
-        ASSETS_TO_CACHE.map((url) => cache.add(url))
+      // Dùng catch cho từng file để nếu thiếu 1-2 ảnh cũng không làm hỏng quá trình lưu offline (tương thích Chrome cũ)
+      return Promise.all(
+        ASSETS_TO_CACHE.map((url) => cache.add(url).catch(() => null))
       );
     })
   );

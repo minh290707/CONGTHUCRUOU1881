@@ -7,33 +7,28 @@
   <link rel="apple-touch-icon" href="logo1881.jpg">
   <link rel="icon" type="image/png" href="logo1881.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="tailwind.css">
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            train: {
-              red: '#E52932',
-              crimson: '#8B1115',
-              wine: '#2D070B',
-              obsidian: '#0D0708',
-              cream: '#F7EFE1',
-              gold: '#F3CB69',
-              amber: '#FF7A2F',
-              card: 'rgba(28, 16, 18, 0.72)',
-              border: 'rgba(247, 239, 225, 0.12)'
-            }
-          },
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-            display: ['Oswald', 'sans-serif'],
-            script: ['Dancing Script', 'cursive']
-          }
-        }
-      }
+    // Polyfill gọn nhẹ cho máy POS / Android đời cũ (Chrome 50-68)
+    if (!Object.entries) {
+      Object.entries = function (obj) {
+        var ownProps = Object.keys(obj), i = ownProps.length, res = new Array(i);
+        while (i--) res[i] = [ownProps[i], obj[ownProps[i]]];
+        return res;
+      };
+    }
+    if (!Object.values) {
+      Object.values = function (obj) {
+        return Object.keys(obj).map(function (k) { return obj[k]; });
+      };
+    }
+    if (!String.prototype.padStart) {
+      String.prototype.padStart = function (len, padStr) {
+        var s = String(this);
+        padStr = padStr === undefined ? ' ' : String(padStr);
+        while (s.length < len) s = padStr + s;
+        return s.length > len && s.length - len < padStr.length ? s.slice(s.length - len) : s;
+      };
     }
   </script>
   <style>
@@ -46,7 +41,10 @@
     /* ===== NỀN PHÍA SAU CÁC MỤC: GẤM ART-DECO MẠ VÀNG + BOKEH GIÁNG SINH + TUYẾT VÀNG ===== */
     #page-ambient-bg {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -61,7 +59,10 @@
 
     .bg-artdeco-layer {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       opacity: 0.9;
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23F6D379'%3E%3Cpath d='M0 64 A32 32 0 0 1 64 64' stroke-width='0.75' stroke-opacity='0.2'/%3E%3Cpath d='M8 64 A24 24 0 0 1 56 64' stroke-width='0.55' stroke-opacity='0.15'/%3E%3Cpath d='M16 64 A16 16 0 0 1 48 64' stroke-width='0.45' stroke-opacity='0.12'/%3E%3Cpath d='M-32 32 A32 32 0 0 1 32 32' stroke-width='0.75' stroke-opacity='0.18'/%3E%3Cpath d='M32 32 A32 32 0 0 1 96 32' stroke-width='0.75' stroke-opacity='0.18'/%3E%3Cline x1='32' y1='32' x2='32' y2='64' stroke-width='0.45' stroke-opacity='0.12'/%3E%3Cline x1='0' y1='0' x2='0' y2='32' stroke-width='0.45' stroke-opacity='0.12'/%3E%3Cline x1='64' y1='0' x2='64' y2='32' stroke-width='0.45' stroke-opacity='0.12'/%3E%3C/g%3E%3Cpath d='M32 28 L33.4 30.6 L36 32 L33.4 33.4 L32 36 L30.6 33.4 L28 32 L30.6 30.6 Z' fill='%23FCE29A' fill-opacity='0.24'/%3E%3Ccircle cx='32' cy='52' r='1.2' fill='%23F6D379' fill-opacity='0.22'/%3E%3C/svg%3E");
@@ -257,7 +258,10 @@
     .header-led-wrap::after {
       content: "";
       position: absolute;
-      inset: 5px;
+      top: 5px;
+      right: 5px;
+      bottom: 5px;
+      left: 5px;
       border-radius: 19px;
       border: 1px solid rgba(243, 203, 105, 0.18);
       pointer-events: none;
@@ -266,7 +270,10 @@
 
     .header-art-backdrop {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       border-radius: 22.5px;
       overflow: hidden;
       pointer-events: none;
@@ -379,7 +386,10 @@
     .railway-ticket-card::before {
       content: "";
       position: absolute;
-      inset: 5px;
+      top: 5px;
+      right: 5px;
+      bottom: 5px;
+      left: 5px;
       border: 1px solid rgba(246, 211, 121, 0.38);
       border-radius: 11px;
       pointer-events: none;
@@ -1167,7 +1177,10 @@
     .card-img-frame::after {
       content: "";
       position: absolute;
-      inset: -2px;
+      top: -2px;
+      right: -2px;
+      bottom: -2px;
+      left: -2px;
       border: 1px dashed rgba(243, 203, 105, 0.7);
       border-radius: 14px;
       pointer-events: none;
@@ -1338,7 +1351,10 @@
 
     .ing-pour-sweep {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       pointer-events: none;
       z-index: 2;
       opacity: 0;
@@ -1869,7 +1885,10 @@
     /* === CSS GỐC MÀN HÌNH LOADING === */
 #app-splash {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 99999;
   display: flex;
   flex-direction: column;
@@ -2077,7 +2096,10 @@
 .splash-rail-bar::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -2122,7 +2144,10 @@
 /* Lớp trang trí nền */
 .splash-bg-layer {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
@@ -5158,7 +5183,7 @@
         const map = loadMasteryMap();
         let mastered = 0;
         all.forEach(r => {
-          if ((map[r.name]?.level || 0) >= 2) mastered++;
+          if (((map[r.name] && map[r.name].level) || 0) >= 2) mastered++;
         });
         const label = `${mastered}/${all.length}`;
         const fabPill = document.getElementById('fab-mastery-pill');
@@ -5240,7 +5265,7 @@
           if (!m) return;
           try {
             const name = m[1];
-            if (catFilter === 'Weak' && (map[name]?.level || 0) >= 2) return;
+            if (catFilter === 'Weak' && ((map[name] && map[name].level) || 0) >= 2) return;
             const cat = m[2];
             const method = m[3];
             const ingredients = Function('return ' + m[4])();
@@ -5989,7 +6014,7 @@
         all.forEach(r => {
           const c = r.cat || 'Khác';
           catTotals[c] = (catTotals[c] || 0) + 1;
-          if ((map[r.name]?.level || 0) >= 2) {
+          if (((map[r.name] && map[r.name].level) || 0) >= 2) {
             mastered++;
             catDone[c] = (catDone[c] || 0) + 1;
           }
@@ -6185,7 +6210,7 @@
         streak = 0;
         if (currentQ.recipe) recordDrinkMastery(currentQ.recipe.name, false);
         playQuizTone('wrong');
-        wrongQuestions.push({ ...currentQ, options: shuffle(currentQ.options) });
+        wrongQuestions.push(Object.assign({}, currentQ, { options: shuffle(currentQ.options) }));
 
         document.querySelectorAll('.quiz-opt').forEach(b => {
           b.disabled = true;
@@ -6318,7 +6343,7 @@
         } else {
           wrongCount += 1;
           streak = 0;
-          wrongQuestions.push({ ...currentQ, options: shuffle(currentQ.options) });
+          wrongQuestions.push(Object.assign({}, currentQ, { options: shuffle(currentQ.options) }));
           btn.classList.add('opt-wrong');
           feedback.className = 'mt-3.5 p-3 rounded-xl text-xs font-bold text-center border bg-red-600/20 border-red-400/50 text-red-200';
           feedback.textContent = '❌ Chưa đúng! Xem đáp án tô xanh & chi tiết công thức bên dưới nhé.';
@@ -6454,14 +6479,16 @@
     (function () {
       let wakeLock = null;
 
-      async function requestScreenWakeLock() {
-        if (!('wakeLock' in navigator)) return;
+      function requestScreenWakeLock() {
+        if (!('wakeLock' in navigator) || !navigator.wakeLock || !navigator.wakeLock.request) return;
         if (wakeLock && !wakeLock.released) return;
         try {
-          wakeLock = await navigator.wakeLock.request('screen');
-          wakeLock.addEventListener('release', () => {
-            wakeLock = null;
-          });
+          navigator.wakeLock.request('screen').then(function (lock) {
+            wakeLock = lock;
+            wakeLock.addEventListener('release', function () {
+              wakeLock = null;
+            });
+          }).catch(function () {});
         } catch (err) {
           // Bỏ qua nếu trình duyệt yêu cầu tương tác người dùng trước hoặc đang tiết kiệm pin
         }
@@ -6469,17 +6496,18 @@
 
       requestScreenWakeLock();
 
-      document.addEventListener('visibilitychange', () => {
+      document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') {
           requestScreenWakeLock();
         }
       });
 
-      ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (evt) {
         window.addEventListener(evt, requestScreenWakeLock, { passive: true });
       });
     })();
-
+  </script>
+  <script>
     (function () {
   const splash = document.getElementById('app-splash');
   const bar = document.getElementById('splash-bar');
