@@ -84,9 +84,7 @@
     .ambient-bokeh {
       position: absolute;
       border-radius: 50%;
-      filter: blur(8px);
       animation: ambientBokehFloat ease-in-out infinite alternate;
-      will-change: transform, opacity;
     }
     @keyframes ambientBokehFloat {
       0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: var(--b-min, 0.14); }
@@ -97,9 +95,7 @@
       position: absolute;
       color: #FFF2BA;
       line-height: 1;
-      text-shadow: 0 0 8px rgba(248, 216, 114, 0.9);
       animation: ambientTwinkle ease-in-out infinite alternate;
-      will-change: transform, opacity;
     }
     @keyframes ambientTwinkle {
       0% { opacity: 0.15; transform: scale(0.7) rotate(0deg); }
@@ -111,9 +107,7 @@
       top: -12px;
       border-radius: 50%;
       background: radial-gradient(circle, #FFFDF5 0%, rgba(252, 224, 139, 0.75) 65%, transparent 100%);
-      box-shadow: 0 0 6px rgba(252, 224, 139, 0.65);
       animation: ambientSnowFall linear infinite;
-      will-change: transform;
     }
     @keyframes ambientSnowFall {
       0% { transform: translate3d(0, -10px, 0); opacity: 0; }
@@ -208,7 +202,6 @@
       overflow: hidden;
       border-top-left-radius: 18px;
       border-top-right-radius: 18px;
-      filter: drop-shadow(0 2px 3px rgba(12, 2, 4, 0.42));
     }
 
     .forest-bulb {
@@ -240,17 +233,15 @@
         radial-gradient(circle at 50% 0%, rgba(252, 224, 139, 0.18) 0%, transparent 52%),
         radial-gradient(circle at 14% 20%, rgba(196, 28, 38, 0.34) 0%, transparent 52%),
         radial-gradient(circle at 88% 82%, rgba(243, 203, 105, 0.14) 0%, transparent 48%),
-        linear-gradient(160deg, rgba(64, 11, 17, 0.97) 0%, rgba(30, 5, 9, 0.98) 55%, rgba(48, 8, 13, 0.97) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+        linear-gradient(160deg, rgba(64, 11, 17, 0.98) 0%, rgba(30, 5, 9, 0.99) 55%, rgba(48, 8, 13, 0.98) 100%);
       border: 1.5px solid rgba(246, 211, 121, 0.72);
       border-radius: 24px;
       width: 100%;
       max-width: 1152px;
       margin: 0 auto;
       box-shadow:
-        0 16px 38px rgba(0, 0, 0, 0.8),
-        0 0 22px rgba(243, 203, 105, 0.2),
+        0 12px 28px rgba(0, 0, 0, 0.75),
+        0 0 18px rgba(243, 203, 105, 0.18),
         inset 0 1px 0 rgba(255, 248, 220, 0.35);
       overflow: visible;
     }
@@ -371,16 +362,17 @@
         radial-gradient(circle at 50% 24%, rgba(252, 224, 139, 0.22) 0%, rgba(217, 155, 42, 0.06) 36%, transparent 62%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 0 L44 22 L22 44 L0 22 Z' fill='none' stroke='%23F6D379' stroke-width='0.65' stroke-opacity='0.18'/%3E%3Cpath d='M22 7 L37 22 L22 37 L7 22 Z' fill='none' stroke='%23E5B84B' stroke-width='0.45' stroke-opacity='0.14'/%3E%3Cpath d='M22 18 L23.3 20.7 L26 22 L23.3 23.3 L22 26 L20.7 23.3 L18 22 L20.7 20.7 Z' fill='%23FCE29A' fill-opacity='0.18'/%3E%3Ccircle cx='0' cy='0' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3Ccircle cx='44' cy='0' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3Ccircle cx='0' cy='44' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3Ccircle cx='44' cy='44' r='1.3' fill='%23F6D379' fill-opacity='0.2'/%3E%3C/svg%3E"),
         radial-gradient(circle at 50% 0%, rgba(145, 19, 25, 0.96) 0%, rgba(62, 10, 15, 0.97) 48%, rgba(26, 4, 7, 0.99) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid rgba(246, 211, 121, 0.58);
       box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.7),
-        inset 0 0 22px rgba(243, 203, 105, 0.14),
+        0 8px 20px rgba(0, 0, 0, 0.65),
+        inset 0 0 18px rgba(243, 203, 105, 0.13),
         inset 0 1px 0 rgba(255, 248, 220, 0.28);
       padding: 14px 12px;
       overflow: hidden;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: 192px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
     }
 
     .railway-ticket-card::before {
@@ -5083,56 +5075,62 @@
     function initAmbientBackdrop() {
       const container = document.getElementById('page-ambient-particles');
       if (!container || container.childElementCount > 0) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      // 1. Các quầng ánh sáng bokeh ấm kiểu phòng bar Giáng Sinh
+      const isLowSpec = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth <= 1024;
+      const bokehCount = isLowSpec ? 4 : 6;
+      const sparkleCount = isLowSpec ? 5 : 8;
+      const snowCount = isLowSpec ? 6 : 10;
+
+      // 1. Quầng ánh sáng bokeh ấm (không dùng filter blur để nhẹ GPU)
       const bokehColors = [
-        'radial-gradient(circle, rgba(252,224,139,0.55) 0%, rgba(217,155,42,0.12) 55%, transparent 75%)',
-        'radial-gradient(circle, rgba(229,41,50,0.45) 0%, rgba(139,17,21,0.12) 55%, transparent 75%)',
-        'radial-gradient(circle, rgba(34,197,94,0.34) 0%, rgba(21,128,61,0.1) 55%, transparent 75%)',
-        'radial-gradient(circle, rgba(255,244,204,0.48) 0%, rgba(243,203,105,0.1) 55%, transparent 75%)'
+        'radial-gradient(circle, rgba(252,224,139,0.48) 0%, rgba(217,155,42,0.12) 48%, transparent 72%)',
+        'radial-gradient(circle, rgba(229,41,50,0.4) 0%, rgba(139,17,21,0.1) 48%, transparent 72%)',
+        'radial-gradient(circle, rgba(34,197,94,0.3) 0%, rgba(21,128,61,0.08) 48%, transparent 72%)',
+        'radial-gradient(circle, rgba(255,244,204,0.42) 0%, rgba(243,203,105,0.1) 48%, transparent 72%)'
       ];
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < bokehCount; i++) {
         const orb = document.createElement('span');
         orb.className = 'ambient-bokeh';
-        const size = 48 + Math.random() * 88;
+        const size = 56 + Math.random() * 72;
         orb.style.width = `${size}px`;
         orb.style.height = `${size}px`;
-        orb.style.left = `${(i * 11 + Math.random() * 9) % 94}%`;
-        orb.style.top = `${(i * 13 + Math.random() * 14) % 92}%`;
+        orb.style.left = `${(i * 19 + Math.random() * 9) % 92}%`;
+        orb.style.top = `${(i * 21 + Math.random() * 14) % 90}%`;
         orb.style.background = bokehColors[i % bokehColors.length];
-        orb.style.setProperty('--bx', `${(Math.random() - 0.5) * 34}px`);
-        orb.style.setProperty('--by', `${(Math.random() - 0.5) * 34}px`);
-        orb.style.setProperty('--b-min', (0.12 + Math.random() * 0.1).toFixed(2));
-        orb.style.setProperty('--b-max', (0.28 + Math.random() * 0.18).toFixed(2));
-        orb.style.animationDuration = `${4.5 + Math.random() * 5}s`;
+        orb.style.setProperty('--bx', `${(Math.random() - 0.5) * 28}px`);
+        orb.style.setProperty('--by', `${(Math.random() - 0.5) * 28}px`);
+        orb.style.setProperty('--b-min', (0.12 + Math.random() * 0.08).toFixed(2));
+        orb.style.setProperty('--b-max', (0.26 + Math.random() * 0.14).toFixed(2));
+        orb.style.animationDuration = `${5.5 + Math.random() * 4.5}s`;
         orb.style.animationDelay = `${-Math.random() * 5}s`;
         container.appendChild(orb);
       }
 
       // 2. Các ngôi sao 4 cánh lấp lánh
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < sparkleCount; i++) {
         const sp = document.createElement('span');
         sp.className = 'ambient-sparkle';
         sp.textContent = '✦';
         sp.style.left = `${4 + Math.random() * 92}%`;
         sp.style.top = `${6 + Math.random() * 88}%`;
-        sp.style.fontSize = `${8 + Math.random() * 7}px`;
-        sp.style.animationDuration = `${2.2 + Math.random() * 2.8}s`;
+        sp.style.fontSize = `${8 + Math.random() * 6}px`;
+        sp.style.animationDuration = `${2.6 + Math.random() * 2.6}s`;
         sp.style.animationDelay = `${-Math.random() * 3}s`;
         container.appendChild(sp);
       }
 
       // 3. Tuyết ánh kim rơi nhẹ xuyên nền
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < snowCount; i++) {
         const fl = document.createElement('span');
         fl.className = 'ambient-snow';
-        const s = 2.5 + Math.random() * 3.5;
+        const s = 2.5 + Math.random() * 3;
         fl.style.width = `${s}px`;
         fl.style.height = `${s}px`;
         fl.style.left = `${Math.random() * 100}%`;
-        fl.style.setProperty('--sx', `${(Math.random() - 0.5) * 54}px`);
-        fl.style.setProperty('--s-op', (0.35 + Math.random() * 0.45).toFixed(2));
-        fl.style.animationDuration = `${8 + Math.random() * 10}s`;
+        fl.style.setProperty('--sx', `${(Math.random() - 0.5) * 44}px`);
+        fl.style.setProperty('--s-op', (0.35 + Math.random() * 0.4).toFixed(2));
+        fl.style.animationDuration = `${9 + Math.random() * 9}s`;
         fl.style.animationDelay = `${-Math.random() * 14}s`;
         container.appendChild(fl);
       }
@@ -6640,8 +6638,8 @@
       bgLayer.appendChild(el);
     });
 
-    // 45 hạt bụi sao nhỏ
-    for (let i = 0; i < 45; i++) {
+    // 22 hạt bụi sao nhỏ (tối ưu mượt mà khi mở trang)
+    for (let i = 0; i < 22; i++) {
       const dot = document.createElement('span');
       dot.className = 'splash-dust';
       dot.style.left = Math.random() * 100 + '%';
