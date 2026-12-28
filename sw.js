@@ -1,4 +1,4 @@
-const CACHE_NAME = 'train-1881-offline-v2';
+const CACHE_NAME = 'train-1881-offline-v3';
 
 // Danh sách các file cần lưu sẵn để dùng khi mất mạng
 const ASSETS_TO_CACHE = [

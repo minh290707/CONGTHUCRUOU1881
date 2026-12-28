@@ -2220,6 +2220,107 @@
   justify-content: center;
   width: 100%;
 }
+
+/* === TƯƠNG THÍCH LƯỚI NHIỀU CỘT CHO MÁY POS / CHROME ĐỜI CŨ (KHÔNG HỖ TRỢ CSS GRID) === */
+#recipe-grid {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: stretch;
+  -webkit-align-items: stretch;
+  align-items: stretch;
+  margin: -5px;
+}
+#recipe-grid > .drink-card {
+  box-sizing: border-box;
+  width: calc(50% - 10px);
+  margin: 5px;
+}
+@media (min-width: 640px) {
+  #recipe-grid { margin: -6px; }
+  #recipe-grid > .drink-card {
+    width: calc(33.3333% - 12px);
+    margin: 6px;
+  }
+}
+@media (min-width: 900px) {
+  #recipe-grid > .drink-card {
+    width: calc(25% - 12px);
+    margin: 6px;
+  }
+}
+
+#recipe-filter-wrap {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+#recipe-filter-wrap > button {
+  box-sizing: border-box;
+  -webkit-flex: 1 0 30%;
+  flex: 1 0 30%;
+  margin: 3px;
+}
+@media (min-width: 768px) {
+  #recipe-filter-wrap > button {
+    -webkit-flex: 1 0 14%;
+    flex: 1 0 14%;
+    margin: 3px;
+  }
+}
+
+@supports (display: grid) {
+  #recipe-grid {
+    display: grid;
+    margin: 0;
+  }
+  #recipe-grid > .drink-card {
+    width: auto;
+    margin: 0;
+  }
+  #recipe-filter-wrap {
+    display: grid;
+  }
+  #recipe-filter-wrap > button {
+    -webkit-flex: initial;
+    flex: initial;
+    margin: 0;
+  }
+}
+
+@supports not (display: grid) {
+  .grid {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+  .grid.grid-cols-1 > * {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .grid.grid-cols-2 > * {
+    box-sizing: border-box;
+    width: calc(50% - 8px);
+    margin: 4px;
+  }
+  .grid.grid-cols-3 > * {
+    box-sizing: border-box;
+    width: calc(33.3333% - 8px);
+    margin: 4px;
+  }
+  .grid.grid-cols-4 > * {
+    box-sizing: border-box;
+    width: calc(25% - 8px);
+    margin: 4px;
+  }
+}
   </style>
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
@@ -5837,8 +5938,7 @@
         const blankable = shuffle(parsed.filter(x => x.canBlank)).slice(0, 3).map(x => x.idx);
         const blankSet = new Set(blankable);
 
-        doseItems = parsed.map(x => ({
-          ...x,
+        doseItems = parsed.map(x => Object.assign({}, x, {
           isBlank: blankSet.has(x.idx),
           userVal: '',
           options: blankSet.has(x.idx) ? generateDoseOptions(x.amount) : []
