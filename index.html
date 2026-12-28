@@ -369,9 +369,6 @@
         inset 0 1px 0 rgba(255, 248, 220, 0.28);
       padding: 14px 12px;
       overflow: hidden;
-      contain: layout style paint;
-      content-visibility: auto;
-      contain-intrinsic-size: 192px;
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
     }
 
@@ -4866,7 +4863,7 @@
       let visible = 0;
       document.querySelectorAll('.drink-card').forEach(card => {
         const matchCat = (activeCategory === 'All') || card.getAttribute('data-cat').includes(activeCategory);
-        const matchSearch = (card.getAttribute('data-search') + ' ' + card.innerText.toLowerCase()).includes(q);
+        const matchSearch = ((card.getAttribute('data-search') || '') + ' ' + (card.textContent || '').toLowerCase()).includes(q);
         if (matchCat && matchSearch) { card.style.display = 'block'; visible++; }
         else card.style.display = 'none';
       });
@@ -4993,7 +4990,7 @@
       clearTimeout(shakerReadyTimer);
 
       const cards = Array.from(document.querySelectorAll('.drink-card'));
-      const idx = cards.findIndex(c => { const h3 = c.querySelector('h3'); return h3 && h3.innerText.trim() === name; });
+      const idx = cards.findIndex(c => { const h3 = c.querySelector('h3'); return h3 && (h3.textContent || '').trim() === name; });
       const ticketNo = idx >= 0 ? String(idx + 1).padStart(2, '0') : '01';
       const upperCat = cat.toUpperCase();
       let classLabel = 'CLASS A';
