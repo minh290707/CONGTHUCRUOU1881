@@ -1957,33 +1957,34 @@
 
 .splash-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 31px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: 2.5px;
   text-transform: uppercase;
   line-height: 1.15;
   margin: 2px 0 0;
-  color: #f8d872;
+  color: #FF2630;
   background: linear-gradient(
     110deg,
-    #d49424 0%,
-    #f9db7a 28%,
-    #fff9e0 48%,
-    #f5cb5c 66%,
-    #c6851c 100%
+    #C40C16 0%,
+    #FF2630 30%,
+    #FF9AA0 48%,
+    #FF2630 66%,
+    #B50B13 100%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.4px rgba(255, 243, 196, 0.45);
+  -webkit-text-stroke: 0.55px rgba(243, 203, 105, 0.72);
   filter:
-    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.92))
-    drop-shadow(0 0 14px rgba(243, 203, 105, 0.55));
-  animation: splashGoldShimmer 3.2s linear infinite;
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 0 12px rgba(255, 38, 48, 0.82))
+    drop-shadow(0 0 22px rgba(255, 38, 48, 0.42));
+  animation: splashRedShimmer 3.2s linear infinite;
 }
 
-@keyframes splashGoldShimmer {
+@keyframes splashRedShimmer {
   0% { background-position: 100% 50%; }
   100% { background-position: -120% 50%; }
 }
