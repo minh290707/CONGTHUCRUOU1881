@@ -1,0 +1,20 @@
+{
+  "name": "The Train 1881 - Cocktail & Bar",
+  "short_name": "Train 1881",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#160407",
+  "theme_color": "#3d090c",
+  "icons": [
+    {
+      "src": "apple-touch-icon-2027.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "logo1881.jpg?v=2027",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

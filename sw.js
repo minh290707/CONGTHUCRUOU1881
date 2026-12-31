@@ -1,11 +1,13 @@
-const CACHE_NAME = 'train-1881-offline-v7';
+const CACHE_NAME = 'train-1881-offline-v8';
 
 // Chỉ tải sẵn khung lõi nhẹ nhất khi mở lần đầu; toàn bộ ảnh món & chai rượu sẽ tự động lưu cache dần khi xem
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './tailwind.css',
-  './logo1881.jpg',
+  './logo1881.jpg?v=2027',
+  './apple-touch-icon-2027.png',
+  './manifest.json?v=2027',
   './bird.jpg'
 ];
 
