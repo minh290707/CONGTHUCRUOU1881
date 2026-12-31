@@ -49,12 +49,12 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 8%, rgba(178, 24, 34, 0.48) 0%, transparent 48%),
-        radial-gradient(circle at 12% 46%, rgba(235, 168, 52, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 88% 62%, rgba(196, 26, 38, 0.3) 0%, transparent 46%),
-        radial-gradient(circle at 18% 90%, rgba(22, 108, 56, 0.3) 0%, transparent 44%),
-        radial-gradient(circle at 84% 18%, rgba(252, 224, 139, 0.18) 0%, transparent 38%),
-        linear-gradient(180deg, #24060B 0%, #150407 50%, #1E0509 100%);
+        radial-gradient(circle at 50% 8%, rgba(196, 26, 36, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 12% 46%, rgba(235, 168, 52, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 88% 62%, rgba(204, 28, 42, 0.32) 0%, transparent 46%),
+        radial-gradient(circle at 18% 90%, rgba(214, 134, 34, 0.26) 0%, transparent 44%),
+        radial-gradient(circle at 84% 18%, rgba(252, 224, 139, 0.2) 0%, transparent 38%),
+        linear-gradient(180deg, #28060B 0%, #160407 50%, #200509 100%);
     }
 
     .bg-artdeco-layer {
@@ -2111,15 +2111,15 @@
   100% { transform: translateX(180%); }
 }
 
-    /* === NỀN GIÁNG SINH MỚI (BOKEH + CÀNH THÔNG + BỤI SAO) === */
+    /* === NỀN NĂM MỚI 2027 (PHÁO HOA VÀNG KIM + ĐÈN LỒNG + BỤI SAO) === */
 #app-splash {
   background:
-    radial-gradient(circle at 50% 42%, rgba(205, 130, 55, 0.22) 0%, transparent 42%),
-    radial-gradient(circle at 82% 88%, rgba(25, 70, 38, 0.42) 0%, transparent 45%),
-    radial-gradient(circle at 12% 85%, rgba(160, 75, 28, 0.22) 0%, transparent 40%),
-    radial-gradient(circle at 18% 12%, rgba(255, 200, 120, 0.14) 0%, transparent 32%),
-    radial-gradient(circle at 82% 12%, rgba(255, 200, 120, 0.14) 0%, transparent 32%),
-    linear-gradient(175deg, #5a1314 0%, #3a090b 48%, #1a0405 100%) !important;
+    radial-gradient(circle at 50% 42%, rgba(225, 152, 58, 0.26) 0%, transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(180, 32, 36, 0.36) 0%, transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(205, 118, 32, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 18% 12%, rgba(255, 210, 125, 0.18) 0%, transparent 34%),
+    radial-gradient(circle at 82% 12%, rgba(255, 210, 125, 0.18) 0%, transparent 34%),
+    linear-gradient(175deg, #621216 0%, #3d090c 48%, #1a0406 100%) !important;
 }
 
 /* Viền đèn đỏ trên cùng */
@@ -2319,63 +2319,75 @@
     <span></span><span></span><span></span><span></span><span></span>
   </div>
 <div class="splash-bg-layer" id="splash-bg-layer">
-  <!-- Cành thông + đèn dây góc trái -->
+  <!-- Pháo hoa vàng kim & lồng đèn năm mới góc trái -->
   <svg class="splash-pine left" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#1c3520" stroke-width="2.2" stroke-linecap="round">
-      <path d="M-4 8 Q55 32 108 12"/>
-      <path d="M-6 26 Q38 62 66 96"/>
-      <path d="M18 14 Q28 58 20 112"/>
+    <!-- Dây đèn lồng rủ góc trái -->
+    <line x1="36" y1="0" x2="36" y2="28" stroke="#f3cb69" stroke-width="1.2"/>
+    <ellipse cx="36" cy="44" rx="13" ry="15" fill="#c81d25" stroke="#f3cb69" stroke-width="1.2"/>
+    <path d="M36 29 C30 35 30 53 36 59 M36 29 C42 35 42 53 36 59" stroke="#f3cb69" stroke-width="0.9" opacity="0.8"/>
+    <rect x="30" y="27" width="12" height="3.2" rx="1" fill="#f3cb69"/>
+    <rect x="30" y="58" width="12" height="3.2" rx="1" fill="#f3cb69"/>
+    <line x1="36" y1="61" x2="36" y2="78" stroke="#ffd97d" stroke-width="1.4" stroke-linecap="round"/>
+    <circle class="pine-light" cx="36" cy="44" r="5" fill="#ffe49e" opacity="0.5"/>
+
+    <!-- Lồng đèn nhỏ thứ 2 -->
+    <line x1="78" y1="0" x2="78" y2="18" stroke="#f3cb69" stroke-width="1"/>
+    <ellipse cx="78" cy="30" rx="9.5" ry="11" fill="#b3161d" stroke="#f3cb69" stroke-width="1"/>
+    <rect x="73.5" y="18" width="9" height="2.4" rx="1" fill="#f3cb69"/>
+    <rect x="73.5" y="40" width="9" height="2.4" rx="1" fill="#f3cb69"/>
+    <line x1="78" y1="42" x2="78" y2="54" stroke="#ffd97d" stroke-width="1.2" stroke-linecap="round"/>
+    <circle class="pine-light l2" cx="78" cy="30" r="3.5" fill="#ffe49e" opacity="0.45"/>
+
+    <!-- Pháo hoa vàng kim tỏa tia -->
+    <g stroke="#ffd97d" stroke-width="1.2" stroke-linecap="round" opacity="0.88">
+      <line x1="126" y1="44" x2="126" y2="24"/>
+      <line x1="126" y1="44" x2="126" y2="64"/>
+      <line x1="126" y1="44" x2="106" y2="44"/>
+      <line x1="126" y1="44" x2="146" y2="44"/>
+      <line x1="126" y1="44" x2="112" y2="30"/>
+      <line x1="126" y1="44" x2="140" y2="58"/>
+      <line x1="126" y1="44" x2="140" y2="30"/>
+      <line x1="126" y1="44" x2="112" y2="58"/>
     </g>
-    <g stroke="#284c2c" stroke-width="1.7" stroke-linecap="round" opacity="0.92">
-      <!-- Lá thông nhánh trên -->
-      <path d="M10 14L26 2M24 19L42 4M40 22L58 6M56 23L72 8M72 22L88 9M88 18L102 8"/>
-      <path d="M16 17L26 34M32 22L42 40M48 24L56 42M64 23L70 40M80 20L86 35"/>
-      <!-- Lá thông nhánh chéo -->
-      <path d="M8 38L28 32M18 50L38 42M28 62L48 52M38 74L58 62M48 84L64 74"/>
-      <path d="M6 40L2 60M16 52L10 74M26 64L20 86M36 76L30 96M46 86L42 104"/>
-      <!-- Lá thông nhánh rủ -->
-      <path d="M22 36L4 48M23 52L4 66M23 68L6 82M22 84L8 96M20 98L10 110"/>
-      <path d="M22 36L38 50M23 52L40 66M23 68L38 82M22 84L36 96M20 98L32 108"/>
-    </g>
-    <!-- Dây đèn vàng mảnh -->
-    <path d="M0 44 Q42 36 86 2" stroke="#d9b266" stroke-width="0.9" opacity="0.75"/>
-    <path d="M0 24 Q28 64 56 84" stroke="#d9b266" stroke-width="0.8" opacity="0.65"/>
-    <!-- Bóng đèn ấm -->
-    <circle class="pine-light" cx="28" cy="36" r="3.2" fill="#ffe49e"/>
-    <circle class="pine-light" cx="28" cy="36" r="7" fill="#ffd166" opacity="0.32"/>
-    <circle class="pine-light l2" cx="62" cy="18" r="2.8" fill="#ffe49e"/>
-    <circle class="pine-light l2" cx="62" cy="18" r="6.5" fill="#ffd166" opacity="0.3"/>
-    <circle class="pine-light l3" cx="22" cy="58" r="2.8" fill="#ffe49e"/>
-    <circle class="pine-light l3" cx="22" cy="58" r="6.5" fill="#ffd166" opacity="0.3"/>
-    <circle class="pine-light l2" cx="46" cy="76" r="2.4" fill="#ffe49e"/>
-    <circle class="pine-light l2" cx="46" cy="76" r="5.5" fill="#ffd166" opacity="0.28"/>
+    <circle class="pine-light l3" cx="126" cy="44" r="3.5" fill="#fff4c4"/>
+    <circle class="pine-light l2" cx="126" cy="22" r="2" fill="#ffd97d"/>
+    <circle class="pine-light" cx="148" cy="44" r="1.8" fill="#ff8585"/>
+    <circle class="pine-light l3" cx="110" cy="60" r="1.8" fill="#ffd97d"/>
+    <circle class="pine-light l2" cx="22" cy="96" r="2.2" fill="#ffe49e"/>
   </svg>
 
-  <!-- Cành thông + đèn dây góc phải (lật ngang) -->
+  <!-- Pháo hoa vàng kim & lồng đèn năm mới góc phải (lật ngang) -->
   <svg class="splash-pine right" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#1c3520" stroke-width="2.2" stroke-linecap="round">
-      <path d="M-4 8 Q55 32 108 12"/>
-      <path d="M-6 26 Q38 62 66 96"/>
-      <path d="M18 14 Q28 58 20 112"/>
+    <line x1="36" y1="0" x2="36" y2="28" stroke="#f3cb69" stroke-width="1.2"/>
+    <ellipse cx="36" cy="44" rx="13" ry="15" fill="#c81d25" stroke="#f3cb69" stroke-width="1.2"/>
+    <path d="M36 29 C30 35 30 53 36 59 M36 29 C42 35 42 53 36 59" stroke="#f3cb69" stroke-width="0.9" opacity="0.8"/>
+    <rect x="30" y="27" width="12" height="3.2" rx="1" fill="#f3cb69"/>
+    <rect x="30" y="58" width="12" height="3.2" rx="1" fill="#f3cb69"/>
+    <line x1="36" y1="61" x2="36" y2="78" stroke="#ffd97d" stroke-width="1.4" stroke-linecap="round"/>
+    <circle class="pine-light l2" cx="36" cy="44" r="5" fill="#ffe49e" opacity="0.5"/>
+
+    <line x1="78" y1="0" x2="78" y2="18" stroke="#f3cb69" stroke-width="1"/>
+    <ellipse cx="78" cy="30" rx="9.5" ry="11" fill="#b3161d" stroke="#f3cb69" stroke-width="1"/>
+    <rect x="73.5" y="18" width="9" height="2.4" rx="1" fill="#f3cb69"/>
+    <rect x="73.5" y="40" width="9" height="2.4" rx="1" fill="#f3cb69"/>
+    <line x1="78" y1="42" x2="78" y2="54" stroke="#ffd97d" stroke-width="1.2" stroke-linecap="round"/>
+    <circle class="pine-light l3" cx="78" cy="30" r="3.5" fill="#ffe49e" opacity="0.45"/>
+
+    <g stroke="#ffd97d" stroke-width="1.2" stroke-linecap="round" opacity="0.88">
+      <line x1="126" y1="44" x2="126" y2="24"/>
+      <line x1="126" y1="44" x2="126" y2="64"/>
+      <line x1="126" y1="44" x2="106" y2="44"/>
+      <line x1="126" y1="44" x2="146" y2="44"/>
+      <line x1="126" y1="44" x2="112" y2="30"/>
+      <line x1="126" y1="44" x2="140" y2="58"/>
+      <line x1="126" y1="44" x2="140" y2="30"/>
+      <line x1="126" y1="44" x2="112" y2="58"/>
     </g>
-    <g stroke="#284c2c" stroke-width="1.7" stroke-linecap="round" opacity="0.92">
-      <path d="M10 14L26 2M24 19L42 4M40 22L58 6M56 23L72 8M72 22L88 9M88 18L102 8"/>
-      <path d="M16 17L26 34M32 22L42 40M48 24L56 42M64 23L70 40M80 20L86 35"/>
-      <path d="M8 38L28 32M18 50L38 42M28 62L48 52M38 74L58 62M48 84L64 74"/>
-      <path d="M6 40L2 60M16 52L10 74M26 64L20 86M36 76L30 96M46 86L42 104"/>
-      <path d="M22 36L4 48M23 52L4 66M23 68L6 82M22 84L8 96M20 98L10 110"/>
-      <path d="M22 36L38 50M23 52L40 66M23 68L38 82M22 84L36 96M20 98L32 108"/>
-    </g>
-    <path d="M0 44 Q42 36 86 2" stroke="#d9b266" stroke-width="0.9" opacity="0.75"/>
-    <path d="M0 24 Q28 64 56 84" stroke="#d9b266" stroke-width="0.8" opacity="0.65"/>
-    <circle class="pine-light l2" cx="28" cy="36" r="3.2" fill="#ffe49e"/>
-    <circle class="pine-light l2" cx="28" cy="36" r="7" fill="#ffd166" opacity="0.32"/>
-    <circle class="pine-light l3" cx="62" cy="18" r="2.8" fill="#ffe49e"/>
-    <circle class="pine-light l3" cx="62" cy="18" r="6.5" fill="#ffd166" opacity="0.3"/>
-    <circle class="pine-light" cx="22" cy="58" r="2.8" fill="#ffe49e"/>
-    <circle class="pine-light" cx="22" cy="58" r="6.5" fill="#ffd166" opacity="0.3"/>
-    <circle class="pine-light l3" cx="46" cy="76" r="2.4" fill="#ffe49e"/>
-    <circle class="pine-light l3" cx="46" cy="76" r="5.5" fill="#ffd166" opacity="0.28"/>
+    <circle class="pine-light" cx="126" cy="44" r="3.5" fill="#fff4c4"/>
+    <circle class="pine-light l3" cx="126" cy="22" r="2" fill="#ffd97d"/>
+    <circle class="pine-light l2" cx="148" cy="44" r="1.8" fill="#ff8585"/>
+    <circle class="pine-light" cx="110" cy="60" r="1.8" fill="#ffd97d"/>
+    <circle class="pine-light l3" cx="22" cy="96" r="2.2" fill="#ffe49e"/>
   </svg>
 </div>
 
@@ -2383,7 +2395,7 @@
     <img src="logo1881.jpg" alt="The Train 1881" class="splash-emblem">
     <div class="splash-title">THE TRAIN 1881</div>
     <div class="splash-sub">COCKTAIL &amp; BAR</div>
-    <div class="splash-xmas">✦ MERRY CHRISTMAS ✦</div>
+    <div class="splash-xmas">✦ HAPPY NEW YEAR 2027 ✦</div>
 
     <div class="splash-track-wrap">
       <div class="splash-train">
@@ -2437,328 +2449,143 @@
     <div id="page-ambient-particles"></div>
   </div>
 
-  <!-- LỚP CHE KÍN KHOẢNG HỞ ĐỈNH MÀN HÌNH + RỪNG CÂY THÔNG + HEADER -->
+  <!-- LỚP CHE KÍN KHOẢNG HỞ ĐỈNH MÀN HÌNH + PHÁO HOA & ĐÈN LỒNG NĂM MỚI 2027 + HEADER -->
   <div id="sticky-header-shield" class="sticky-top-shield">
     <header id="main-header-box" class="header-led-wrap p-3.5 sm:p-4 md:px-5 md:py-4">
 
       <div class="pine-forest-strip" aria-hidden="true">
         <svg class="w-full h-full" viewBox="0 0 1260 64" preserveAspectRatio="xMidYMax slice">
           <defs>
-            <!-- Sương vàng ấm sau rừng thông -->
-            <radialGradient id="forestGlowCenter" cx="50%" cy="85%" r="55%">
-              <stop offset="0%" stop-color="#FCE29A" stop-opacity="0.32"/>
-              <stop offset="50%" stop-color="#C4342D" stop-opacity="0.14"/>
+            <radialGradient id="nySkyGlow" cx="50%" cy="85%" r="55%">
+              <stop offset="0%" stop-color="#FCE29A" stop-opacity="0.34"/>
+              <stop offset="50%" stop-color="#D92B34" stop-opacity="0.16"/>
               <stop offset="100%" stop-color="#1A0407" stop-opacity="0"/>
             </radialGradient>
-            <!-- Tuyết nền ánh vàng champagne -->
-            <linearGradient id="snowGroundGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.92"/>
-              <stop offset="55%" stop-color="#FCE29A" stop-opacity="0.52"/>
-              <stop offset="100%" stop-color="#B87E1B" stop-opacity="0.15"/>
+            <linearGradient id="nyLanternRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF4D4F"/>
+              <stop offset="55%" stop-color="#C81D25"/>
+              <stop offset="100%" stop-color="#7F0F15"/>
             </linearGradient>
-            <!-- Gradient lá thông hoàng gia sâu & có khối -->
-            <linearGradient id="pineBackGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#13452E"/>
-              <stop offset="100%" stop-color="#071F14"/>
+            <linearGradient id="nyGoldTrim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B87E1B"/>
+              <stop offset="50%" stop-color="#FFF2B8"/>
+              <stop offset="100%" stop-color="#C68928"/>
             </linearGradient>
-            <linearGradient id="pineTopGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2D7E52"/>
-              <stop offset="55%" stop-color="#185937"/>
-              <stop offset="100%" stop-color="#0E3822"/>
+            <linearGradient id="nyHorizonGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FCE29A" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#B87E1B" stop-opacity="0"/>
             </linearGradient>
-            <linearGradient id="pineMidGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#226B44"/>
-              <stop offset="55%" stop-color="#134A2D"/>
-              <stop offset="100%" stop-color="#0A2D1B"/>
-            </linearGradient>
-            <linearGradient id="pineBotGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1B5A38"/>
-              <stop offset="60%" stop-color="#0F3C24"/>
-              <stop offset="100%" stop-color="#072114"/>
-            </linearGradient>
-            <linearGradient id="frostCapGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.96"/>
-              <stop offset="100%" stop-color="#F8E4B0" stop-opacity="0.65"/>
-            </linearGradient>
-            <linearGradient id="pineGoldRim" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFF4C8" stop-opacity="0.68"/>
-              <stop offset="50%" stop-color="#E5B84B" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#9E6B10" stop-opacity="0.1"/>
-            </linearGradient>
-            <radialGradient id="bulbGoldHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFF5C0" stop-opacity="0.95"/>
-              <stop offset="45%" stop-color="#F6C957" stop-opacity="0.4"/>
-              <stop offset="100%" stop-color="#F6C957" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="bulbRedHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FF7880" stop-opacity="0.95"/>
-              <stop offset="45%" stop-color="#E52932" stop-opacity="0.4"/>
-              <stop offset="100%" stop-color="#E52932" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="1.4" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
           </defs>
 
-          <!-- Cụm rừng thông chuẩn (420px) tự nhân 3 ngang đều cho cả Điện thoại, iPad & Máy tính -->
-          <g id="pineForestUnit">
+          <!-- Cụm pháo hoa vàng kim & lồng đèn năm mới (420px) tự nhân 3 ngang đều -->
+          <g id="newYearSkyUnit">
+            <rect x="0" y="0" width="420" height="64" fill="url(#nySkyGlow)"/>
+            <path d="M0,12 Q52,24 105,12 T210,12 T315,12 T420,12" fill="none" stroke="url(#nyGoldTrim)" stroke-width="1" opacity="0.75"/>
 
-          <!-- Hào quang ấm áp phía sau tán thông -->
-          <ellipse cx="210" cy="56" rx="205" ry="34" fill="url(#forestGlowCenter)"/>
+            <!-- Pháo hoa vàng lớn 1 (Trái) -->
+            <g transform="translate(56,28)">
+              <g stroke="#FCE29A" stroke-width="1" stroke-linecap="round" opacity="0.88">
+                <line x1="0" y1="0" x2="0" y2="-16"/><line x1="0" y1="0" x2="0" y2="16"/>
+                <line x1="0" y1="0" x2="-16" y2="0"/><line x1="0" y1="0" x2="16" y2="0"/>
+                <line x1="0" y1="0" x2="-11.5" y2="-11.5"/><line x1="0" y1="0" x2="11.5" y2="11.5"/>
+                <line x1="0" y1="0" x2="11.5" y2="-11.5"/><line x1="0" y1="0" x2="-11.5" y2="11.5"/>
+              </g>
+              <g stroke="#FF7A59" stroke-width="0.8" stroke-linecap="round" opacity="0.75">
+                <line x1="0" y1="0" x2="-6" y2="-14"/><line x1="0" y1="0" x2="6" y2="14"/>
+                <line x1="0" y1="0" x2="14" y2="-6"/><line x1="0" y1="0" x2="-14" y2="6"/>
+              </g>
+              <circle class="forest-star" cx="0" cy="0" r="2.6" fill="#FFF7D6"/>
+              <circle class="forest-bulb" cx="0" cy="-17" r="1.4" fill="#FFE8A3"/>
+              <circle class="forest-bulb b2" cx="17" cy="0" r="1.3" fill="#FF8A80"/>
+              <circle class="forest-bulb b3" cx="-12" cy="12" r="1.3" fill="#FCE29A"/>
+            </g>
 
-          <!-- Đêm sao lấp lánh trên đỉnh rừng thông -->
-          <g fill="#FFF2BA">
-            <circle cx="24" cy="14" r="1" opacity="0.6"/>
-            <circle cx="72" cy="9" r="1.2" opacity="0.75"/>
-            <path d="M138,7 L139.1,9.7 L141.8,10.8 L139.1,11.9 L138,14.6 L136.9,11.9 L134.2,10.8 L136.9,9.7 Z" opacity="0.8" class="forest-bulb b2"/>
-            <circle cx="204" cy="6" r="1" opacity="0.65"/>
-            <path d="M276,6 L277,8.4 L279.4,9.4 L277,10.4 L276,12.8 L275,10.4 L272.6,9.4 L275,8.4 Z" opacity="0.85" class="forest-bulb"/>
-            <circle cx="348" cy="11" r="1.1" opacity="0.7"/>
-            <circle cx="394" cy="15" r="1" opacity="0.55"/>
+            <!-- Lồng đèn đỏ vàng 1 -->
+            <g transform="translate(118,12)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#F3CB69" stroke-width="1"/>
+              <ellipse cx="0" cy="23" rx="10" ry="11.5" fill="url(#nyLanternRed)" stroke="#FCE29A" stroke-width="0.9"/>
+              <path d="M0,11.5 C-5,16 -5,30 0,34.5 M0,11.5 C5,16 5,30 0,34.5" fill="none" stroke="#FCE29A" stroke-width="0.7" opacity="0.75"/>
+              <rect x="-5" y="10" width="10" height="2.4" rx="0.8" fill="url(#nyGoldTrim)"/>
+              <rect x="-5" y="33.5" width="10" height="2.4" rx="0.8" fill="url(#nyGoldTrim)"/>
+              <line x1="0" y1="36" x2="0" y2="45" stroke="#FCE29A" stroke-width="1.2" stroke-linecap="round"/>
+              <circle class="forest-bulb" cx="0" cy="23" r="3.4" fill="#FFF2B8" opacity="0.55"/>
+            </g>
+
+            <!-- Pháo hoa trung tâm rực rỡ (Giữa) -->
+            <g transform="translate(210,26)">
+              <g stroke="#FFF2B8" stroke-width="1.15" stroke-linecap="round" opacity="0.92">
+                <line x1="0" y1="0" x2="0" y2="-19"/><line x1="0" y1="0" x2="0" y2="19"/>
+                <line x1="0" y1="0" x2="-19" y2="0"/><line x1="0" y1="0" x2="19" y2="0"/>
+                <line x1="0" y1="0" x2="-13.5" y2="-13.5"/><line x1="0" y1="0" x2="13.5" y2="13.5"/>
+                <line x1="0" y1="0" x2="13.5" y2="-13.5"/><line x1="0" y1="0" x2="-13.5" y2="13.5"/>
+              </g>
+              <g stroke="#F3CB69" stroke-width="0.85" stroke-linecap="round" opacity="0.75">
+                <line x1="0" y1="0" x2="-7.5" y2="-17.5"/><line x1="0" y1="0" x2="7.5" y2="17.5"/>
+                <line x1="0" y1="0" x2="17.5" y2="-7.5"/><line x1="0" y1="0" x2="-17.5" y2="7.5"/>
+                <line x1="0" y1="0" x2="7.5" y2="-17.5"/><line x1="0" y1="0" x2="-7.5" y2="17.5"/>
+              </g>
+              <circle class="forest-star s2" cx="0" cy="0" r="3.2" fill="#FFFDF5"/>
+              <circle class="forest-bulb b2" cx="0" cy="-20" r="1.5" fill="#FFF3C4"/>
+              <circle class="forest-bulb" cx="20" cy="0" r="1.4" fill="#FCE29A"/>
+              <circle class="forest-bulb b3" cx="-20" cy="0" r="1.4" fill="#FF7A7A"/>
+              <circle class="forest-bulb" cx="14" cy="-14" r="1.3" fill="#FFF3C4"/>
+            </g>
+
+            <!-- Lồng đèn đỏ vàng 2 -->
+            <g transform="translate(302,12)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#F3CB69" stroke-width="1"/>
+              <ellipse cx="0" cy="23" rx="10" ry="11.5" fill="url(#nyLanternRed)" stroke="#FCE29A" stroke-width="0.9"/>
+              <path d="M0,11.5 C-5,16 -5,30 0,34.5 M0,11.5 C5,16 5,30 0,34.5" fill="none" stroke="#FCE29A" stroke-width="0.7" opacity="0.75"/>
+              <rect x="-5" y="10" width="10" height="2.4" rx="0.8" fill="url(#nyGoldTrim)"/>
+              <rect x="-5" y="33.5" width="10" height="2.4" rx="0.8" fill="url(#nyGoldTrim)"/>
+              <line x1="0" y1="36" x2="0" y2="45" stroke="#FCE29A" stroke-width="1.2" stroke-linecap="round"/>
+              <circle class="forest-bulb b2" cx="0" cy="23" r="3.4" fill="#FFF2B8" opacity="0.55"/>
+            </g>
+
+            <!-- Pháo hoa vàng 2 (Phải) -->
+            <g transform="translate(364,29)">
+              <g stroke="#FCE29A" stroke-width="1" stroke-linecap="round" opacity="0.85">
+                <line x1="0" y1="0" x2="0" y2="-15"/><line x1="0" y1="0" x2="0" y2="15"/>
+                <line x1="0" y1="0" x2="-15" y2="0"/><line x1="0" y1="0" x2="15" y2="0"/>
+                <line x1="0" y1="0" x2="-10.5" y2="-10.5"/><line x1="0" y1="0" x2="10.5" y2="10.5"/>
+                <line x1="0" y1="0" x2="10.5" y2="-10.5"/><line x1="0" y1="0" x2="-10.5" y2="10.5"/>
+              </g>
+              <circle class="forest-star s3" cx="0" cy="0" r="2.4" fill="#FFF7D6"/>
+              <circle class="forest-bulb b3" cx="0" cy="-16" r="1.4" fill="#FFE8A3"/>
+              <circle class="forest-bulb" cx="11" cy="11" r="1.3" fill="#FF8A80"/>
+            </g>
+
+            <!-- Sao ánh kim điểm xuyết -->
+            <g fill="#FFF2BA">
+              <path class="forest-star" d="M162,14 L163.2,17.2 L166.4,18.4 L163.2,19.6 L162,22.8 L160.8,19.6 L157.6,18.4 L160.8,17.2 Z" opacity="0.85"/>
+              <path class="forest-star s3" d="M258,15 L259.2,18.2 L262.4,19.4 L259.2,20.6 L258,23.8 L256.8,20.6 L253.6,19.4 L256.8,18.2 Z" opacity="0.85"/>
+              <circle cx="20" cy="16" r="1.2" opacity="0.7"/>
+              <circle cx="152" cy="44" r="1.1" opacity="0.65"/>
+              <circle cx="268" cy="46" r="1.1" opacity="0.65"/>
+              <circle cx="402" cy="18" r="1.2" opacity="0.7"/>
+            </g>
+            <rect x="0" y="56" width="420" height="8" fill="url(#nyHorizonGold)" opacity="0.55"/>
           </g>
-
-          <!-- Lớp thông xa mờ tạo chiều sâu -->
-          <g fill="url(#pineBackGrad)" opacity="0.82">
-            <path d="M18,28 Q12,38 5,45 Q13,44 18,45 Q23,44 31,45 Q24,38 18,28 Z M18,38 Q10,49 2,61 L34,61 Q26,49 18,38 Z"/>
-            <path d="M74,23 Q67,35 58,44 Q67,43 74,44 Q81,43 90,44 Q81,35 74,23 Z M74,35 Q65,48 54,61 L94,61 Q83,48 74,35 Z"/>
-            <path d="M136,25 Q129,36 121,44 Q129,43 136,44 Q143,43 151,44 Q143,36 136,25 Z M136,36 Q127,49 117,61 L155,61 Q145,49 136,36 Z"/>
-            <path d="M206,20 Q198,34 188,43 Q198,42 206,43 Q214,42 224,43 Q214,34 206,20 Z M206,33 Q196,47 184,61 L228,61 Q216,47 206,33 Z"/>
-            <path d="M278,24 Q271,36 263,44 Q271,43 278,44 Q285,43 293,44 Q285,36 278,24 Z M278,36 Q269,49 259,61 L297,61 Q287,49 278,36 Z"/>
-            <path d="M342,21 Q334,34 325,43 Q334,42 342,43 Q350,42 359,43 Q350,34 342,21 Z M342,34 Q332,48 321,61 L363,61 Q352,48 342,34 Z"/>
-            <path d="M398,27 Q392,37 385,45 Q392,44 398,45 Q404,44 411,45 Q404,37 398,27 Z M398,38 Q390,49 382,61 L414,61 Q406,49 398,38 Z"/>
-          </g>
-
-          <!-- Cây thông 1 (Trái) -->
-          <g transform="translate(46, 0)">
-            <rect x="-2.2" y="54" width="4.4" height="7" rx="1" fill="#4A210B"/>
-            <path d="M0,36 Q-10,46 -18,56 Q-9,53 0,55 Q9,53 18,56 Q10,46 0,36 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
-            <path d="M0,25 Q-8,35 -15,44 Q-7,41 0,43 Q7,41 15,44 Q8,35 0,25 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
-            <path d="M0,15 Q-6,24 -11,32 Q-5,30 0,31 Q5,30 11,32 Q6,24 0,15 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
-            <path d="M0,15 Q-3.5,20 -6,24 Q-2.5,22.5 0,23.5 Q2.5,22.5 6,24 Q3.5,20 0,15 Z" fill="url(#frostCapGrad)"/>
-            <path d="M-9,35 Q0,39 10,34 M-13,47 Q0,51 14,46" stroke="#FCE29A" stroke-width="0.7" fill="none" opacity="0.65"/>
-            <circle cx="-5" cy="39" r="3.6" fill="url(#bulbRedHalo)" class="forest-bulb b2"/>
-            <circle cx="-5" cy="39" r="1.4" fill="#FF4B55" class="forest-bulb b2"/>
-            <circle cx="6" cy="48" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb"/>
-            <circle cx="6" cy="48" r="1.4" fill="#FFF3BD" class="forest-bulb"/>
-          </g>
-
-          <!-- Cây thông 2 (Cao nổi bật - Trái giữa) -->
-          <g transform="translate(108, 0)">
-            <rect x="-2.6" y="54" width="5.2" height="7" rx="1" fill="#4A210B"/>
-            <path d="M0,32 Q-12,44 -21,56 Q-10,52 0,55 Q10,52 21,56 Q12,44 0,32 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,20 Q-10,32 -17,43 Q-8,40 0,42 Q8,40 17,43 Q10,32 0,20 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,9 Q-7,20 -13,29 Q-6,27 0,28 Q6,27 13,29 Q7,20 0,9 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,9 Q-4,15 -7,20 Q-3,18.5 0,19.5 Q3,18.5 7,20 Q4,15 0,9 Z" fill="url(#frostCapGrad)"/>
-            <path d="M-10,29 Q0,34 11,28 M-14,41 Q0,47 15,40 M-17,51 Q0,56 18,50" stroke="#FCE29A" stroke-width="0.75" fill="none" opacity="0.75"/>
-            <!-- Sao vàng đỉnh cây -->
-            <circle cx="0" cy="7.5" r="5.5" fill="url(#bulbGoldHalo)" class="forest-star"/>
-            <path d="M0,3.2 L1.2,6.2 L4.4,6.4 L1.9,8.4 L2.7,11.4 L0,9.6 L-2.7,11.4 L-1.9,8.4 L-4.4,6.4 L-1.2,6.2 Z" fill="#FFF2B2" filter="url(#starGlow)" class="forest-star"/>
-            <!-- Bóng đèn lấp lánh -->
-            <circle cx="5" cy="31" r="4" fill="url(#bulbRedHalo)" class="forest-bulb"/>
-            <circle cx="5" cy="31" r="1.5" fill="#FF4B55" class="forest-bulb"/>
-            <circle cx="-7" cy="43" r="4" fill="url(#bulbGoldHalo)" class="forest-bulb b3"/>
-            <circle cx="-7" cy="43" r="1.5" fill="#FFF3BD" class="forest-bulb b3"/>
-            <circle cx="8" cy="50" r="3.6" fill="url(#bulbGoldHalo)" class="forest-bulb b2"/>
-            <circle cx="8" cy="50" r="1.3" fill="#FFFDF5" class="forest-bulb b2"/>
-          </g>
-
-          <!-- Cây thông 3 (Giữa trái) -->
-          <g transform="translate(172, 0)">
-            <rect x="-2.2" y="54" width="4.4" height="7" rx="1" fill="#4A210B"/>
-            <path d="M0,36 Q-10,46 -18,56 Q-9,53 0,55 Q9,53 18,56 Q10,46 0,36 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
-            <path d="M0,25 Q-8,35 -14,44 Q-7,41 0,43 Q7,41 14,44 Q8,35 0,25 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
-            <path d="M0,16 Q-6,24 -11,32 Q-5,30 0,31 Q5,30 11,32 Q6,24 0,16 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.6"/>
-            <path d="M0,16 Q-3.5,20.5 -5.8,24 Q-2.5,22.5 0,23.5 Q2.5,22.5 5.8,24 Q3.5,20.5 0,16 Z" fill="url(#frostCapGrad)"/>
-            <path d="M-9,36 Q0,40 10,35 M-13,48 Q0,52 14,47" stroke="#FCE29A" stroke-width="0.7" fill="none" opacity="0.65"/>
-            <circle cx="-4" cy="40" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb b3"/>
-            <circle cx="-4" cy="40" r="1.4" fill="#FFF3BD" class="forest-bulb b3"/>
-            <circle cx="5" cy="49" r="3.6" fill="url(#bulbRedHalo)" class="forest-bulb"/>
-            <circle cx="5" cy="49" r="1.35" fill="#FF4B55" class="forest-bulb"/>
-          </g>
-
-          <!-- Cây thông 4 (Trung tâm cao nhất - Hoàng Gia) -->
-          <g transform="translate(242, 0)">
-            <rect x="-2.8" y="54" width="5.6" height="7" rx="1" fill="#4A210B"/>
-            <path d="M0,31 Q-13,44 -22,56 Q-11,52 0,55 Q11,52 22,56 Q13,44 0,31 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.7"/>
-            <path d="M0,18 Q-10,31 -18,43 Q-9,40 0,42 Q9,40 18,43 Q10,31 0,18 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.7"/>
-            <path d="M0,7 Q-7.5,19 -13.5,29 Q-6.5,27 0,28 Q6.5,27 13.5,29 Q7.5,19 0,7 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.7"/>
-            <path d="M0,7 Q-4.2,13.5 -7.5,18.5 Q-3.2,17 0,18 Q3.2,17 7.5,18.5 Q4.2,13.5 0,7 Z" fill="url(#frostCapGrad)"/>
-            <path d="M-11,28 Q0,33.5 11.5,27.5 M-15,40 Q0,46.5 16,39.5 M-18,50 Q0,56 19,49.5" stroke="#FCE29A" stroke-width="0.8" fill="none" opacity="0.8"/>
-            <!-- Ngôi sao đỉnh rực rỡ -->
-            <circle cx="0" cy="5.5" r="6.5" fill="url(#bulbGoldHalo)" class="forest-star s2"/>
-            <path d="M0,0.8 L1.4,4.1 L4.9,4.3 L2.1,6.5 L3,9.8 L0,7.8 L-3,9.8 L-2.1,6.5 L-4.9,4.3 L-1.4,4.1 Z" fill="#FFF5C8" filter="url(#starGlow)" class="forest-star s2"/>
-            <!-- Bóng đèn & quả châu -->
-            <circle cx="-6" cy="31" r="4" fill="url(#bulbRedHalo)" class="forest-bulb b2"/>
-            <circle cx="-6" cy="31" r="1.5" fill="#FF4B55" class="forest-bulb b2"/>
-            <circle cx="7" cy="38" r="4.2" fill="url(#bulbGoldHalo)" class="forest-bulb"/>
-            <circle cx="7" cy="38" r="1.6" fill="#FFF3BD" class="forest-bulb"/>
-            <circle cx="-4" cy="48" r="4" fill="url(#bulbRedHalo)" class="forest-bulb b3"/>
-            <circle cx="-4" cy="48" r="1.5" fill="#FF4B55" class="forest-bulb b3"/>
-            <circle cx="10" cy="50" r="3.6" fill="url(#bulbGoldHalo)" class="forest-bulb b2"/>
-            <circle cx="10" cy="50" r="1.35" fill="#FFFDF5" class="forest-bulb b2"/>
-          </g>
-
-          <!-- Cây thông 5 (Phải giữa) -->
-          <g transform="translate(310, 0)">
-            <rect x="-2.2" y="54" width="4.4" height="7" rx="1" fill="#4A210B"/>
-            <path d="M0,34 Q-11,45 -19,56 Q-9,53 0,55 Q9,53 19,56 Q11,45 0,34 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,22 Q-9,33 -15,43 Q-7,40 0,42 Q7,40 15,43 Q9,33 0,22 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,12 Q-6.5,21 -11.5,30 Q-5.5,28 0,29 Q5.5,28 11.5,30 Q6.5,21 0,12 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,12 Q-3.8,17.5 -6.5,21.5 Q-2.8,20 0,21 Q2.8,20 6.5,21.5 Q3.8,17.5 0,12 Z" fill="url(#frostCapGrad)"/>
-            <path d="M-9.5,32 Q0,37 10.5,31.5 M-14,45 Q0,50 15,44.5" stroke="#FCE29A" stroke-width="0.72" fill="none" opacity="0.7"/>
-            <circle cx="4" cy="35" r="3.8" fill="url(#bulbRedHalo)" class="forest-bulb b3"/>
-            <circle cx="4" cy="35" r="1.45" fill="#FF4B55" class="forest-bulb b3"/>
-            <circle cx="-6" cy="46" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb"/>
-            <circle cx="-6" cy="46" r="1.45" fill="#FFF3BD" class="forest-bulb"/>
-          </g>
-
-          <!-- Cây thông 6 (Phải ngoài) -->
-          <g transform="translate(372, 0)">
-            <rect x="-2.4" y="54" width="4.8" height="7" rx="1" fill="#4A210B"/>
-            <path d="M0,33 Q-11,45 -19,56 Q-9,52 0,55 Q9,52 19,56 Q11,45 0,33 Z" fill="url(#pineBotGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,21 Q-9,33 -16,43 Q-8,40 0,42 Q8,40 16,43 Q9,33 0,21 Z" fill="url(#pineMidGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,10 Q-6.5,20 -12,29 Q-5.5,27 0,28 Q5.5,27 12,29 Q6.5,20 0,10 Z" fill="url(#pineTopGrad)" stroke="url(#pineGoldRim)" stroke-width="0.65"/>
-            <path d="M0,10 Q-3.8,15.5 -6.5,20 Q-2.8,18.5 0,19.5 Q2.8,18.5 6.5,20 Q3.8,15.5 0,10 Z" fill="url(#frostCapGrad)"/>
-            <path d="M-10,30 Q0,35 10.5,29.5 M-14,43 Q0,48 15,42.5" stroke="#FCE29A" stroke-width="0.72" fill="none" opacity="0.72"/>
-            <!-- Ngôi sao đỉnh -->
-            <circle cx="0" cy="8.5" r="5" fill="url(#bulbGoldHalo)" class="forest-star s3"/>
-            <path d="M0,4.8 L1.1,7.3 L3.8,7.5 L1.7,9.2 L2.4,11.8 L0,10.3 L-2.4,11.8 L-1.7,9.2 L-3.8,7.5 L-1.1,7.3 Z" fill="#FFF2B2" filter="url(#starGlow)" class="forest-star s3"/>
-            <circle cx="-5" cy="34" r="3.8" fill="url(#bulbRedHalo)" class="forest-bulb"/>
-            <circle cx="-5" cy="34" r="1.4" fill="#FF4B55" class="forest-bulb"/>
-            <circle cx="6" cy="45" r="3.8" fill="url(#bulbGoldHalo)" class="forest-bulb b2"/>
-            <circle cx="6" cy="45" r="1.4" fill="#FFF3BD" class="forest-bulb b2"/>
-          </g>
-
-          <!-- Dải tuyết ánh kim ôm sát đỉnh viền Header -->
-          <path d="M0,62 Q52,53 112,59 Q175,51 242,59 Q312,51 372,58 Q400,56 420,62 L420,64 L0,64 Z" fill="url(#snowGroundGrad)" opacity="0.72"/>
-          <path d="M12,62 Q95,55 210,59 Q325,54 408,62" stroke="#FFF4C8" stroke-width="0.8" fill="none" opacity="0.55"/>
-          </g>
-          <use href="#pineForestUnit" x="420" y="0"/>
-          <use href="#pineForestUnit" x="840" y="0"/>
+          <use href="#newYearSkyUnit" x="420" y="0"/>
+          <use href="#newYearSkyUnit" x="840" y="0"/>
         </svg>
       </div>
 
-      <!-- LỚP TUYẾT XỐP TỰ NHIÊN & NHŨ BĂNG TRONG SUỐT VIỀN TRÊN HEADER -->
+      <!-- DẢI ĐÈN ÁNH KIM NĂM MỚI VIỀN TRÊN HEADER -->
       <div class="header-snow-drip" aria-hidden="true">
-        <svg class="w-full h-full" viewBox="0 0 1380 28" preserveAspectRatio="xMidYMin slice">
-          <defs>
-            <!-- Bộ lọc tạo hạt tuyết xốp mịn tự nhiên (không bị trơn nhựa như sơn) -->
-            <filter id="snowPowderGrain" x="-5%" y="-15%" width="110%" height="140%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.22 0.35" numOctaves="3" seed="11" result="noise"/>
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
-              <feGaussianBlur in="displaced" stdDeviation="0.28"/>
-            </filter>
-            <filter id="frostSoftMist" x="-5%" y="-20%" width="110%" height="160%">
-              <feGaussianBlur stdDeviation="1.9"/>
-            </filter>
-
-            <!-- Tuyết xốp nhiều lớp bắt ánh đèn vàng ấm của quán -->
-            <linearGradient id="snowBankBack" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-              <stop offset="60%" stop-color="#F2EDE8" stop-opacity="0.88"/>
-              <stop offset="100%" stop-color="#D8CFC8" stop-opacity="0.65"/>
-            </linearGradient>
-            <linearGradient id="snowBankFront" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="52%" stop-color="#FCFBF9"/>
-              <stop offset="84%" stop-color="#EAE4DF"/>
-              <stop offset="100%" stop-color="#CFC5BE" stop-opacity="0.82"/>
-            </linearGradient>
-            <!-- Nhũ băng pha lê trong suốt -->
-            <linearGradient id="crystalIcicle" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-              <stop offset="45%" stop-color="#EEF5FF" stop-opacity="0.52"/>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
-            </linearGradient>
-          </defs>
-
-          <!-- 1. Lớp sương giá mờ hòa quyện vào viền vàng bên dưới (xóa viền cắt cứng) -->
-          <g id="snowDripUnit">
-          <path filter="url(#frostSoftMist)" opacity="0.45" fill="#FFF8EE"
-            d="M0,7 Q58,12 118,9.5 T238,11 T358,9.5 T460,8 L460,2 L0,2 Z"/>
-
-          <!-- 2. Nhũ băng pha lê mảnh trong suốt rủ tự nhiên (không đối xứng, sắc mảnh như băng thật) -->
-          <g fill="url(#crystalIcicle)">
-            <!-- Cụm nhũ băng trái -->
-            <polygon points="54,8.5 58.2,8.5 56.1,18.5"/>
-            <polygon points="59,8.5 61.8,8.5 60.4,14.2"/>
-            <line x1="55.7" y1="9" x2="56" y2="16.5" stroke="#FFFFFF" stroke-width="0.55" opacity="0.75"/>
-
-            <!-- Cụm nhũ băng lệch tâm trái -->
-            <polygon points="154,9 157.4,9 155.7,16.4"/>
-            <polygon points="158.2,9 162.8,9 160.3,22.2"/>
-            <polygon points="163.4,9 166,9 164.6,14.5"/>
-            <line x1="159.9" y1="9.5" x2="160.2" y2="19.8" stroke="#FFFFFF" stroke-width="0.6" opacity="0.8"/>
-
-            <!-- Cụm nhũ băng phải giữa -->
-            <polygon points="286,8.8 290.5,8.8 288.1,20.4"/>
-            <polygon points="291.2,8.8 294,8.8 292.5,15.2"/>
-            <line x1="287.8" y1="9.5" x2="288" y2="18.2" stroke="#FFFFFF" stroke-width="0.55" opacity="0.75"/>
-
-            <!-- Cụm nhũ băng góc phải -->
-            <polygon points="388,8.5 391.2,8.5 389.6,15"/>
-            <polygon points="392,8.5 396.2,8.5 393.9,19.2"/>
-            <line x1="393.6" y1="9.2" x2="393.8" y2="17" stroke="#FFFFFF" stroke-width="0.55" opacity="0.75"/>
+        <svg class="w-full h-full" viewBox="0 0 1380 26" preserveAspectRatio="xMidYMin slice">
+          <g id="nyGarlandUnit">
+            <path d="M0,7 Q57,17 115,7 T230,7 T345,7 T460,7" fill="none" stroke="#F3CB69" stroke-width="1.2" opacity="0.75"/>
+            <circle class="forest-bulb" cx="57" cy="12" r="2.6" fill="#FFE8A3"/>
+            <circle class="forest-bulb b2" cx="115" cy="7.5" r="2.3" fill="#FF6B6B"/>
+            <circle class="forest-bulb b3" cx="172" cy="12" r="2.6" fill="#FFF4CC"/>
+            <circle class="forest-bulb" cx="230" cy="7.5" r="2.3" fill="#FCE29A"/>
+            <circle class="forest-bulb b2" cx="287" cy="12" r="2.6" fill="#FF6B6B"/>
+            <circle class="forest-bulb b3" cx="345" cy="7.5" r="2.3" fill="#FFE8A3"/>
+            <circle class="forest-bulb" cx="402" cy="12" r="2.6" fill="#FFF4CC"/>
           </g>
-
-          <!-- 3. Lớp đệm tuyết xốp phía sau tạo độ dày tự nhiên -->
-          <path filter="url(#snowPowderGrain)" fill="url(#snowBankBack)" d="
-            M -4,2
-            L 464,2
-            L 464,8.2
-            C 442,10.2 422,8.4 398,11.4
-            C 374,14.2 356,9.2 328,10.4
-            C 298,11.8 284,13.6 258,10.6
-            C 230,7.8 206,13.2 174,11.8
-            C 146,10.5 132,14.2 104,10.8
-            C 76,7.8 54,12.6 28,10.2
-            C 12,8.8 2,9.2 -4,8
-            Z"/>
-
-          <!-- 4. Lớp mô tuyết xốp trắng mịn phía trước (gợn đồi tuyết bất đối xứng mềm mại) -->
-          <path filter="url(#snowPowderGrain)" fill="url(#snowBankFront)" d="
-            M -4,3.5
-            C 24,1.2 52,0.8 84,2.8
-            C 118,4.6 146,0.6 186,2.2
-            C 224,3.8 256,0.5 296,2.4
-            C 336,4.2 374,0.8 416,2.5
-            C 438,3.4 452,3.8 464,4.5
-            L 464,7.4
-            C 446,8.8 426,7.2 402,9.8
-            C 382,11.8 364,7.8 338,8.8
-            C 312,9.8 296,12.2 272,9.6
-            C 244,6.8 218,11.4 188,10.2
-            C 158,9 144,12.4 116,9.4
-            C 88,6.6 64,11.2 36,9
-            C 16,7.5 4,8.2 -4,7.2
-            Z"/>
-
-          <!-- 5. Ánh kim tinh thể tuyết li ti phản chiếu đèn Giáng Sinh -->
-          <g fill="#FFFFFF" opacity="0.9">
-            <circle cx="42" cy="5.2" r="0.7"/>
-            <circle cx="96" cy="4.4" r="0.8"/>
-            <circle cx="134" cy="6.5" r="0.65"/>
-            <circle cx="178" cy="4.8" r="0.85"/>
-            <circle cx="226" cy="5.8" r="0.7"/>
-            <circle cx="278" cy="4.6" r="0.8"/>
-            <circle cx="324" cy="6.1" r="0.65"/>
-            <circle cx="368" cy="4.5" r="0.8"/>
-            <circle cx="412" cy="5.5" r="0.7"/>
-          </g>
-          <g fill="#FFF2B8" opacity="0.75">
-            <circle cx="68" cy="5.8" r="0.65"/>
-            <circle cx="160" cy="7.2" r="0.7"/>
-            <circle cx="252" cy="5.2" r="0.7"/>
-            <circle cx="348" cy="5.4" r="0.65"/>
-            <circle cx="394" cy="6.8" r="0.7"/>
-          </g>
-          </g>
-          <use href="#snowDripUnit" x="460" y="0"/>
-          <use href="#snowDripUnit" x="920" y="0"/>
+          <use href="#nyGarlandUnit" x="460" y="0"/>
+          <use href="#nyGarlandUnit" x="920" y="0"/>
         </svg>
       </div>
 
@@ -2845,10 +2672,10 @@
       <div class="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 mb-3 pb-3 border-b border-[#F3CB69]/20">
         <div class="flex items-center gap-3 min-w-0 flex-1 lg:flex-none">
           <div class="relative shrink-0 p-0.5 rounded-full bg-gradient-to-br from-[#F3CB69] via-[#C68928] to-[#7A1118] shadow-[0_0_16px_rgba(243,203,105,0.3)]">
-            <svg class="w-8 h-8 -top-3.5 -left-2.5 absolute z-20 -rotate-12 drop-shadow" viewBox="0 0 40 40" fill="none">
-              <path d="M8,26 C11,12 24,8 33,14 C28,17 25,22 26,27 Z" fill="#E52932"/>
-              <rect x="6" y="25" width="22" height="5.5" rx="2.75" fill="#FFFDF9"/>
-              <circle cx="34" cy="14" r="3.2" fill="#FFFDF9"/>
+            <svg class="w-7 h-7 -top-2.5 -left-2 absolute z-20 drop-shadow" viewBox="0 0 36 36" fill="none">
+              <path d="M16,3 L18.2,11.8 L27,14 L18.2,16.2 L16,25 L13.8,16.2 L5,14 L13.8,11.8 Z" fill="#FFF2B8" stroke="#E5B84B" stroke-width="0.8"/>
+              <circle cx="27" cy="7" r="2.2" fill="#FFE082"/>
+              <circle cx="8" cy="24" r="1.6" fill="#FF7A7A"/>
             </svg>
             <img src="logo1881.jpg" alt="The Train 1881" loading="lazy" decoding="async" class="w-[46px] h-[46px] sm:w-[52px] sm:h-[52px] rounded-full object-cover ring-2 ring-[#1E0609]">
             <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#1E0609]" title="Bar Online"></span>
@@ -2860,7 +2687,7 @@
             <div class="flex items-center gap-1.5 mt-1.5 select-none">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#E52932] shadow-[0_0_6px_#E52932]"></span>
               <p class="text-[10px] sm:text-[11px] text-[#F3CB69]/90 font-bold uppercase tracking-[0.18em] whitespace-nowrap">
-                BAR HANDBOOK • CHRISTMAS
+                BAR HANDBOOK • 2027
               </p>
             </div>
           </div>
@@ -2892,7 +2719,7 @@
         <span class="gilded-corner-ornament tr !w-3.5 !h-3.5 opacity-80"></span>
         <span class="gilded-corner-ornament bl !w-3.5 !h-3.5 opacity-80"></span>
         <span class="gilded-corner-ornament br !w-3.5 !h-3.5 opacity-80"></span>
-        <button onclick="setTab('All', this)" class="cat-pill active-tab relative z-10 px-2 py-1.5 rounded-xl text-center truncate transition-all">🎄 Tất cả</button>
+        <button onclick="setTab('All', this)" class="cat-pill active-tab relative z-10 px-2 py-1.5 rounded-xl text-center truncate transition-all">🎆 Tất cả</button>
         <button onclick="setTab('Cocktail', this)" class="cat-pill relative z-10 px-2 py-1.5 rounded-xl text-center truncate transition-all">🍸 Cocktail</button>
         <button onclick="setTab('Mocktail', this)" class="cat-pill relative z-10 px-2 py-1.5 rounded-xl text-center truncate transition-all">🍹 Mocktail</button>
         <button onclick="setTab('Alcoholic', this)" class="cat-pill relative z-10 px-2 py-1.5 rounded-xl text-center truncate transition-all">🥃 Alcoholic</button>
@@ -3921,7 +3748,7 @@
           </span>
           <p id="sheet-garnish" class="text-sm text-[#FFF9E6] font-semibold mt-1 drop-shadow-sm"></p>
         </div>
-        <span class="tree-wobble text-2xl relative z-10">🎄</span>
+        <span class="tree-wobble text-2xl relative z-10">🥂</span>
       </div>
     </div>
 
@@ -4780,7 +4607,7 @@
         const ticketNo = String(index + 1).padStart(2, '0');
         const imgSrc = drinkImages[name] || 'bird.jpg';
         let classLabel = 'CLASS A';
-        if (badgeText.includes('MOCKTAIL')) classLabel = 'NOEL EXP';
+        if (badgeText.includes('MOCKTAIL')) classLabel = 'NEW YEAR';
         else if (badgeText.includes('SHOT')) classLabel = 'EXPRESS';
         else if (badgeText.includes('BEER')) classLabel = 'UPSIDE';
         else if (badgeText.includes('ALCOHOLIC')) classLabel = 'SPIRIT';
@@ -4994,7 +4821,7 @@
       const ticketNo = idx >= 0 ? String(idx + 1).padStart(2, '0') : '01';
       const upperCat = cat.toUpperCase();
       let classLabel = 'CLASS A';
-      if (upperCat.includes('MOCKTAIL')) classLabel = 'NOEL EXP';
+      if (upperCat.includes('MOCKTAIL')) classLabel = 'NEW YEAR';
       else if (upperCat.includes('SHOT')) classLabel = 'EXPRESS';
       else if (upperCat.includes('BEER')) classLabel = 'UPSIDE';
       else if (upperCat.includes('ALCOHOLIC')) classLabel = 'SPIRIT';
@@ -5083,7 +4910,7 @@
       const bokehColors = [
         'radial-gradient(circle, rgba(252,224,139,0.48) 0%, rgba(217,155,42,0.12) 48%, transparent 72%)',
         'radial-gradient(circle, rgba(229,41,50,0.4) 0%, rgba(139,17,21,0.1) 48%, transparent 72%)',
-        'radial-gradient(circle, rgba(34,197,94,0.3) 0%, rgba(21,128,61,0.08) 48%, transparent 72%)',
+        'radial-gradient(circle, rgba(255,158,125,0.34) 0%, rgba(196,62,48,0.1) 48%, transparent 72%)',
         'radial-gradient(circle, rgba(255,244,204,0.42) 0%, rgba(243,203,105,0.1) 48%, transparent 72%)'
       ];
       for (let i = 0; i < bokehCount; i++) {
