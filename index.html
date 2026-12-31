@@ -1956,30 +1956,60 @@
 }
 
 .splash-title {
-  color: #fff3d6;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  margin: 0;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  line-height: 1.15;
+  margin: 2px 0 0;
+  color: #f8d872;
+  background: linear-gradient(
+    110deg,
+    #d49424 0%,
+    #f9db7a 28%,
+    #fff9e0 48%,
+    #f5cb5c 66%,
+    #c6851c 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.4px rgba(255, 243, 196, 0.45);
+  filter:
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 14px rgba(243, 203, 105, 0.55));
+  animation: splashGoldShimmer 3.2s linear infinite;
+}
+
+@keyframes splashGoldShimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: -120% 50%; }
 }
 
 .splash-sub {
-  color: #f3d28a;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 3px;
+  color: #f6d88b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  margin: 6px 0 10px;
+  margin: 8px 0 12px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
 }
 
 .splash-xmas {
-  color: #ffd97d;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 28px;
-  opacity: 0.95;
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: rgba(122, 17, 24, 0.55);
+  border: 1px solid rgba(243, 203, 105, 0.45);
+  color: #ffe394;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 26px;
+  box-shadow: 0 0 14px rgba(243, 203, 105, 0.22);
 }
 
 /* Đường ray & đoàn tàu */
