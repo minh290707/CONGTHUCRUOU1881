@@ -2366,6 +2366,51 @@
   50%      { transform: rotate(1.6deg); }
 }
 
+.splash-tet-branch {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  animation: splashBranchSway 5.4s ease-in-out infinite;
+}
+.splash-tet-branch.tl {
+  top: 72px;
+  left: -8px;
+  width: 178px;
+  height: 148px;
+  transform-origin: top left;
+}
+.splash-tet-branch.tr {
+  top: 72px;
+  right: -8px;
+  width: 178px;
+  height: 148px;
+  transform-origin: top right;
+  animation-delay: 1.8s;
+}
+.splash-tet-branch.bl {
+  bottom: -6px;
+  left: -8px;
+  width: 196px;
+  height: 164px;
+  transform-origin: bottom left;
+  animation-delay: 0.9s;
+}
+.splash-tet-branch.br {
+  bottom: -6px;
+  right: -8px;
+  width: 196px;
+  height: 164px;
+  transform-origin: bottom right;
+  animation-delay: 2.7s;
+}
+@keyframes splashBranchSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(1.8deg); }
+}
+#app-splash.hide .splash-tet-branch {
+  animation-play-state: paused;
+}
+
 .sheet-tet-lantern {
   transform-box: fill-box;
   transform-origin: top center;
@@ -2503,6 +2548,170 @@
     <circle class="pine-light l3" cx="22" cy="96" r="2.2" fill="#ffe49e"/>
   </svg>
 </div>
+
+  <!-- Cành đào hồng góc trên trái màn hình load -->
+  <svg class="splash-tet-branch tl" viewBox="0 0 190 156" fill="none" aria-hidden="true">
+    <path d="M-4,16 C32,26 66,42 104,66 C128,82 148,92 170,96 M48,34 C76,22 102,18 134,24 M84,54 C96,76 108,96 122,118 M28,28 C20,56 16,84 22,114" stroke="#7E3F29" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M-4,15 C32,25 66,41 104,65 C128,81 148,91 170,95" stroke="#E0A858" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+    <ellipse cx="62" cy="28" rx="7.5" ry="3.2" transform="rotate(-18 62 28)" fill="#5AA056"/>
+    <ellipse cx="102" cy="54" rx="6.8" ry="3" transform="rotate(26 102 54)" fill="#70BA6A"/>
+    <ellipse cx="138" cy="84" rx="6" ry="2.6" transform="rotate(14 138 84)" fill="#5AA056"/>
+    <ellipse cx="22" cy="70" rx="6.5" ry="2.8" transform="rotate(78 22 70)" fill="#70BA6A"/>
+    <g transform="translate(36,30)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FF7CA0"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFA6C0"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FF7CA0"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFA6C0"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF7CA0"/>
+      <circle cx="0" cy="0" r="3.1" fill="#FFF0A8"/><circle cx="0" cy="0" r="1.4" fill="#C41E3A"/>
+    </g>
+    <g transform="translate(92,58) scale(0.94)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FF6B94"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FF9CB8"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FF6B94"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FF9CB8"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF6B94"/>
+      <circle cx="0" cy="0" r="3.1" fill="#FFF0A8"/><circle cx="0" cy="0" r="1.4" fill="#C41E3A"/>
+    </g>
+    <g transform="translate(124,24) scale(0.76)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FF8AA8"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFC2D4"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FF8AA8"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFC2D4"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF8AA8"/>
+      <circle cx="0" cy="0" r="3" fill="#FFF0A8"/>
+    </g>
+    <g transform="translate(148,92) scale(0.74)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FF7CA0"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFA6C0"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FF7CA0"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFA6C0"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF7CA0"/>
+      <circle cx="0" cy="0" r="3" fill="#FFF0A8"/>
+    </g>
+    <g transform="translate(24,104) scale(0.78)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FF85A6"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFB3C9"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FF85A6"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFB3C9"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF85A6"/>
+      <circle cx="0" cy="0" r="3" fill="#FFF0A8"/>
+    </g>
+    <circle cx="122" cy="116" r="3.6" fill="#FF5C8A"/>
+    <circle cx="170" cy="96" r="3.2" fill="#FF85A6"/>
+    <circle cx="72" cy="24" r="3" fill="#FF6B93"/>
+    <circle cx="110" cy="86" r="2.8" fill="#FFA6C0"/>
+  </svg>
+
+  <!-- Cành mai vàng góc trên phải màn hình load -->
+  <svg class="splash-tet-branch tr" viewBox="0 0 190 156" fill="none" aria-hidden="true">
+    <g transform="translate(190,0) scale(-1,1)">
+      <path d="M-4,16 C32,26 66,42 104,66 C128,82 148,92 170,96 M48,34 C76,22 102,18 134,24 M84,54 C96,76 108,96 122,118 M28,28 C20,56 16,84 22,114" stroke="#784222" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M-4,15 C32,25 66,41 104,65 C128,81 148,91 170,95" stroke="#E8B95B" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+      <ellipse cx="62" cy="28" rx="7.5" ry="3.2" transform="rotate(-18 62 28)" fill="#5AA056"/>
+      <ellipse cx="102" cy="54" rx="6.8" ry="3" transform="rotate(26 102 54)" fill="#70BA6A"/>
+      <ellipse cx="138" cy="84" rx="6" ry="2.6" transform="rotate(14 138 84)" fill="#5AA056"/>
+      <ellipse cx="22" cy="70" rx="6.5" ry="2.8" transform="rotate(78 22 70)" fill="#70BA6A"/>
+      <g transform="translate(36,30)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FFD13B"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFE680"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FFD13B"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFE680"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFD13B"/>
+        <circle cx="0" cy="0" r="3" fill="#E65100"/><circle cx="0" cy="0" r="1.4" fill="#FFF4B8"/>
+      </g>
+      <g transform="translate(92,58) scale(0.94)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FFC420"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFE066"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FFC420"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFE066"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFC420"/>
+        <circle cx="0" cy="0" r="3" fill="#D84315"/><circle cx="0" cy="0" r="1.4" fill="#FFF4B8"/>
+      </g>
+      <g transform="translate(124,24) scale(0.76)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FFD954"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFF0A6"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FFD954"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFF0A6"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFD954"/>
+        <circle cx="0" cy="0" r="2.8" fill="#E65100"/>
+      </g>
+      <g transform="translate(148,92) scale(0.74)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FFD13B"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFE680"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FFD13B"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFE680"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFD13B"/>
+        <circle cx="0" cy="0" r="2.8" fill="#E65100"/>
+      </g>
+      <g transform="translate(24,104) scale(0.78)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FFC928"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFE98A"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FFC928"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFE98A"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFC928"/>
+        <circle cx="0" cy="0" r="2.8" fill="#D84315"/>
+      </g>
+      <circle cx="122" cy="116" r="3.6" fill="#FFB300"/>
+      <circle cx="170" cy="96" r="3.2" fill="#FFD54F"/>
+      <circle cx="72" cy="24" r="3" fill="#FFCA28"/>
+      <circle cx="110" cy="86" r="2.8" fill="#FFE082"/>
+    </g>
+  </svg>
+
+  <!-- Cành mai vàng góc dưới trái màn hình load -->
+  <svg class="splash-tet-branch bl" viewBox="0 0 210 172" fill="none" aria-hidden="true">
+    <path d="M-6,168 C32,142 66,118 110,98 C138,85 162,78 186,66 M44,132 C56,102 72,78 96,58 M92,106 C116,120 142,130 172,136" stroke="#784222" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M-6,167 C32,141 66,117 110,97 C138,84 162,77 186,65" stroke="#E8B95B" stroke-width="1.1" stroke-linecap="round" opacity="0.62"/>
+    <ellipse cx="64" cy="108" rx="7.5" ry="3.2" transform="rotate(-38 64 108)" fill="#5AA056"/>
+    <ellipse cx="134" cy="88" rx="6.8" ry="3" transform="rotate(-18 134 88)" fill="#70BA6A"/>
+    <ellipse cx="132" cy="122" rx="6.4" ry="2.8" transform="rotate(20 132 122)" fill="#5AA056"/>
+    <g transform="translate(48,128)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FFD13B"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFE680"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FFD13B"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFE680"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFD13B"/>
+      <circle cx="0" cy="0" r="3" fill="#D84315"/><circle cx="0" cy="0" r="1.4" fill="#FFF4B8"/>
+    </g>
+    <g transform="translate(92,62) scale(0.88)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FFC420"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFE066"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FFC420"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFE066"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFC420"/>
+      <circle cx="0" cy="0" r="2.8" fill="#E65100"/>
+    </g>
+    <g transform="translate(148,80) scale(0.76)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FFD954"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFF0A6"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FFD954"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFF0A6"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFD954"/>
+      <circle cx="0" cy="0" r="2.6" fill="#D84315"/>
+    </g>
+    <g transform="translate(158,132) scale(0.74)">
+      <circle cx="0" cy="-8.2" r="5.6" fill="#FFD13B"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFE680"/>
+      <circle cx="4.8" cy="6.6" r="5.6" fill="#FFD13B"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFE680"/>
+      <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FFD13B"/>
+      <circle cx="0" cy="0" r="2.6" fill="#E65100"/>
+    </g>
+    <circle cx="186" cy="66" r="3.4" fill="#FFB300"/>
+    <circle cx="76" cy="86" r="3.1" fill="#FFE082"/>
+    <circle cx="116" cy="116" r="2.9" fill="#FFCA28"/>
+  </svg>
+
+  <!-- Cành đào hồng góc dưới phải màn hình load -->
+  <svg class="splash-tet-branch br" viewBox="0 0 210 172" fill="none" aria-hidden="true">
+    <g transform="translate(210,0) scale(-1,1)">
+      <path d="M-6,168 C32,142 66,118 110,98 C138,85 162,78 186,66 M44,132 C56,102 72,78 96,58 M92,106 C116,120 142,130 172,136" stroke="#7E3F29" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-6,167 C32,141 66,117 110,97 C138,84 162,77 186,65" stroke="#E0A858" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+      <ellipse cx="64" cy="108" rx="7.5" ry="3.2" transform="rotate(-38 64 108)" fill="#5AA056"/>
+      <ellipse cx="134" cy="88" rx="6.8" ry="3" transform="rotate(-18 134 88)" fill="#70BA6A"/>
+      <ellipse cx="132" cy="122" rx="6.4" ry="2.8" transform="rotate(20 132 122)" fill="#5AA056"/>
+      <g transform="translate(48,128)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FF7CA0"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFA6C0"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FF7CA0"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFA6C0"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF7CA0"/>
+        <circle cx="0" cy="0" r="3.1" fill="#FFF0A8"/><circle cx="0" cy="0" r="1.4" fill="#C41E3A"/>
+      </g>
+      <g transform="translate(92,62) scale(0.88)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FF6B94"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FF9CB8"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FF6B94"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FF9CB8"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF6B94"/>
+        <circle cx="0" cy="0" r="3" fill="#FFF0A8"/>
+      </g>
+      <g transform="translate(148,80) scale(0.76)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FF8AA8"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFC2D4"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FF8AA8"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFC2D4"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF8AA8"/>
+        <circle cx="0" cy="0" r="2.8" fill="#FFF0A8"/>
+      </g>
+      <g transform="translate(158,132) scale(0.74)">
+        <circle cx="0" cy="-8.2" r="5.6" fill="#FF7CA0"/><circle cx="7.8" cy="-2.5" r="5.6" fill="#FFA6C0"/>
+        <circle cx="4.8" cy="6.6" r="5.6" fill="#FF7CA0"/><circle cx="-4.8" cy="6.6" r="5.6" fill="#FFA6C0"/>
+        <circle cx="-7.8" cy="-2.5" r="5.6" fill="#FF7CA0"/>
+        <circle cx="0" cy="0" r="2.8" fill="#FFF0A8"/>
+      </g>
+      <circle cx="186" cy="66" r="3.4" fill="#FF5C8A"/>
+      <circle cx="76" cy="86" r="3.1" fill="#FFA6C0"/>
+      <circle cx="116" cy="116" r="2.9" fill="#FF6B93"/>
+    </g>
+  </svg>
 
   <div class="splash-content">
     <img src="logo1881.jpg?v=2027" alt="The Train 1881" class="splash-emblem">
