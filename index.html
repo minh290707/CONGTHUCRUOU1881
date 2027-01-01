@@ -2342,6 +2342,126 @@
     margin: 4px;
   }
 }
+
+/* === HIỆU ỨNG TẾT TRONG PHIẾU CÔNG THỨC (#recipe-sheet) === */
+.sheet-tet-ambient {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.sheet-tet-petal {
+  position: absolute;
+  top: -18px;
+  border-radius: 75% 15% 75% 15%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: sheetTetPetalFall 9s linear infinite;
+}
+
+.sheet-tet-petal.peach {
+  width: 9px;
+  height: 7px;
+  background: linear-gradient(135deg, #FFD4DE 0%, #FF7C9C 65%, #E14B73 100%);
+  box-shadow: 0 0 6px rgba(255, 138, 168, 0.45);
+}
+
+.sheet-tet-petal.apricot {
+  width: 8px;
+  height: 7px;
+  background: linear-gradient(135deg, #FFF5BD 0%, #FFD54F 65%, #E5A424 100%);
+  box-shadow: 0 0 6px rgba(255, 217, 102, 0.5);
+}
+
+.sheet-tet-petal.spark {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #FFF3C4;
+  box-shadow: 0 0 8px 1px rgba(252, 224, 139, 0.8);
+}
+
+.sheet-tet-petal.p1 { left: 8%;  animation-duration: 8.6s;  animation-delay: 0s; }
+.sheet-tet-petal.p2 { left: 22%; animation-duration: 10.4s; animation-delay: 1.8s; }
+.sheet-tet-petal.p3 { left: 38%; animation-duration: 9.2s;  animation-delay: 3.4s; }
+.sheet-tet-petal.p4 { left: 56%; animation-duration: 11.2s; animation-delay: 0.9s; }
+.sheet-tet-petal.p5 { left: 74%; animation-duration: 8.8s;  animation-delay: 2.6s; }
+.sheet-tet-petal.p6 { left: 89%; animation-duration: 10.0s; animation-delay: 4.5s; }
+.sheet-tet-petal.p7 { left: 15%; animation-duration: 7.8s;  animation-delay: 5.2s; }
+.sheet-tet-petal.p8 { left: 82%; animation-duration: 9.6s;  animation-delay: 6.1s; }
+
+@keyframes sheetTetPetalFall {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  12%  { opacity: 0.82; }
+  50%  { transform: translate3d(18px, 46vh, 0) rotate(175deg); opacity: 0.72; }
+  88%  { opacity: 0.55; }
+  100% { transform: translate3d(-14px, 92vh, 0) rotate(350deg); opacity: 0; }
+}
+
+.sheet-tet-lantern {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: sheetLanternSway 3.4s ease-in-out infinite;
+}
+.sheet-tet-lantern.right {
+  animation-delay: 1.5s;
+}
+
+@keyframes sheetLanternSway {
+  0%, 100% { transform: rotate(-5.5deg); }
+  50%      { transform: rotate(5.5deg); }
+}
+
+.sheet-tet-burst {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: sheetBurstPulse 3.2s ease-in-out infinite;
+}
+.sheet-tet-burst.b2 {
+  animation-delay: 1.4s;
+  animation-duration: 3.8s;
+}
+
+@keyframes sheetBurstPulse {
+  0%, 100% { transform: scale(0.84); opacity: 0.42; }
+  50%      { transform: scale(1.08); opacity: 0.92; }
+}
+
+.sheet-tet-complete-btn {
+  position: relative;
+  overflow: hidden;
+}
+.sheet-tet-complete-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 42%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 244, 198, 0.32) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: sheetBtnTetSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheetBtnTetSweep {
+  0%, 62% { left: -60%; }
+  100%    { left: 130%; }
+}
+
+/* Tạm dừng hoàn toàn khi phiếu đang đóng để tiết kiệm pin & CPU */
+#recipe-sheet.sheet-closed .sheet-tet-petal,
+#recipe-sheet.sheet-closed .sheet-tet-lantern,
+#recipe-sheet.sheet-closed .sheet-tet-burst,
+#recipe-sheet.sheet-closed .sheet-tet-complete-btn::after {
+  animation-play-state: paused;
+}
   </style>
 </head>
 <body class="font-sans antialiased pb-28 min-h-screen selection:bg-train-red selection:text-white">
@@ -3557,17 +3677,74 @@
   <div id="sheet-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSheet()"></div>
   <div id="recipe-sheet" class="vintage-order-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl lg:max-w-3xl mx-auto sheet-closed transition-transform duration-300 max-h-[94vh] flex flex-col overflow-hidden">
 
+    <!-- Cánh hoa đào, hoa mai & kim tuyến rơi nhẹ khi mở phiếu -->
+    <div class="sheet-tet-ambient" aria-hidden="true">
+      <span class="sheet-tet-petal peach p1"></span>
+      <span class="sheet-tet-petal apricot p2"></span>
+      <span class="sheet-tet-petal spark p3"></span>
+      <span class="sheet-tet-petal peach p4"></span>
+      <span class="sheet-tet-petal apricot p5"></span>
+      <span class="sheet-tet-petal peach p6"></span>
+      <span class="sheet-tet-petal spark p7"></span>
+      <span class="sheet-tet-petal apricot p8"></span>
+    </div>
+
     <div class="sheet-ticket-header relative pt-2.5 px-4 pb-3 shrink-0 z-10">
       <!-- Hoa văn góc mạ vàng hai bên đỉnh phiếu -->
       <span class="gilded-corner-ornament tl !top-2.5 !left-2.5 !w-5 !h-5 opacity-85"></span>
       <span class="gilded-corner-ornament tr !top-2.5 !right-2.5 !w-5 !h-5 opacity-85"></span>
 
-      <!-- Họa tiết vòm cung đồng tâm Art-Deco chìm ở tâm Header -->
-      <svg class="absolute inset-x-0 top-0 w-full h-full pointer-events-none opacity-30" viewBox="0 0 420 86" preserveAspectRatio="xMidYMin slice" fill="none">
-        <path d="M90,86 A120,76 0 0,1 330,86" stroke="#FCE29A" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
-        <path d="M120,86 A90,56 0 0,1 300,86" stroke="#E5B84B" stroke-width="0.6"/>
-        <line x1="28" y1="43" x2="112" y2="43" stroke="#F6D379" stroke-width="0.5" opacity="0.5"/>
-        <line x1="308" y1="43" x2="392" y2="43" stroke="#F6D379" stroke-width="0.5" opacity="0.5"/>
+      <!-- Họa tiết vòm cung Art-Deco + Dây đèn Tết & Lồng đèn đỏ vàng đung đưa -->
+      <svg class="absolute inset-x-0 top-0 w-full h-full pointer-events-none" viewBox="0 0 420 86" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="sheetLanternRed" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#FF6B5A"/>
+            <stop offset="55%" stop-color="#D61C24"/>
+            <stop offset="100%" stop-color="#7B0B11"/>
+          </radialGradient>
+        </defs>
+        <!-- Vòm cung Art-Deco chìm -->
+        <g opacity="0.3">
+          <path d="M90,86 A120,76 0 0,1 330,86" stroke="#FCE29A" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
+          <path d="M120,86 A90,56 0 0,1 300,86" stroke="#E5B84B" stroke-width="0.6"/>
+          <line x1="28" y1="43" x2="112" y2="43" stroke="#F6D379" stroke-width="0.5" opacity="0.5"/>
+          <line x1="308" y1="43" x2="392" y2="43" stroke="#F6D379" stroke-width="0.5" opacity="0.5"/>
+        </g>
+
+        <!-- Dây đèn ánh kim mềm mại dọc viền trên -->
+        <path d="M16,4 Q72,14 128,5 Q210,16 292,5 Q348,14 404,4" stroke="#F3CB69" stroke-width="0.85" opacity="0.58"/>
+        <circle class="forest-bulb" cx="54" cy="9" r="1.9" fill="#FFE8A3"/>
+        <circle class="forest-bulb b2" cx="92" cy="8.5" r="1.7" fill="#FF7A7A"/>
+        <circle class="forest-bulb b3" cx="166" cy="9.5" r="1.8" fill="#FFF4CC"/>
+        <circle class="forest-bulb" cx="254" cy="9.5" r="1.8" fill="#FFF4CC"/>
+        <circle class="forest-bulb b2" cx="328" cy="8.5" r="1.7" fill="#FF7A7A"/>
+        <circle class="forest-bulb b3" cx="366" cy="9" r="1.9" fill="#FFE8A3"/>
+
+        <!-- Lồng đèn mini đỏ vàng trái (đung đưa nhẹ, tránh nút Quay lại và chữ giữa) -->
+        <g transform="translate(130, 3)">
+          <g class="sheet-tet-lantern">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#F3CB69" stroke-width="0.9"/>
+            <ellipse cx="0" cy="17" rx="7.2" ry="8.4" fill="url(#sheetLanternRed)" stroke="#FCE29A" stroke-width="0.75"/>
+            <path d="M0,8.6 C-3.6,12 -3.6,22 0,25.4 M0,8.6 C3.6,12 3.6,22 0,25.4" stroke="#FCE29A" stroke-width="0.55" opacity="0.7"/>
+            <rect x="-3.6" y="7.5" width="7.2" height="1.9" rx="0.6" fill="#F3CB69"/>
+            <rect x="-3.6" y="24.6" width="7.2" height="1.9" rx="0.6" fill="#F3CB69"/>
+            <line x1="0" y1="26.5" x2="0" y2="33.5" stroke="#FCE29A" stroke-width="1" stroke-linecap="round"/>
+            <circle class="forest-bulb" cx="0" cy="17" r="2.3" fill="#FFF2B8" opacity="0.55"/>
+          </g>
+        </g>
+
+        <!-- Lồng đèn mini đỏ vàng phải (đung đưa nhẹ, tránh chữ giữa và con tem) -->
+        <g transform="translate(302, 5)">
+          <g class="sheet-tet-lantern right">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#F3CB69" stroke-width="0.9"/>
+            <ellipse cx="0" cy="17" rx="7.2" ry="8.4" fill="url(#sheetLanternRed)" stroke="#FCE29A" stroke-width="0.75"/>
+            <path d="M0,8.6 C-3.6,12 -3.6,22 0,25.4 M0,8.6 C3.6,12 3.6,22 0,25.4" stroke="#FCE29A" stroke-width="0.55" opacity="0.7"/>
+            <rect x="-3.6" y="7.5" width="7.2" height="1.9" rx="0.6" fill="#F3CB69"/>
+            <rect x="-3.6" y="24.6" width="7.2" height="1.9" rx="0.6" fill="#F3CB69"/>
+            <line x1="0" y1="26.5" x2="0" y2="33.5" stroke="#FCE29A" stroke-width="1" stroke-linecap="round"/>
+            <circle class="forest-bulb b2" cx="0" cy="17" r="2.3" fill="#FFF2B8" opacity="0.55"/>
+          </g>
+        </g>
       </svg>
 
       <!-- Thanh kéo mạ vàng đính sao -->
@@ -3673,6 +3850,34 @@
         <span class="gilded-corner-ornament tr"></span>
         <span class="gilded-corner-ornament bl"></span>
         <span class="gilded-corner-ornament br"></span>
+        <!-- Cành hoa đào & hoa mai góc phải khung tên món -->
+        <svg viewBox="0 0 130 82" fill="none" aria-hidden="true" style="position:absolute;top:0;right:0;width:126px;height:78px;pointer-events:none;z-index:1;opacity:0.78;">
+          <path d="M132,6 C106,12 88,20 66,30 M98,16 C86,25 78,36 72,46 M112,12 C104,24 100,34 94,42" stroke="#C89238" stroke-width="1.35" stroke-linecap="round" opacity="0.72"/>
+          <!-- Bông hoa đào hồng 5 cánh lớn -->
+          <g transform="translate(106,20)">
+            <circle cx="0" cy="-6" r="4.2" fill="#FF8AA8"/>
+            <circle cx="5.7" cy="-1.9" r="4.2" fill="#FFA4BC"/>
+            <circle cx="3.5" cy="4.8" r="4.2" fill="#FF8AA8"/>
+            <circle cx="-3.5" cy="4.8" r="4.2" fill="#FFA4BC"/>
+            <circle cx="-5.7" cy="-1.9" r="4.2" fill="#FF8AA8"/>
+            <circle cx="0" cy="0" r="2.3" fill="#FFF1A8"/>
+          </g>
+          <!-- Bông hoa mai vàng 5 cánh -->
+          <g transform="translate(82,28) scale(0.82)">
+            <circle cx="0" cy="-5.8" r="4" fill="#FFD54F"/>
+            <circle cx="5.5" cy="-1.8" r="4" fill="#FFE88A"/>
+            <circle cx="3.4" cy="4.6" r="4" fill="#FFD54F"/>
+            <circle cx="-3.4" cy="4.6" r="4" fill="#FFE88A"/>
+            <circle cx="-5.5" cy="-1.8" r="4" fill="#FFD54F"/>
+            <circle cx="0" cy="0" r="2.1" fill="#C62828"/>
+          </g>
+          <!-- Nụ hoa đào nhỏ -->
+          <circle cx="68" cy="31" r="2.6" fill="#FF9EB6"/>
+          <circle cx="94" cy="42" r="2.4" fill="#FFD54F"/>
+          <circle cx="118" cy="36" r="2.2" fill="#FF8AA8"/>
+          <circle class="forest-bulb" cx="76" cy="14" r="1.4" fill="#FFF3C4"/>
+          <circle class="forest-bulb b2" cx="116" cy="48" r="1.3" fill="#FFE082"/>
+        </svg>
         <div class="relative z-10">
           <div class="flex items-center flex-wrap gap-2 mb-2">
             <span id="sheet-category" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-b from-[#FFF1BD] via-[#E5B84B] to-[#B87E1B] text-[#2D070B] border border-[#FFF7D6]/70 shadow-[0_2px_12px_rgba(243,203,105,0.4)]">NO.01 • CLASS A • COCKTAIL</span>
@@ -3707,6 +3912,75 @@
         <span class="gilded-corner-ornament tr"></span>
         <span class="gilded-corner-ornament bl"></span>
         <span class="gilded-corner-ornament br"></span>
+        <!-- Pháo hoa vàng kim & cành hoa đào Tết chìm phía sau ly pha chế -->
+        <svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;">
+          <!-- Pháo hoa vàng kim góc trên trái -->
+          <g transform="translate(56, 68)">
+            <g class="sheet-tet-burst">
+              <g stroke="#FCE29A" stroke-width="1.05" stroke-linecap="round" opacity="0.72">
+                <line x1="0" y1="-5" x2="0" y2="-22"/><line x1="0" y1="5" x2="0" y2="22"/>
+                <line x1="-5" y1="0" x2="-22" y2="0"/><line x1="5" y1="0" x2="22" y2="0"/>
+                <line x1="-4" y1="-4" x2="-15.5" y2="-15.5"/><line x1="4" y1="4" x2="15.5" y2="15.5"/>
+                <line x1="4" y1="-4" x2="15.5" y2="-15.5"/><line x1="-4" y1="4" x2="-15.5" y2="15.5"/>
+              </g>
+              <circle cx="0" cy="0" r="2.2" fill="#FFF7D6"/>
+              <circle cx="0" cy="-24" r="1.4" fill="#FFD54F"/>
+              <circle cx="24" cy="0" r="1.3" fill="#FF8AA8"/>
+              <circle cx="-17" cy="17" r="1.3" fill="#FFE8A3"/>
+            </g>
+          </g>
+
+          <!-- Pháo hoa nhỏ góc dưới trái -->
+          <g transform="translate(38, 146)">
+            <g class="sheet-tet-burst b2">
+              <g stroke="#FF9EB6" stroke-width="0.9" stroke-linecap="round" opacity="0.58">
+                <line x1="0" y1="-3" x2="0" y2="-13"/><line x1="0" y1="3" x2="0" y2="13"/>
+                <line x1="-3" y1="0" x2="-13" y2="0"/><line x1="3" y1="0" x2="13" y2="0"/>
+                <line x1="-2.5" y1="-2.5" x2="-9.2" y2="-9.2"/><line x1="2.5" y1="2.5" x2="9.2" y2="9.2"/>
+                <line x1="2.5" y1="-2.5" x2="9.2" y2="-9.2"/><line x1="-2.5" y1="2.5" x2="-9.2" y2="9.2"/>
+              </g>
+              <circle cx="0" cy="0" r="1.6" fill="#FFF2B8"/>
+            </g>
+          </g>
+
+          <!-- Pháo hoa vàng kim góc phải -->
+          <g transform="translate(306, 134)">
+            <g class="sheet-tet-burst b2">
+              <g stroke="#F8D872" stroke-width="1" stroke-linecap="round" opacity="0.65">
+                <line x1="0" y1="-4" x2="0" y2="-18"/><line x1="0" y1="4" x2="0" y2="18"/>
+                <line x1="-4" y1="0" x2="-18" y2="0"/><line x1="4" y1="0" x2="18" y2="0"/>
+                <line x1="-3" y1="-3" x2="-12.5" y2="-12.5"/><line x1="3" y1="3" x2="12.5" y2="12.5"/>
+                <line x1="3" y1="-3" x2="12.5" y2="-12.5"/><line x1="-3" y1="3" x2="-12.5" y2="12.5"/>
+              </g>
+              <circle cx="0" cy="0" r="2" fill="#FFF7D6"/>
+              <circle cx="-19" cy="-2" r="1.3" fill="#FF8AA8"/>
+              <circle cx="14" cy="-14" r="1.3" fill="#FFE8A3"/>
+            </g>
+          </g>
+
+          <!-- Cành hoa đào mảnh vươn từ mép trên phải -->
+          <g opacity="0.68">
+            <path d="M362,40 C334,46 312,56 290,72 M324,52 C314,64 308,74 304,86" stroke="#C89238" stroke-width="1.25" stroke-linecap="round"/>
+            <g transform="translate(332,52) scale(0.86)">
+              <circle cx="0" cy="-5.5" r="3.8" fill="#FF8AA8"/>
+              <circle cx="5.2" cy="-1.7" r="3.8" fill="#FFA4BC"/>
+              <circle cx="3.2" cy="4.4" r="3.8" fill="#FF8AA8"/>
+              <circle cx="-3.2" cy="4.4" r="3.8" fill="#FFA4BC"/>
+              <circle cx="-5.2" cy="-1.7" r="3.8" fill="#FF8AA8"/>
+              <circle cx="0" cy="0" r="2" fill="#FFF1A8"/>
+            </g>
+            <g transform="translate(304,70) scale(0.72)">
+              <circle cx="0" cy="-5.5" r="3.8" fill="#FFD54F"/>
+              <circle cx="5.2" cy="-1.7" r="3.8" fill="#FFE88A"/>
+              <circle cx="3.2" cy="4.4" r="3.8" fill="#FFD54F"/>
+              <circle cx="-3.2" cy="4.4" r="3.8" fill="#FFE88A"/>
+              <circle cx="-5.2" cy="-1.7" r="3.8" fill="#FFD54F"/>
+              <circle cx="0" cy="0" r="2" fill="#C62828"/>
+            </g>
+            <circle cx="290" cy="72" r="2.2" fill="#FF9EB6"/>
+            <circle cx="304" cy="86" r="2" fill="#FFD54F"/>
+          </g>
+        </svg>
         <div class="relative z-10 flex items-center justify-between gap-2 mb-1.5 px-1">
           <div class="flex items-center gap-1.5 min-w-0 flex-1">
             <span class="text-[#F8D872] text-[10px] leading-none shrink-0">❖</span>
@@ -3784,13 +4058,13 @@
       </div>
     </div>
 
-    <div class="px-5 pt-2.5 pb-4 shrink-0 bg-[#140406]/95 border-t border-[#F3CB69]/18">
+    <div class="px-5 pt-2.5 pb-4 shrink-0 bg-[#140406]/95 border-t border-[#F3CB69]/18 relative z-10">
       <div class="ticket-barcode mb-1.5 rounded-sm"></div>
-      <p class="text-center text-[9px] font-bold tracking-[0.22em] text-[#F3CB69]/65 uppercase mb-3">
-        THE TRAIN 1881 • RAILWAY HANDBOOK • STAFF ONLY
+      <p class="text-center text-[9px] font-bold tracking-[0.22em] text-[#F3CB69]/75 uppercase mb-3">
+        ✦ THE TRAIN 1881 • XUÂN 2027 • STAFF ONLY ✦
       </p>
       <div>
-        <button type="button" onclick="completeDrink()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#D92B34] to-[#9E1419] border border-[#F3CB69]/45 text-sm font-extrabold uppercase tracking-wider text-[#FFFDF8] shadow-lg shadow-[#9B141E]/40 active:scale-[0.98] transition-all">
+        <button type="button" onclick="completeDrink()" class="sheet-tet-complete-btn w-full py-3 rounded-xl bg-gradient-to-r from-[#D92B34] to-[#9E1419] border border-[#F3CB69]/45 text-sm font-extrabold uppercase tracking-wider text-[#FFFDF8] shadow-lg shadow-[#9B141E]/40 active:scale-[0.98] transition-all">
           ✓ Hoàn thành món
         </button>
       </div>

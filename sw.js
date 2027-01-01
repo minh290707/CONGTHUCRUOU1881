@@ -1,4 +1,4 @@
-const CACHE_NAME = 'train-1881-offline-v11';
+const CACHE_NAME = 'train-1881-offline-v12';
 
 // Chỉ tải sẵn khung lõi nhẹ nhất khi mở lần đầu; toàn bộ ảnh món & chai rượu sẽ tự động lưu cache dần khi xem
 const ASSETS_TO_CACHE = [
